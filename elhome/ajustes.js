@@ -16,7 +16,7 @@
   // Bacallao Sin Pan es también con Genaro Pomposo (Orlando Manrufo) → entra en la ficha de Manrufo
   // y los especiales de La Risa con dos humoristas (Eliam, 8-nov-2026): el capítulo entra también en la ficha del otro
   var SUMAR = { "Upd19ziJMH4": ["Genaro Pomposo"], "6dbNi1XFZxs": ["El Habanero"], "5jffAxE5-dc": ["El Habanero"],
-    // Capítulos de Lady Bhagga (La Risa con Lady, making of): solo Lady debajo del título (Eliam, 28-nov-2026)
+    "-bRT6Gi1aRE": ["Mentepollo", "Cabo Pantera"], "SWV7QPHBM-U": ["La Llave"], "NaB7wj5LbUI": ["Eddy Ceballos"],
     // Compilatorios: los que salen en la portada/título (Eliam, 8-nov-2026: Lindoro en "La televisión cubana")
     "ravQUTT4dco": ["Lindoro"], "lApWsQw4Aio": ["Mariconchi", "Rigo Ferrera"], "IokEG-yY0ds": ["El Habanero", "Mariconchi"],
     "Z9f8IATzAuw": ["Mentepollo"], "11KYGWub6Zk": ["La Llave", "El Habanero", "Mariconchi"], "HVZEbcBsDvc": ["Bacallao"],
