@@ -3,10 +3,10 @@
    (Facebook e Instagram) y con vidIQ (YouTube). No editar a mano los sitios:
    editar este archivo y hacer push. */
 window.SEGUIDORES = {
-  "actualizado": "2026-11-28",
+  "actualizado": "2026-11-29",
   "fb": {"larisa":588686,"lacosa":176119,"recta":73460,"elhome":21800,"mba":5214,"cuero":2454,"welcome":5877,"mbm":2386,"eliam":11715,"nadie":10304,"chamaquitos":146},
-  "ig": {"larisa":50518,"lacosa":31312,"mbm":10377,"recta":9531,"welcome":3737,"elhome":4099,"nadie":47,"cuero":22,"mba":221,"eliam":7137,"chamaquitos":10},
-  "yt": {"larisa":92681,"recta":19226,"lacosa":14513,"elhome":3759,"welcome":3124,"mbm":35,"chamaquitos":37}
+  "ig": {"larisa":50513,"lacosa":31307,"mbm":9817,"recta":9530,"welcome":3736,"elhome":4131,"nadie":47,"cuero":22,"mba":220,"eliam":7137,"chamaquitos":10},
+  "yt": {"larisa":92706,"recta":19234,"lacosa":14536,"elhome":3766,"welcome":3130,"mbm":36,"chamaquitos":39}
 };
 (function(){
   var S=window.SEGUIDORES, RED=["larisa","lacosa","recta","elhome","welcome","mbm","cuero","nadie","chamaquitos","eliam","mba"]; /* chamaquitos desde el 22-nov-2026 */ /* eliam y mba suman a la red desde el 16-nov-2026 (pedido de Eliam) */
