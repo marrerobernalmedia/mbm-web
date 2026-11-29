@@ -31,7 +31,11 @@ html,body{margin:0}
 body{font-family:Poppins,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--texto);background:#fff;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 .hero{position:relative;height:min(78svh,62vw);min-height:420px;overflow:hidden}
-.hero picture,.hero img.fondo{position:absolute;inset:0;width:100%;height:100%}
+.hero picture,.hero img.fondo,.hero video{position:absolute;inset:0;width:100%;height:100%}
+.hero video{object-fit:cover;object-position:50% 45%;opacity:0;transition:opacity .8s ease}
+.hero video.listo{opacity:1}
+.sonido{position:absolute;z-index:3;right:max(16px,env(safe-area-inset-right));bottom:16px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(42,29,21,.72);color:#fff;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(6px)}
+.sonido svg{width:22px;height:22px}
 .hero img.fondo{object-fit:cover;object-position:50% 45%}
 .intro{background:var(--plomo);color:#fff}
 .top{position:absolute;top:0;left:0;right:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:max(18px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) 0 max(20px,env(safe-area-inset-left))}
@@ -80,6 +84,8 @@ footer a{text-decoration:none;font-weight:600;color:var(--texto)}
     <source media="(max-width:760px)" srcset="img/malecon-movil.jpg">
     <img class="fondo" src="img/malecon.jpg" alt="Vitral cubano de medio punto con una palma real sobre el mar, frente al Castillo del Morro de La Habana al atardecer">
   </picture>
+  <video id="fondoVideo" muted loop playsinline preload="none" aria-hidden="true"></video>
+  <button class="sonido" id="sonido" type="button" aria-label="Activar sonido" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path class="ola" d="M23 9l-6 6M17 9l6 6"/></svg></button>
   <div class="top">
     <img src="img/logo.svg" alt="Cuba en Casa">
     <a class="yt" href="https://www.youtube.com/@CubaenCasa?sub_confirmation=1" target="_blank" rel="noopener">Suscríbete en YouTube</a>
@@ -126,5 +132,24 @@ footer a{text-decoration:none;font-weight:600;color:var(--texto)}
   <span>© <span id="y">2026</span> Marrero Bernal Media LLC. Todos los derechos reservados.</span>
 </footer>
 <script>document.getElementById('y').textContent=new Date().getFullYear()</script>
+<script>
+(function(){
+  var v=document.getElementById('fondoVideo'),b=document.getElementById('sonido');
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var ahorro=navigator.connection&&navigator.connection.saveData;
+  if(!v||reduce||ahorro)return;
+  var movil=window.matchMedia('(max-width:760px)').matches;
+  v.poster=movil?'img/video-poster-movil.jpg':'img/video-poster.jpg';
+  v.src=movil?'vid/fondo-movil.mp4':'vid/fondo.mp4';
+  v.addEventListener('playing',function(){v.classList.add('listo');b.hidden=false});
+  var p=v.play(); if(p&&p.catch)p.catch(function(){});
+  var on='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>';
+  var off=b.innerHTML;
+  b.addEventListener('click',function(){
+    v.muted=!v.muted; if(!v.muted){v.volume=.7;v.play();}
+    b.innerHTML=v.muted?off:on; b.setAttribute('aria-label',v.muted?'Activar sonido':'Silenciar');
+  });
+})();
+</script>
 </body>
 </html>
