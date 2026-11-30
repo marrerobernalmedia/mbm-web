@@ -115,7 +115,7 @@
     app.appendChild(fila('Estrenos', mas(nuevos, 18).map(function (x) { return tarjeta(x); })));
     var cols = [].concat.apply([], red.filter(function (c) { return c.cat === 'humor'; }).map(function (c) { return c.cols; })).filter(function (l) { return l.xs.length >= 3; }).sort(function (a, b) { return b.n - a.n; });
     if (cols.length) app.appendChild(fila('Los cómicos y programas más vistos', mas(cols, 14).map(function (l) { return coleccion(l, 1); }), '#cat=humor'));
-    [['humor', 'Humor: lo que más ha hecho reír'], ['deportes', 'Deportes: las entrevistas más vistas'], ['musica', 'Música cubana en 4K'], ['chamaquitos', 'Chamaquitos, para los más pequeños']].forEach(function (p) {
+    [['deportes', 'Deportes: las entrevistas más vistas'], ['musica', 'Música cubana en 4K'], ['chamaquitos', 'Chamaquitos, para los más pequeños']].forEach(function (p) {
       var xs = [].concat.apply([], red.filter(function (c) { return c.cat === p[0]; }).map(function (c) { return c.largos; })).sort(function (a, b) { return (b.v.n || 0) - (a.v.n || 0); });
       if (xs.length) app.appendChild(fila(p[1], mas(xs, 20).map(function (x) { return tarjeta(x, { canal: 1 }); }), '#cat=' + p[0]));
     });
