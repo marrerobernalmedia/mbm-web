@@ -510,7 +510,7 @@ function render(){
 }
 // «Estreno del día»: se ve la miniatura unos 3 segundos y el video arranca solo ahí mismo, sin botones (Eliam, 30-nov-2026).
 // Dentro de la app arranca con sonido; en el navegador, en silencio y con un botón para activarlo (el navegador no deja otra cosa).
-// Se detiene si la tarjeta sale de la pantalla, si se abre el reproductor o si se cambia de pestaña. En el televisor no se hace.
+// Se pone en pausa si la tarjeta sale de la pantalla (y sigue al volver); se quita si se abre el reproductor o se cambia de pestaña. En el televisor no se hace.
 let heroT = 0, heroIO = null, heroMsg = null;
 function heroStop(){
   clearTimeout(heroT); if (heroIO) { heroIO.disconnect(); heroIO = null; }
@@ -539,8 +539,8 @@ function heroAuto(){
     heroMsg = e => { if (e.source !== f.contentWindow) return; let d; try { d = typeof e.data === "string" ? JSON.parse(e.data) : e.data; } catch (x) { return; }
       if (!d) return; clearInterval(pide); if (d.event === "infoDelivery" && d.info && d.info.playerState === 0) heroStop(); };
     addEventListener("message", heroMsg);
-    // si la tarjeta sale de la pantalla, se detiene
-    heroIO = new IntersectionObserver(es => { if (es.some(x => !x.isIntersecting)) heroStop(); }, { threshold: 0.15 }); heroIO.observe(pic);
+    // si la tarjeta sale de la pantalla se pone en pausa, y al volver a verla sigue por donde iba (Eliam, 30-nov-2026)
+    heroIO = new IntersectionObserver(es => { const x = es[es.length - 1]; cmd(x.isIntersecting ? "playVideo" : "pauseVideo"); }, { threshold: 0.3 }); heroIO.observe(pic);
   };
   heroT = setTimeout(arranca, 3000);
 }
