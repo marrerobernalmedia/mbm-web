@@ -8,7 +8,7 @@
   function el(t, c, txt) { var e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; return e; }
   function dur(s) { if (!s) return ''; var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + ':' + (m < 10 ? '0' : '') : '') + m + ':' + (x < 10 ? '0' : '') + x; }
   function norm(s) { return (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
-  function vistasTxt(n) { if (!n) return ''; if (n >= 1e6) return (n / 1e6).toFixed(1).replace('.0', '') + ' M de vistas'; if (n >= 1e3) return Math.round(n / 1e3) + ' mil vistas'; return n + ' vistas'; }
+  function vistasTxt() { return ''; } // las vistas ordenan el catálogo, pero no se muestran
   function corto(t) { return t.split('|')[0].split('—')[0].trim(); }
   function mini(id, alta) { return 'https://i.ytimg.com/vi/' + id + '/' + (alta ? 'maxresdefault' : 'mqdefault') + '.jpg'; }
   function sub(c) { return 'https://www.youtube.com/channel/' + c.id + '?sub_confirmation=1'; }
