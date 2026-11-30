@@ -312,7 +312,9 @@
   function ver(x) {
     var w = el('div', 'ver g'), marco = el('div', 'marco'), f = el('iframe');
     // Safari (y todo iPhone/iPad) no deja arrancar con sonido: ahí empieza en silencio y se ofrece un botón para activarlo.
-    var ua = navigator.userAgent, mudo = /iPhone|iPad|iPod/.test(ua) || (/Safari/.test(ua) && !/Chrome|Chromium|Edg|OPR|Android/.test(ua));
+    // La app de iPhone/iPad (marca CubaEnCasaApp) sí puede arrancar con sonido: ahí no se silencia.
+    var ua = navigator.userAgent, enApp = /CubaEnCasaApp/.test(ua), ios = /iPhone|iPad|iPod/.test(ua);
+    var mudo = !enApp && (ios || (/Safari/.test(ua) && !/Chrome|Chromium|Edg|OPR|Android/.test(ua)));
     f.src = 'https://www.youtube-nocookie.com/embed/' + x.id + '?autoplay=1&rel=0&playsinline=1&modestbranding=1&enablejsapi=1' + (mudo ? '&mute=1' : '');
     if (mudo) {
       var son = el('button', 'son', '🔊 Toca para activar el sonido'); son.type = 'button';
@@ -322,6 +324,27 @@
         son.remove();
       });
       marco.appendChild(son);
+    } else if (enApp && ios) {
+      // Por si el teléfono no lo deja arrancar solo: si a los 4 segundos no está sonando, se ofrece el botón.
+      var suena = false, oye = function (e) {
+        if (e.source !== f.contentWindow) return;
+        var d; try { d = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch (x) { return; }
+        if (d && d.info && d.info.playerState === 1) suena = true;
+      };
+      addEventListener('message', oye);
+      f.addEventListener('load', function () {
+        try { f.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 1, channel: 'widget' }), '*'); } catch (e) {}
+        setTimeout(function () {
+          removeEventListener('message', oye);
+          if (suena || !f.isConnected) return;
+          var bt = el('button', 'son', '▶ Toca para ver con sonido'); bt.type = 'button';
+          bt.addEventListener('click', function () {
+            ['unMute', 'playVideo'].forEach(function (fn) { f.contentWindow.postMessage(JSON.stringify({ event: 'command', func: fn, args: [] }), '*'); });
+            bt.remove();
+          });
+          marco.appendChild(bt);
+        }, 4000);
+      });
     }
     f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.title = x.v.t;
     marco.appendChild(f); w.appendChild(marco);
