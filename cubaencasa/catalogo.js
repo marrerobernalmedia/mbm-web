@@ -181,7 +181,18 @@
   function abrir(x) { location.hash = 'v=' + x.id; }
   function ver(x) {
     var w = el('div', 'ver g'), marco = el('div', 'marco'), f = el('iframe');
-    f.src = 'https://www.youtube-nocookie.com/embed/' + x.id + '?autoplay=1&rel=0&playsinline=1&modestbranding=1';
+    // Safari (y todo iPhone/iPad) no deja arrancar con sonido: ahí empieza en silencio y se ofrece un botón para activarlo.
+    var ua = navigator.userAgent, mudo = /iPhone|iPad|iPod/.test(ua) || (/Safari/.test(ua) && !/Chrome|Chromium|Edg|OPR|Android/.test(ua));
+    f.src = 'https://www.youtube-nocookie.com/embed/' + x.id + '?autoplay=1&rel=0&playsinline=1&modestbranding=1&enablejsapi=1' + (mudo ? '&mute=1' : '');
+    if (mudo) {
+      var son = el('button', 'son', '🔊 Toca para activar el sonido'); son.type = 'button';
+      son.addEventListener('click', function () {
+        ['unMute', 'playVideo'].forEach(function (fn) { f.contentWindow.postMessage(JSON.stringify({ event: 'command', func: fn, args: [] }), '*'); });
+        f.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'setVolume', args: [100] }), '*');
+        son.remove();
+      });
+      marco.appendChild(son);
+    }
     f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.title = x.v.t;
     marco.appendChild(f); w.appendChild(marco);
     var sm = el('small'), a = el('a', null, x.c.title); a.href = '#c=' + x.c.k; sm.appendChild(a);
