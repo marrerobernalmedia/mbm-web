@@ -354,7 +354,7 @@
 
   function inicio() {
     var red = canales.filter(function (c) { return c.cat !== 'trailers'; });
-    var lam = ['cubaencasa', 'larisa', 'recta', 'lacosa', 'elhome', 'welcome'].map(function (k) { var c = porK[k], u = c && ultimo(c)[0]; return u && { x: u, eti: 'Estreno · ' + c.title }; }).filter(Boolean);
+    var lam = ['cubaencasa', 'larisa', 'recta', 'lacosa', 'elhome', 'welcome', 'chamaquitos'].map(function (k) { var c = porK[k], u = c && ultimo(c)[0]; return u && { x: u, eti: 'Estreno · ' + c.title }; }).filter(Boolean);
     if (lam.length) app.appendChild(heroe(lam));
     var m = el('div', 'marcas g'); red.forEach(function (c) { m.appendChild(marca(c)); }); app.appendChild(m);
     var px = proximos(red); if (px) app.appendChild(px);
