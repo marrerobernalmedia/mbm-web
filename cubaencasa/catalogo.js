@@ -168,8 +168,9 @@
     if (temporadas.length) app.appendChild(filaTemporadas());
     if (comicos.length) {}
     else if (cols.length) app.appendChild(fila('Los Cómicos Más Vistos', mas(cols, 40).map(function (l) { return coleccion(l, 1); }), '#cat=humor'));
-    [['deportes', 'La Pelota, La Pasión de los Cubanos'], ['musica', 'Música Cubana en 4K'], ['chamaquitos', 'Chamaquitos, Para los Más Pequeños']].forEach(function (p) {
+    [['deportes', 'La Pelota, La Pasión de los Cubanos'], ['musica', 'Música Cubana en 4K'], ['chamaquitos', 'Para los Más Pequeños']].forEach(function (p) {
       var xs = [].concat.apply([], red.filter(function (c) { return c.cat === p[0]; }).map(function (c) { return c.largos; })).sort(function (a, b) { return (b.v.n || 0) - (a.v.n || 0); });
+      if (p[0] === 'chamaquitos') xs.sort(function (a, b) { return a.v.d < b.v.d ? 1 : a.v.d > b.v.d ? -1 : 0; }); // los infantiles, del más nuevo al más viejo
       if (xs.length) app.appendChild(fila(p[1], mas(xs, 20).map(function (x) { return tarjeta(x, { canal: 1 }); }), '#cat=' + p[0]));
     });
   }
