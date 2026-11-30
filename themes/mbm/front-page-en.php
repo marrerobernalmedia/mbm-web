@@ -76,7 +76,7 @@
   <div class="wrap">
     <div class="kicker">Apps</div>
     <h2>Our shows, on your phone.</h2>
-    <p class="lead">Two free apps with every episode, the week's premieres and alerts when a new one drops. Both are on Google Play and the App Store.</p>
+    <p class="lead">Three free apps with every episode and the week's premieres. All three are on Google Play; El Home de la Risa and Recta Al Pecho are on the App Store too.</p>
     <div class="apps">
       <div class="app">
         <img src="<?php echo esc_url(get_theme_file_uri('img/marcas/elhome.png')); ?>" alt="El Home de la Risa">
@@ -99,6 +99,17 @@
             <a class="btn btn-acc" href="https://marrerobernalmedia.com/recta/?lang=en" target="_blank" rel="noopener">Open the app</a>
             <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=com.marrerobernalmedia.recta" target="_blank" rel="noopener">Get it on Google Play</a>
             <a class="btn btn-ghost" href="https://apps.apple.com/app/recta-al-pecho/id6836433496" target="_blank" rel="noopener">Get it on the App Store</a>
+          </div>
+        </div>
+      </div>
+      <div class="app">
+        <img src="<?php echo esc_url(get_theme_file_uri('img/marcas/cubaencasa.png')); ?>" alt="Cuba en Casa">
+        <div>
+          <h3>Cuba en Casa</h3>
+          <p>The Cuban entertainment portal: comedy, baseball, music and kids' songs from the whole network, in one place.</p>
+          <div class="ctas">
+            <a class="btn btn-acc" href="https://www.cubaencasa.com/" target="_blank" rel="noopener">Open the site</a>
+            <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=com.marrerobernalmedia.cubaencasa" target="_blank" rel="noopener">Get it on Google Play</a>
           </div>
         </div>
       </div>
