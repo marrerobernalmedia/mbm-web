@@ -44,7 +44,7 @@
     s.appendChild(hd);
     var filas = [], enLista = {}, todos = Object.keys(c.videos).sort(function (x, y) { return c.videos[x].d < c.videos[y].d ? 1 : -1; });
     var largos = todos.filter(function (id) { var x = c.videos[id].s; return !x || x > 180; });
-    if (largos.length) filas.push(['Lo último', largos.slice(0, 30)]);
+    if (largos.length > 30) filas.push(['Lo último', largos.slice(0, 30)]);
     c.lists.forEach(function (l) { l.v.forEach(function (id) { enLista[id] = 1; }); filas.push([l.t, l.v]); });
     var sueltos = largos.filter(function (id) { return !enLista[id]; });
     if (sueltos.length && c.lists.length) filas.push(['Más videos', sueltos]);
