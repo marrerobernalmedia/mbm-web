@@ -3,7 +3,7 @@
   var app = document.getElementById('app'), nav = document.getElementById('sec'), buscar = document.getElementById('buscar');
   var CATS = [['', 'Inicio'], ['humor', 'Humor'], ['deportes', 'Deportes'], ['musica', 'Música'], ['chamaquitos', 'Infantiles']];
   var COLOR = { cubaencasa: ['#1F4E9C', '#8E1F2F'], larisa: ['#8E1F2F', '#2A1D15'], elhome: ['#B5651D', '#2A1D15'], lacosa: ['#2E7D4F', '#12261A'], welcome: ['#5B3A8E', '#1B1230'], recta: ['#1F4E9C', '#0E1E3D'], chamaquitos: ['#E8AE3C', '#C2541D'], mbm: ['#444', '#111'] };
-  var canales = [], porK = {}, porLista = {}, reloj, arrastro = false;
+  var canales = [], porK = {}, porLista = {}, porVideo = {}, reloj, arrastro = false;
 
   function el(t, c, txt) { var e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; return e; }
   function dur(s) { if (!s) return ''; var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + ':' + (m < 10 ? '0' : '') : '') + m + ':' + (x < 10 ? '0' : '') + x; }
@@ -18,6 +18,7 @@
     canales.forEach(function (c) {
       porK[c.k] = c;
       c.todos = Object.keys(c.videos).map(function (id) { return { c: c, id: id, v: c.videos[id] }; });
+      c.todos.forEach(function (x) { if (!porVideo[x.id]) porVideo[x.id] = x; });
       c.largos = c.todos.filter(largo).sort(function (a, b) { return (b.v.n || 0) - (a.v.n || 0); });
       var visto = {};
       c.cols = c.lists.map(function (l) {
@@ -83,7 +84,7 @@
       b.addEventListener('click', function () { ve(n); arranca(); }); pts.appendChild(b);
     });
     function ve(n) { i = n; els.forEach(function (e, k) { e.classList.toggle('on', k === n); }); [].forEach.call(pts.children, function (b, k) { b.setAttribute('aria-pressed', k === n ? 'true' : 'false'); }); }
-    function arranca() { clearInterval(reloj); if (laminas.length > 1 && !matchMedia('(prefers-reduced-motion:reduce)').matches) reloj = setInterval(function () { if (!modal && document.contains(h)) ve((i + 1) % laminas.length); }, 7000); }
+    function arranca() { clearInterval(reloj); if (laminas.length > 1 && !matchMedia('(prefers-reduced-motion:reduce)').matches) reloj = setInterval(function () { if (document.contains(h)) ve((i + 1) % laminas.length); }, 7000); }
     if (laminas.length > 1) {
       h.appendChild(pts);
       // Deslizar con el dedo (o arrastrar con el ratón) a izquierda y derecha.
@@ -164,10 +165,11 @@
   }
 
   function ruta() {
-    var h = decodeURIComponent(location.hash.slice(1)), m = h.match(/^(c|l|cat|q)=(.+)$/), cat = '';
+    var h = decodeURIComponent(location.hash.slice(1)), m = h.match(/^(c|l|cat|q|v)=(.+)$/), cat = '';
     clearInterval(reloj); app.textContent = '';
     if (m && m[1] === 'c' && porK[m[2]]) { canal(porK[m[2]]); cat = porK[m[2]].cat; }
     else if (m && m[1] === 'l' && porLista[m[2]]) { lista(porLista[m[2]]); cat = porLista[m[2]].c.cat; }
+    else if (m && m[1] === 'v' && porVideo[m[2]]) { ver(porVideo[m[2]]); cat = porVideo[m[2]].c.cat; }
     else if (m && m[1] === 'cat') { categoria(m[2]); cat = m[2]; }
     else if (m && m[1] === 'q') { busca(m[2]); cat = null; }
     else inicio();
@@ -175,23 +177,26 @@
     if (!(m && m[1] === 'q')) { buscar.value = ''; scrollTo(0, 0); }
   }
 
-  var modal = null;
-  function cerrar() { if (modal) { modal.remove(); modal = null; document.removeEventListener('keydown', tecla); } }
-  function tecla(e) { if (e.key === 'Escape') cerrar(); }
-  function abrir(x) {
-    cerrar();
-    modal = el('div', 'modal'); modal.setAttribute('role', 'dialog'); modal.setAttribute('aria-modal', 'true');
-    var caja = el('div', 'caja'), marco = el('div', 'marco'), f = el('iframe');
-    f.src = 'https://www.youtube-nocookie.com/embed/' + x.id + '?autoplay=1&rel=0&playsinline=1';
+  // Reproductor en la misma página: sin ventana emergente y con reproducción automática.
+  function abrir(x) { location.hash = 'v=' + x.id; }
+  function ver(x) {
+    var w = el('div', 'ver g'), marco = el('div', 'marco'), f = el('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + x.id + '?autoplay=1&rel=0&playsinline=1&modestbranding=1';
     f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.title = x.v.t;
-    marco.appendChild(f); caja.appendChild(marco);
-    var inf = el('div', 'inf'); inf.appendChild(el('b', null, x.v.t));
-    var s = el('a', 'bt yt', 'Suscríbete a ' + x.c.title); s.href = sub(x.c); s.target = '_blank'; s.rel = 'noopener';
-    var y = el('a', 'bt', 'Ver en YouTube'); y.href = 'https://youtu.be/' + x.id; y.target = '_blank'; y.rel = 'noopener';
-    var c = el('button', 'bt p', 'Cerrar'); c.type = 'button'; c.addEventListener('click', cerrar);
-    inf.appendChild(s); inf.appendChild(y); inf.appendChild(c); caja.appendChild(inf); modal.appendChild(caja);
-    modal.addEventListener('click', function (e) { if (e.target === modal) cerrar(); });
-    document.addEventListener('keydown', tecla); document.body.appendChild(modal); c.focus();
+    marco.appendChild(f); w.appendChild(marco);
+    var sm = el('small'), a = el('a', null, x.c.title); a.href = '#c=' + x.c.k; sm.appendChild(a);
+    w.appendChild(sm); w.appendChild(el('h1', null, x.v.t));
+    w.appendChild(el('p', null, [vistasTxt(x.v.n), dur(x.v.s)].filter(Boolean).join(' · ')));
+    app.appendChild(w);
+    var col = x.c.cols.filter(function (l) { return l.xs.length < 60 && l.xs.some(function (y) { return y.id === x.id; }); })[0];
+    function sin(xs) { return xs.filter(function (y) { return y.id !== x.id; }); }
+    if (col && col.xs.length > 1) app.appendChild(fila('Más de ' + corto(col.t), mas(sin(col.xs)).map(function (y) { return tarjeta(y); }), '#l=' + col.id));
+    var otros = sin(x.c.largos);
+    if (otros.length) app.appendChild(fila('Lo más visto de ' + x.c.title, mas(otros).map(function (y) { return tarjeta(y); }), '#c=' + x.c.k));
+    if (otros.length < 6) {
+      var red = [].concat.apply([], canales.filter(function (c) { return c.cat !== 'trailers' && c !== x.c; }).map(function (c) { return c.largos; })).sort(function (a, b) { return (b.v.n || 0) - (a.v.n || 0); });
+      app.appendChild(fila('Lo más visto en Cuba en Casa', mas(red).map(function (y) { return tarjeta(y, { canal: 1 }); })));
+    }
   }
 
   CATS.forEach(function (c) { var a = el('a', null, c[1]); a.href = c[0] ? '#cat=' + c[0] : '#'; a.dataset.k = c[0]; nav.appendChild(a); });
