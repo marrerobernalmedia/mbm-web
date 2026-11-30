@@ -1,0 +1,14 @@
+# www.cubaencasa.com — sitio estático; las páginas de /humor/, /humorista/…, /show/… y /canal/… las genera tools/build_cubaencasa_seo.js
+ErrorDocument 404 /404.html
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # La vista previa vieja (marrerobernalmedia.com/cubaencasa/) y el dominio sin www mandan al sitio.
+  RewriteCond %{HTTP_HOST} marrerobernalmedia\.com$ [NC]
+  RewriteRule ^(.*)$ https://www.cubaencasa.com/$1 [R=301,L]
+  RewriteCond %{HTTP_HOST} ^cubaencasa\.com$ [NC]
+  RewriteRule ^(.*)$ https://www.cubaencasa.com/$1 [R=301,L]
+  # Un cómico, show o canal que todavía no tiene su página generada abre igual: el sitio lo resuelve al cargar.
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^(humor|deportes|musica|infantiles|(canal|humorista|show)/[a-z0-9-]+)/?$ /index.html [L]
+</IfModule>
