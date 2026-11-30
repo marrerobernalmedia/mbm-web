@@ -161,8 +161,6 @@
     var todos = [].concat.apply([], red.filter(function (c) { return c.cat === 'humor'; }).map(function (c) { return c.largos; }));
     var top = todos.slice().sort(function (a, b) { return (b.v.n || 0) - (a.v.n || 0); });
     app.appendChild(fila('Los 10 Más Vistos del Humor Cubano', mas(top, 10).map(function (x, n) { return tarjeta(x, { canal: 1, num: n + 1 }); })));
-    var nuevos = [].concat.apply([], red.map(function (c) { return mas(ultimo(c), 6); })).sort(function (a, b) { return a.v.d < b.v.d ? 1 : -1; });
-    app.appendChild(fila('Estrenos', mas(nuevos, 18).map(function (x) { return tarjeta(x); })));
     var cols = [].concat.apply([], red.filter(function (c) { return c.cat === 'humor'; }).map(function (c) { return c.cols; })).filter(function (l) { return l.comico; }).sort(function (a, b) { return b.n - a.n; });
     if (comicos.length) app.appendChild(fila('Los Cómicos', comicos.map(comicoTarjeta)));
     if (temporadas.length) app.appendChild(filaTemporadas());
