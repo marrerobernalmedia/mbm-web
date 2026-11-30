@@ -60,7 +60,9 @@ h2{font-family:var(--display);font-weight:400;font-size:20px;margin:0 0 8px;disp
 h2 small{font-family:var(--body);font-size:12.5px;color:var(--mute)}
 
 .hero{border-radius:18px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
-.pic{position:relative}
+.pic{position:relative;display:block;color:inherit;text-decoration:none}
+.pic iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.pic .hsnd{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:2;border:0;border-radius:999px;padding:9px 15px;background:rgba(0,0,0,.82);color:#fff;font:inherit;font-weight:700;font-size:13.5px;cursor:pointer;white-space:nowrap}
 .pic img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
 .tag{position:absolute;top:12px;left:12px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:5px 9px;border-radius:999px;background:var(--door);color:#fff}
 .hero .body{padding:14px 16px 16px}
@@ -474,9 +476,8 @@ function inicio(){
   const funny = D.comics.slice(0, window.matchMedia("(min-width: 900px)").matches ? 12 : 10);
   return `<div class="home-top"><div>
   ${latest ? (() => { const sh = SH[showOf[latest]] || SH.lrecs; const f = V[latest].f || ""; const tag = "● Estreno del día";
-    return `<section><div class="hero"><div class="pic"><img src="${V[latest].img ? V[latest].img : window.THUMB_REMOTE ? "https://i.ytimg.com/vi/" + latest + "/maxresdefault.jpg" : img(latest)}" onerror="this.onerror=null;this.src='${img(latest)}'" alt="${esc(V[latest].t)}"><span class="tag">${tag}</span></div>
-    <div class="body"><span class="show" style="--sc:${sh.col}">${esc(sname(sh))}${V[latest].n ? " " + esc(V[latest].n) : ""}</span><h3>${esc(tt(latest))}</h3>${who(latest)}
-    <div class="btns"><a class="btn yt" href="${YTU(latest)}" target="_blank" rel="noopener">▶ Verlo ahora</a>${next ? `<button class="btn ghost" data-open-sheet>🔔 Avísame</button>` : ""}<button class="btn ghost" data-share="${latest}" data-t="${esc(V[latest].t)}">📤 Compartir</button></div></div></div></section>`; })() : ""}
+    return `<section><div class="hero" data-auto="${latest}"><a class="pic" href="${YTU(latest)}" target="_blank" rel="noopener"><img src="${V[latest].img ? V[latest].img : window.THUMB_REMOTE ? "https://i.ytimg.com/vi/" + latest + "/maxresdefault.jpg" : img(latest)}" onerror="this.onerror=null;this.src='${img(latest)}'" alt="${esc(V[latest].t)}"><span class="tag">${tag}</span></a>
+    <div class="body"><span class="show" style="--sc:${sh.col}">${esc(sname(sh))}${V[latest].n ? " " + esc(V[latest].n) : ""}</span><h3>${esc(tt(latest))}</h3>${who(latest)}</div></div></section>`; })() : ""}
   ${upnext ? `<section class="deskonly">${H("Próximos estrenos en la red")}<div class="uplist">${upnext}</div></section>` : ""}
   </div><div>
   ${upmob ? `<section class="mobonly">${H("Lo que viene en la red")}<div class="uplist">${upmob}</div></section>` : ""}
@@ -548,7 +549,47 @@ function render(){
   view.innerHTML = (q.trim() ? search(q) : ({inicio, shows, humoristas, noticias, entradas}[tab])()) + fbStrip();
   tchips();
   if (window.ENTRADAS && !q.trim() && tab === "entradas") ENTRADAS.pintar();
+  heroAuto();
 }
+// «Estreno del día»: se ve la miniatura unos 3 segundos y el video arranca solo ahí mismo, sin botones (Eliam, 30-nov-2026).
+// Dentro de la app arranca con sonido; en el navegador, en silencio y con un botón para activarlo (el navegador no deja otra cosa).
+// Se detiene si la tarjeta sale de la pantalla, si se abre el reproductor o si se cambia de pestaña. En el televisor no se hace.
+let heroT = 0, heroIO = null, heroMsg = null;
+function heroStop(){
+  clearTimeout(heroT); if (heroIO) { heroIO.disconnect(); heroIO = null; }
+  if (heroMsg) { removeEventListener("message", heroMsg); heroMsg = null; }
+  document.querySelectorAll(".hero .pic iframe, .hero .pic .hsnd").forEach(e => e.remove());
+}
+function heroAuto(){
+  heroStop();
+  const h = view.querySelector(".hero[data-auto]"); if (!h) return;
+  if (document.documentElement.classList.contains("tv") || /MBMTV/.test(navigator.userAgent)) return;
+  const pic = h.querySelector(".pic"), id = h.dataset.auto;
+  const NAT = !!(window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform());
+  const libre = () => document.contains(pic) && !document.hidden && !document.querySelector(".mbp:not([hidden])") && sheet.hidden && !pic.querySelector("iframe");
+  const arranca = () => {
+    if (!libre()) return;
+    const r = pic.getBoundingClientRect(); if (r.bottom < 80 || r.top > innerHeight - 80) return; // no está a la vista
+    const f = document.createElement("iframe");
+    f.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&playsinline=1&rel=0&modestbranding=1&enablejsapi=1" + (NAT ? "" : "&mute=1");
+    f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true; f.title = pic.querySelector("img").alt;
+    pic.appendChild(f);
+    const cmd = fn => { try { f.contentWindow.postMessage(JSON.stringify({ event: "command", func: fn, args: [] }), "*"); } catch (e) {} };
+    if (!NAT) { const b = document.createElement("button"); b.type = "button"; b.className = "hsnd"; b.textContent = "🔊 Toca para activar el sonido";
+      b.addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); cmd("unMute"); cmd("playVideo"); b.remove(); }); pic.appendChild(b); }
+    // al terminar el video vuelve la miniatura
+    const pide = setInterval(() => { if (!f.isConnected) return clearInterval(pide); try { f.contentWindow.postMessage(JSON.stringify({ event: "listening", id: 1, channel: "widget" }), "*"); } catch (e) {} }, 1000);
+    heroMsg = e => { if (e.source !== f.contentWindow) return; let d; try { d = typeof e.data === "string" ? JSON.parse(e.data) : e.data; } catch (x) { return; }
+      if (!d) return; clearInterval(pide); if (d.event === "infoDelivery" && d.info && d.info.playerState === 0) heroStop(); };
+    addEventListener("message", heroMsg);
+    // si la tarjeta sale de la pantalla, se detiene
+    heroIO = new IntersectionObserver(es => { if (es.some(x => !x.isIntersecting)) heroStop(); }, { threshold: 0.15 }); heroIO.observe(pic);
+  };
+  heroT = setTimeout(arranca, 3000);
+}
+// Al abrir el reproductor (o al tocar la propia tarjeta) el video de la tarjeta se quita: no deben sonar dos a la vez.
+document.addEventListener("click", e => { if (e.target.closest('a[href*="youtu"], [data-open-sheet], nav.tabs button')) heroStop(); }, true);
+document.addEventListener("visibilitychange", () => { if (document.hidden) heroStop(); });
 function go(t){
   tab = t; document.getElementById("q").value = "";
   document.querySelectorAll("nav.tabs button").forEach(x => x.setAttribute("aria-selected", x.dataset.tab === t));
