@@ -42,13 +42,21 @@
     d.appendChild(el('small', null, c.sub)); d.appendChild(el('h3', null, c.title)); hd.appendChild(d);
     var a = el('a', null, 'Suscríbete'); a.href = 'https://www.youtube.com/channel/' + c.id + '?sub_confirmation=1'; a.target = '_blank'; a.rel = 'noopener'; hd.appendChild(a);
     s.appendChild(hd);
-    var filas = [], enLista = {}, todos = Object.keys(c.videos).sort(function (x, y) { return c.videos[x].d < c.videos[y].d ? 1 : -1; });
-    var largos = todos.filter(function (id) { var x = c.videos[id].s; return !x || x > 180; });
-    if (largos.length > 30) filas.push(['Lo último', largos.slice(0, 30)]);
-    c.lists.forEach(function (l) { l.v.forEach(function (id) { enLista[id] = 1; }); filas.push([l.t, l.v]); });
+    var filas = [], enLista = {};
+    function vistas(id) { return (c.videos[id] && c.videos[id].n) || 0; }
+    function porVistas(ids) { return ids.slice().sort(function (x, y) { return vistas(y) - vistas(x); }); }
+    function esLargo(id) { var x = c.videos[id].s; return !x || x > 180; }
+    var todos = porVistas(Object.keys(c.videos)), largos = todos.filter(esLargo);
+    if (largos.length > 30) filas.push(['Lo más visto', largos.slice(0, 30)]);
+    // Las listas van de la más vista a la menos vista, y dentro de cada una, primero lo que más ha visto la gente.
+    c.lists.map(function (l) {
+      var ids = porVistas(l.v.filter(function (id) { return c.videos[id]; }));
+      ids.forEach(function (id) { enLista[id] = 1; });
+      return { t: l.t, v: ids, n: ids.reduce(function (a, id) { return a + vistas(id); }, 0) };
+    }).sort(function (a, b) { return b.n - a.n; }).forEach(function (l) { if (l.v.length) filas.push([l.t, l.v]); });
     var sueltos = largos.filter(function (id) { return !enLista[id]; });
     if (sueltos.length && c.lists.length) filas.push(['Más videos', sueltos]);
-    var cortos = todos.filter(function (id) { var x = c.videos[id].s; return x && x <= 180 && !enLista[id]; });
+    var cortos = todos.filter(function (id) { return !esLargo(id) && !enLista[id]; });
     if (cortos.length) filas.push(['Cortos', cortos]);
     var puestas = 0;
     function pon(n) { for (; puestas < Math.min(n, filas.length); puestas++) s.insertBefore(fila(c, filas[puestas][0], filas[puestas][1]), mas); if (puestas >= filas.length) mas.remove(); }
@@ -63,12 +71,14 @@
     var cs = canales.filter(function (c) { return cat === 'todo' ? c.cat !== 'trailers' : c.cat === cat; });
     if (q) {
       var g = el('div', 'cat-rejilla'), n = 0, pal = q.split(/\s+/);
+      var hallados = [];
       canales.forEach(function (c) {
         Object.keys(c.videos).forEach(function (id) {
-          if (n >= 150) return; var t = norm(c.videos[id].t);
-          if (pal.every(function (p) { return t.indexOf(p) >= 0; })) { g.appendChild(tarjeta(c, id, true)); n++; }
+          var t = norm(c.videos[id].t);
+          if (pal.every(function (p) { return t.indexOf(p) >= 0; })) hallados.push([c, id, c.videos[id].n || 0]);
         });
       });
+      hallados.sort(function (a, b) { return b[2] - a[2]; }).slice(0, 150).forEach(function (h) { g.appendChild(tarjeta(h[0], h[1], true)); n++; });
       cuerpo.appendChild(n ? g : el('p', 'cat-vacio', 'No encontramos videos con «' + buscar.value.trim() + '». Prueba con el nombre de un cómico, un pelotero o un tema.'));
       return;
     }

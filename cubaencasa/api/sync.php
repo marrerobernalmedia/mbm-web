@@ -16,7 +16,7 @@ const CEC_MAX_AGE = 72000; // 20 h
 
 $pick = null; $oldest = PHP_INT_MAX;
 foreach (cec_channels() as $c) {
-    $f = "$dir/{$c['k']}.json";
+    $f = "$dir/{$c['k']}.v2.json";
     $t = is_file($f) ? filemtime($f) : 0;
     if (time() - $t < CEC_MAX_AGE) continue;
     if ($t < $oldest) { $oldest = $t; $pick = $c; }
@@ -83,8 +83,11 @@ try {
     } while ($tok);
 
     foreach (array_chunk(array_keys($videos), 50) as $chunk) {
-        $j = yt('videos', ['part' => 'contentDetails', 'id' => implode(',', $chunk), 'maxResults' => 50]);
-        foreach ($j['items'] ?? [] as $v) $videos[$v['id']]['s'] = iso_seconds($v['contentDetails']['duration'] ?? '');
+        $j = yt('videos', ['part' => 'contentDetails,statistics', 'id' => implode(',', $chunk), 'maxResults' => 50]);
+        foreach ($j['items'] ?? [] as $v) {
+            $videos[$v['id']]['s'] = iso_seconds($v['contentDetails']['duration'] ?? '');
+            $videos[$v['id']]['n'] = (int)($v['statistics']['viewCount'] ?? 0);
+        }
     }
 
     $data = [
@@ -93,13 +96,13 @@ try {
         'handle' => $ch['snippet']['customUrl'] ?? '',
         'at' => time(), 'lists' => $lists, 'videos' => $videos,
     ];
-    $tmp = "$dir/{$pick['k']}.json.tmp";
+    $tmp = "$dir/{$pick['k']}.v2.json.tmp";
     file_put_contents($tmp, json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
-    rename($tmp, "$dir/{$pick['k']}.json");
+    rename($tmp, "$dir/{$pick['k']}.v2.json");
     echo json_encode(['ok' => true, 'k' => $pick['k'], 'videos' => count($videos), 'lists' => count($lists)]);
 } catch (Exception $e) {
     // Si falla, se deja la copia anterior y se reintenta en una hora.
-    if (is_file("$dir/{$pick['k']}.json")) @touch("$dir/{$pick['k']}.json", time() - CEC_MAX_AGE + 3600);
+    if (is_file("$dir/{$pick['k']}.v2.json")) @touch("$dir/{$pick['k']}.v2.json", time() - CEC_MAX_AGE + 3600);
     echo json_encode(['ok' => false, 'k' => $pick['k'], 'e' => $e->getMessage()]);
 }
 flock($lock, LOCK_UN);

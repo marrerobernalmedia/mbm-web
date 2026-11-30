@@ -6,7 +6,7 @@ header('Cache-Control: public, max-age=900');
 $dir = cec_cache_dir();
 $out = [];
 if ($dir) foreach (cec_channels() as $c) {
-    $f = "$dir/{$c['k']}.json";
+    $f = "$dir/{$c['k']}.v2.json";
     if (is_file($f)) { $j = json_decode(file_get_contents($f), true); if ($j) $out[] = $j; }
 }
 if (!ob_start('ob_gzhandler')) ob_start();
