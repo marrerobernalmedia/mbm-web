@@ -72,7 +72,7 @@ function iso_seconds($d) {
 }
 
 try {
-    $q = ['part' => 'snippet,contentDetails', 'maxResults' => 1];
+    $q = ['part' => 'snippet,contentDetails,statistics', 'maxResults' => 1];
     if (!empty($pick['id'])) $q['id'] = $pick['id']; else $q['forHandle'] = $pick['handle'];
     $ch = yt('channels', $q)['items'][0] ?? null;
     if (!$ch) throw new Exception('canal');
@@ -112,6 +112,7 @@ try {
         'k' => $pick['k'], 'id' => $cid, 'cat' => $pick['cat'], 'sub' => $pick['sub'],
         'title' => $ch['snippet']['title'] ?? $pick['sub'],
         'handle' => $ch['snippet']['customUrl'] ?? '',
+        'subs' => (int)($ch['statistics']['subscriberCount'] ?? 0), // suscriptores públicos (YouTube los redondea pasados los 1,000)
         'at' => time(), 'lists' => $lists, 'videos' => $videos,
     ];
     $tmp = "$dir/{$pick['k']}.v2.json.tmp";
