@@ -76,9 +76,7 @@
       if (n) im.loading = 'lazy';
       var t = el('div', 'txt'); t.appendChild(el('span', 'eti', L.eti)); t.appendChild(el('h1', null, L.x.v.t));
       t.appendChild(el('p', null, [L.x.c.title, vistasTxt(L.x.v.n)].filter(Boolean).join(' · ')));
-      var bs = el('div', 'bts'), p = el('button', 'bt p', '▶ Reproducir'); p.type = 'button'; p.addEventListener('click', function () { abrir(L.x); });
-      var s = el('a', 'bt', 'Ver el canal'); s.href = '#c=' + L.x.c.k;
-      bs.appendChild(p); bs.appendChild(s); t.appendChild(bs);
+      t.style.cursor = 'pointer'; t.addEventListener('click', function () { if (!arrastro) abrir(L.x); });
       im.draggable = false; im.addEventListener('click', function () { if (!arrastro) abrir(L.x); }); d.appendChild(im); d.appendChild(t); h.appendChild(d); els.push(d);
       var b = el('button'); b.type = 'button'; b.setAttribute('aria-label', 'Destacado ' + (n + 1)); b.setAttribute('aria-pressed', n ? 'false' : 'true'); b.appendChild(el('i'));
       b.addEventListener('click', function () { ve(n); arranca(); }); pts.appendChild(b);
