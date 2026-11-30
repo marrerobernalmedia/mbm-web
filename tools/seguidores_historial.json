@@ -3838,6 +3838,13 @@
 {
 "fecha": "2026-11-29",
 "red": "Instagram",
+"cuenta": "cubaencasa",
+"seguidores": 11,
+"fuente": "Eliam (lectura manual)"
+},
+{
+"fecha": "2026-11-29",
+"red": "Instagram",
 "cuenta": "elhome",
 "seguidores": 4131,
 "fuente": "Pepe (API de Meta)"

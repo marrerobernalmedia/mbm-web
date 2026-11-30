@@ -55,7 +55,7 @@
       </a>
       <a class="ch" href="https://www.cubaencasa.com/" target="_blank" rel="noopener">
         <div class="cover" style="background-image:url(<?php echo esc_url(get_theme_file_uri('img/cubaencasa.jpg')); ?>)"></div>
-        <div class="body"><img class="av" src="<?php echo esc_url(get_theme_file_uri('img/av_cubaencasa.jpg')); ?>" alt="Cuba en Casa"><div><h3>Cuba en Casa</h3><p>El portal del entretenimiento cubano: humor, pelota, música e infantiles en un solo lugar. Nuevo.</p><span class="n"><span data-seg="yt.cubaencasa">6</span> en YouTube · <span data-seg="fb.cubaencasa">32</span> en Facebook</span></div></div>
+        <div class="body"><img class="av" src="<?php echo esc_url(get_theme_file_uri('img/av_cubaencasa.jpg')); ?>" alt="Cuba en Casa"><div><h3>Cuba en Casa</h3><p>El portal del entretenimiento cubano: humor, pelota, música e infantiles en un solo lugar. Nuevo.</p><span class="n"><span data-seg="yt.cubaencasa">6</span> en YouTube · <span data-seg="fb.cubaencasa">32</span> en Facebook · <span data-seg="ig.cubaencasa">11</span> en Instagram</span></div></div>
       </a>
     </div>
   </div>
