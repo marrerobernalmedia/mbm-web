@@ -1,0 +1,16 @@
+{
+  "appId": "com.marrerobernalmedia.cubaencasa",
+  "appName": "Cuba en Casa",
+  "webDir": "www",
+  "backgroundColor": "#120C09",
+  "server": {
+    "url": "https://www.cubaencasa.com/",
+    "errorPath": "offline.html",
+    "allowNavigation": ["www.cubaencasa.com", "cubaencasa.com", "*.youtube.com", "youtube.com", "*.youtube-nocookie.com", "*.ytimg.com", "*.googlevideo.com"]
+  },
+  "android": {
+    "appendUserAgent": "CECTV CECTVFS",
+    "backgroundColor": "#120C09",
+    "allowMixedContent": false
+  }
+}

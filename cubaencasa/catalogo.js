@@ -68,7 +68,7 @@
 
   function tarjeta(x, o) {
     o = o || {};
-    var b = el('button', 'v'); b.type = 'button';
+    var b = el('button', 'v'); b.type = 'button'; b.dataset.id = x.id;
     var m = el('div', 'mini'), i = el('img'); i.loading = 'lazy'; i.decoding = 'async'; i.alt = ''; i.src = mini(x.id);
     m.appendChild(i); if (x.v.s) m.appendChild(el('span', 'dur', dur(x.v.s))); if (o.num) m.appendChild(el('span', 'num', o.num));
     b.appendChild(m); b.appendChild(el('div', 'tit', x.v.t));
@@ -325,6 +325,7 @@
     }
     f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.title = x.v.t;
     marco.appendChild(f); w.appendChild(marco);
+    if (window.CECTV) window.CECTV.ver(marco, f); // en el televisor: a toda la pantalla y con el control remoto
     var sm = el('small'), a = el('a', null, x.c.title); a.href = dir('c=' + x.c.k); sm.appendChild(a);
     w.appendChild(sm); w.appendChild(el('h1', null, x.v.t));
     w.appendChild(el('p', null, [vistasTxt(x.v.n), dur(x.v.s)].filter(Boolean).join(' · ')));
