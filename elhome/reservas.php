@@ -14,12 +14,17 @@
 //   GET  ?c=TOKEN                      → página del enlace de WhatsApp para confirmar o cancelar (reservas-confirmar.php)
 require __DIR__ . '/reservas-lib.php';
 header('Cache-Control: no-store');
+// Cuba en Casa (sitio y app) usa estas mismas entradas: mismo archivo de reservas, mismas reglas.
+$origen = $_SERVER['HTTP_ORIGIN'] ?? '';
+if (in_array($origen, ['https://www.cubaencasa.com', 'https://cubaencasa.com'], true)) { header("Access-Control-Allow-Origin: $origen"); header('Vary: Origin'); }
 al_dia();
 if (isset($_GET['c']) || isset($_POST['c'])) { require __DIR__ . '/reservas-confirmar.php'; exit; }
 header('Content-Type: application/json; charset=utf-8');
 
 $accion = $_POST['accion'] ?? $_GET['accion'] ?? '';
 $G = grabaciones();
+
+if ($accion === 'grabaciones') { echo @file_get_contents(__DIR__ . '/grabaciones.json') ?: '[]'; exit; }
 
 if ($accion === 'cupos') {
   $db = leer_reservas();

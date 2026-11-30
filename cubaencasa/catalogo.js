@@ -2,11 +2,13 @@
 (function () {
   var app = document.getElementById('app'), nav = document.getElementById('sec'), buscar = document.getElementById('buscar');
   var CATS = [['', 'Inicio'], ['humor', 'Humor'], ['deportes', 'Deportes'], ['musica', 'Música'], ['chamaquitos', 'Infantiles']];
+  var TV = document.documentElement.classList.contains('tv') || /CECTV/.test(navigator.userAgent);
+  if (!TV) CATS.push(['entradas', 'Entradas']); // entradas gratis a las grabaciones: las mismas de El Home (en el televisor no van)
   var COLOR = { cubaencasa: ['#1F4E9C', '#8E1F2F'], larisa: ['#8E1F2F', '#2A1D15'], elhome: ['#2A1D15', '#0E0A08'], lacosa: ['#8FD19E', '#2E7D4F'], welcome: ['#5B3A8E', '#1B1230'], recta: ['#1F4E9C', '#0E1E3D'], chamaquitos: ['#E8AE3C', '#C2541D'], mbm: ['#444', '#111'] };
   var canales = [], porK = {}, porLista = {}, porVideo = {}, porProx = {}, reloj, arrastro = false;
   // Direcciones propias (indexables) de cada vista: /humor/, /humorista/<nombre>/, /show/<nombre>/, /canal/<nombre>/.
   // tools/build_cubaencasa_seo.js genera la página de cada una con las mismas reglas; si cambian aquí, cambian allá.
-  var CATP = { humor: 'humor', deportes: 'deportes', musica: 'musica', chamaquitos: 'infantiles' }, PCAT = { humor: 'humor', deportes: 'deportes', musica: 'musica', infantiles: 'chamaquitos' };
+  var CATP = { humor: 'humor', deportes: 'deportes', musica: 'musica', chamaquitos: 'infantiles', entradas: 'entradas' }, PCAT = { humor: 'humor', deportes: 'deportes', musica: 'musica', infantiles: 'chamaquitos', entradas: 'entradas' };
   var pags = {}, listo = false, vista = null, TIT = document.title;
   function pagina(l, p) { if (p && (!pags[p] || pags[p].id === l.id)) { pags[p] = l; l.p = p; } }
   function dir(r) {
@@ -389,6 +391,7 @@
     else if (m && m[1] === 'l' && porLista[m[2]]) { lista(porLista[m[2]]); cat = porLista[m[2]].c.cat; t = titulo(corto(porLista[m[2]].t)); }
     else if (m && m[1] === 'v' && (porVideo[m[2]] || porProx[m[2]])) { var xv = porVideo[m[2]] || porProx[m[2]]; ver(xv); cat = xv.c.cat; t = xv.v.t; }
     else if (m && m[1] === 'h' && porComico[m[2]]) { comico(porComico[m[2]]); cat = 'humor'; t = porComico[m[2]].nombre; }
+    else if (m && m[1] === 'cat' && m[2] === 'entradas') { entradas(); cat = 'entradas'; t = 'Entradas Gratis a las Grabaciones'; }
     else if (m && m[1] === 'cat') { categoria(m[2]); cat = m[2]; t = ({ humor: 'Humor Cubano', deportes: 'Béisbol Cubano', musica: 'Música Cubana', chamaquitos: 'Infantiles' })[m[2]] || ''; }
     else if (m && m[1] === 'q') { busca(m[2]); cat = null; }
     else inicio();
@@ -398,6 +401,25 @@
   }
 
   // Reproductor en la misma página: sin ventana emergente y con reproducción automática.
+  // Entradas gratis a las grabaciones: la misma pieza y la misma lista de reservas de El Home (elhome/entradas.js); se reservan solo dentro de la app.
+  function entradas() {
+    var cab = el('div', 'cab g'), d = el('div'); d.appendChild(el('small', null, 'Grabaciones con público · La Habana')); d.appendChild(el('h1', null, 'Entradas Gratis')); cab.appendChild(d); app.appendChild(cab);
+    var w = el('div', 'g entradas'); app.appendChild(w);
+    function pon() { if (!document.contains(w)) return; w.innerHTML = window.ENTRADAS.seccion(); window.ENTRADAS.pintar(); }
+    if (window.ENTRADAS) return pon();
+    w.appendChild(el('p', 'vacio', 'Cargando…'));
+    if (window.ENTRADAS_CFG) return; // ya se está cargando
+    var Av = window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.MbmAvisos;
+    window.ENTRADAS_CFG = {
+      base: HOME, app: 'Cuba en Casa', privacidad: '/privacidad/', ios: '',
+      play: 'https://play.google.com/store/apps/details?id=com.marrerobernalmedia.cubaencasa',
+      esApp: function () { return /CubaEnCasaApp/.test(navigator.userAgent); },
+      etiqueta: function (k, v) { if (Av && Av.etiqueta) Av.etiqueta({ clave: k, valor: v }); }
+    };
+    var sc = document.createElement('script'); sc.src = HOME + 'entradas.js'; sc.onload = function () { if (actual() === 'cat=entradas') ruta(); };
+    sc.onerror = function () { delete window.ENTRADAS_CFG; w.textContent = ''; w.appendChild(el('p', 'vacio', 'No pudimos cargar las entradas ahora mismo. Prueba otra vez en un momento.')); };
+    document.head.appendChild(sc);
+  }
   function abrir(x) { location.hash = 'v=' + x.id; }
   function ver(x) {
     var w = el('div', 'ver g'), marco = el('div', 'marco'), f = el('iframe');

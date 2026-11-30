@@ -1,13 +1,17 @@
 // Entradas gratis a las grabaciones (Eliam, 11-nov-2026): solo se reservan dentro de la app.
 // Datos: grabaciones.json (fecha, lugar, cupo). Servidor: reservas.php. Puerta y lista: entradas-admin.php.
 // index.html pone ENTRADAS.seccion() en el Inicio y llama ENTRADAS.pintar() después de cada render.
+// Cuba en Casa monta esta misma pieza con window.ENTRADAS_CFG = { base, app, play, ios, esApp, etiqueta } (base = dirección de El Home, donde viven las reservas).
 (() => {
-  const PLAY = "https://play.google.com/store/apps/details?id=com.marrerobernalmedia.elhome";
+  const CFG = window.ENTRADAS_CFG || {}, B = CFG.base || "", APP = CFG.app || "El Home de la Risa";
+  const PLAY = CFG.play || "https://play.google.com/store/apps/details?id=com.marrerobernalmedia.elhome";
+  const IOS = "ios" in CFG ? CFG.ios : "https://apps.apple.com/app/el-home-de-la-risa/id6836433003";
   const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   const ls = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
   // ¿Estamos dentro de la app? (app de iPhone/iPad, o la de Android de Google Play)
   try { if (/^android-app:\/\/com\.marrerobernalmedia\.elhome/.test(document.referrer)) ls.set("mbm_twa", "1"); } catch (e) {}
   const esApp = () => {
+    if (CFG.esApp) return !!CFG.esApp();
     const C = window.Capacitor; if (C && C.isNativePlatform && C.isNativePlatform()) return true;
     if (ls.get("mbm_twa") === "1") return true;
     return /Android/i.test(navigator.userAgent) && window.matchMedia("(display-mode: standalone)").matches;
@@ -85,9 +89,9 @@
     if (cargando) return cargando;
     if (!forzar && G && Date.now() - cargado < 60000) return Promise.resolve();
     cargando = Promise.all([
-      fetch("grabaciones.json", { cache: "no-cache" }).then(r => r.json()).catch(() => G || []),
-      fetch("reservas.php?accion=cupos", { cache: "no-store" }).then(r => r.json()).catch(() => ({})),
-      fetch("reservas.php?accion=mias&disp=" + disp, { cache: "no-store" }).then(r => r.json()).catch(() => null)
+      fetch(B ? B + "reservas.php?accion=grabaciones" : "grabaciones.json", { cache: "no-cache" }).then(r => r.json()).catch(() => G || []),
+      fetch(B + "reservas.php?accion=cupos", { cache: "no-store" }).then(r => r.json()).catch(() => ({})),
+      fetch(B + "reservas.php?accion=mias&disp=" + disp, { cache: "no-store" }).then(r => r.json()).catch(() => null)
     ]).then(([g, c, m]) => {
       G = (g || []).filter(x => x.fecha >= hoy()).sort((a, b) => a.fecha.localeCompare(b.fecha));
       // Turnos (p. ej. 3 PM y 6 PM): cada turno es una función con su propio cupo e id "<grabación>-<turno>"
@@ -113,7 +117,7 @@
   }
   function tarjeta(g) {
     const [, m, d] = g.fecha.split("-").map(Number), varios = g.funciones.length > 1;
-    return `<div class="en-card"><div class="en-pic"><img src="${esc(g.banner || "og.jpg")}" alt="" loading="lazy"></div>
+    return `<div class="en-card"><div class="en-pic"><img src="${esc(B + (g.banner || "og.jpg"))}" alt="" loading="lazy"></div>
 <div class="en-body"><h3>${esc(g.titulo)}</h3>${g.sub ? `<div class="en-sub">${esc(g.sub)}</div>` : ""}
 <div class="en-when"><div class="en-cal"><small>${MES[m - 1].slice(0, 3)}</small><b>${d}</b></div><div><b>${esc(larga(g.fecha).replace(/^./, c => c.toUpperCase()))}</b>${varios ? ` · ${g.funciones.length} turnos` : ""}<br>${lugarHtml(g)}</div></div>
 ${varios ? `<div class="en-elige">Elige tu turno:</div>` : ""}${g.funciones.map(f => turno(f, varios)).join("")}</div></div>`;
@@ -140,9 +144,9 @@ ${varios ? `<div class="en-elige">Elige tu turno:</div>` : ""}${g.funciones.map(
 
   function bajarApp(g) {
     hoja(`<h3>Descarga y Reserva</h3>
-<p>Las entradas se reservan solo desde la app de El Home de la Risa. Bájala gratis y reserva tus entradas para <b>${esc(g.titulo)}</b> (${esc(larga(g.fecha))}${g.hora ? ", turno de las " + esc(g.hora) : ""}). En la app también tendrás tu entrada con código para la puerta y los avisos de la grabación.</p>
-<div class="en-stores"><div><a class="en-badge-t" href="${PLAY}" target="_blank" rel="noopener"><img src="tiendas/google-play.png" alt="Disponible en Google Play"></a><em class="en-soon">Ya disponible</em></div>
-<div><a class="en-badge-t" href="https://apps.apple.com/app/el-home-de-la-risa/id6836433003" target="_blank" rel="noopener"><img src="tiendas/app-store.svg" alt="App Store"></a><em class="en-soon">Ya disponible</em></div></div>
+<p>Las entradas se reservan solo desde la app de ${esc(APP)}. Bájala gratis y reserva tus entradas para <b>${esc(g.titulo)}</b> (${esc(larga(g.fecha))}${g.hora ? ", turno de las " + esc(g.hora) : ""}). En la app también tendrás tu entrada con código para la puerta y los avisos de la grabación.</p>
+<div class="en-stores"><div><a class="en-badge-t" href="${PLAY}" target="_blank" rel="noopener"><img src="${B}tiendas/google-play.png" alt="Disponible en Google Play"></a><em class="en-soon">Ya disponible</em></div>
+<div>${IOS ? `<a class="en-badge-t" href="${IOS}" target="_blank" rel="noopener"><img src="${B}tiendas/app-store.svg" alt="App Store"></a><em class="en-soon">Ya disponible</em>` : `<span class="en-badge-t off"><img src="${B}tiendas/app-store.svg" alt="App Store"></span><em class="en-soon">En iPhone, muy pronto</em>`}</div></div>
 <button class="close" data-en-x>Cerrar</button>`);
   }
 
@@ -167,7 +171,7 @@ ${l <= 0 ? `<p style="color:var(--bulb)">Ya no quedan entradas. Si te anotas, qu
 <p class="en-ojo">📲 <b>Importante:</b> una semana antes de la grabación te escribimos por WhatsApp a este número para la confirmación final. Si no confirmas en 24 horas, tu reserva se cancela y las entradas pasan a otra persona.</p>
 <div class="en-msg" id="enMsg" role="status"></div>
 <button class="en-go" id="enSend">${l <= 0 ? "Anotarme en la lista de espera" : "Reservar mis entradas"}</button>
-<p style="font-size:12px;margin-top:10px">Usamos tu nombre y teléfono solo para la lista de la puerta y para avisarte de esta grabación. <a href="privacidad/" target="_blank" rel="noopener" style="color:inherit">Privacidad</a></p>
+<p style="font-size:12px;margin-top:10px">Usamos tu nombre y teléfono solo para la lista de la puerta y para avisarte de esta grabación. <a href="${CFG.privacidad || "privacidad/"}" target="_blank" rel="noopener" style="color:inherit">Privacidad</a></p>
 </form><button class="close" data-en-x>Cancelar</button>`);
     root.querySelectorAll("[data-en-n]").forEach(b => b.onclick = () => { n = Math.max(1, Math.min(max, n + +b.dataset.enN)); root.querySelector("#enN").textContent = n; });
     // El celular: solo números, exactamente 8 (sin el +53), y se va diciendo cuántos faltan
@@ -187,7 +191,7 @@ ${l <= 0 ? `<p style="color:var(--bulb)">Ya no quedan entradas. Si te anotas, qu
       const fd = new FormData(f); fd.set("accion", "reservar"); fd.set("grabacion", g.id); fd.set("cantidad", n); fd.set("disp", disp);
       send.disabled = true; msg.textContent = "";
       try {
-        const r = await fetch("reservas.php", { method: "POST", body: fd }).then(x => x.json());
+        const r = await fetch(B + "reservas.php", { method: "POST", body: fd }).then(x => x.json());
         if (!r.ok) throw new Error(r.error || "No se pudo reservar. Prueba otra vez.");
         ls.set("mbm_nom", fd.get("nombre")); ls.set("mbm_tel", fd.get("telefono"));
         mias = mias.filter(x => x.codigo !== r.reserva.codigo).concat(r.reserva); ls.set("mbm_mias", JSON.stringify(mias));
@@ -199,14 +203,15 @@ ${l <= 0 ? `<p style="color:var(--bulb)">Ya no quedan entradas. Si te anotas, qu
 
   // Etiqueta en OneSignal para avisar solo a quienes reservaron esa grabación
   function etiqueta(id, estado) {
+    if (CFG.etiqueta) { try { CFG.etiqueta("grabacion_" + id.replace(/\W/g, "_"), estado); } catch (e) {} return; }
     try { (window.OneSignalDeferred = window.OneSignalDeferred || []).push(OS => { try { OS.User && OS.User.addTag && OS.User.addTag("grabacion_" + id.replace(/\W/g, "_"), estado); } catch (e) {} }); } catch (e) {}
   }
 
   let qrP = null;
-  const qrLib = () => qrP || (qrP = new Promise((ok, no) => { if (window.qrcode) return ok(); const s = document.createElement("script"); s.src = "qrcode.js"; s.onload = ok; s.onerror = no; document.head.appendChild(s); }));
+  const qrLib = () => qrP || (qrP = new Promise((ok, no) => { if (window.qrcode) return ok(); const s = document.createElement("script"); s.src = B + "qrcode.js"; s.onload = ok; s.onerror = no; document.head.appendChild(s); }));
   function entrada(g, recien) {
     const r = mia(g.id); if (!r) { formulario(g); return; }
-    const url = location.origin + location.pathname.replace(/[^/]*$/, "") + "entradas-admin.php?entrada=" + r.codigo;
+    const url = (B || location.origin + location.pathname.replace(/[^/]*$/, "")) + "entradas-admin.php?entrada=" + r.codigo;
     const pushOn = document.getElementById("pushLbl") && /✓/.test(document.getElementById("pushLbl").textContent);
     hoja(`<h3>${recien ? (r.estado === "espera" ? "Estás en la lista de espera" : "¡Listo! Tienes tus entradas") : "Tu entrada"}</h3>
 ${r.estado === "espera" ? `<p>La grabación está llena. Si alguien cancela, tu reserva pasa sola a confirmada y aquí lo vas a ver.</p>` : `<p>Muestra este código en la puerta. También lo encuentras siempre aquí, en la app.</p>`}
@@ -225,7 +230,7 @@ ${r.confirmar ? `<div class="en-conf en-reconf"><p><b>¿Vienes a la grabación?<
       rc.disabled = true; const m = root.querySelector("#enRcMsg");
       const fd = new FormData(); fd.set("accion", "reconfirmar"); fd.set("codigo", r.codigo); fd.set("disp", disp);
       try {
-        const x = await fetch("reservas.php", { method: "POST", body: fd }).then(y => y.json());
+        const x = await fetch(B + "reservas.php", { method: "POST", body: fd }).then(y => y.json());
         if (!x.ok) throw new Error(x.error || "No se pudo confirmar. Prueba otra vez.");
         mias = mias.filter(y => y.codigo !== x.reserva.codigo).concat(x.reserva); ls.set("mbm_mias", JSON.stringify(mias));
         await cargar(true); pintar(); entrada(g);
@@ -242,7 +247,7 @@ ${r.confirmar ? `<div class="en-conf en-reconf"><p><b>¿Vienes a la grabación?<
       caja.querySelector(".si").onclick = async ev => {
         ev.currentTarget.disabled = true;
         const fd = new FormData(); fd.set("accion", "cancelar"); fd.set("codigo", cod); fd.set("disp", disp);
-        try { await fetch("reservas.php", { method: "POST", body: fd }); } catch (x) {}
+        try { await fetch(B + "reservas.php", { method: "POST", body: fd }); } catch (x) {}
         mias = mias.filter(x => x.codigo !== cod); ls.set("mbm_mias", JSON.stringify(mias)); etiqueta(g.id, "cancelada");
         cerrar(); await cargar(true); pintar();
       };
