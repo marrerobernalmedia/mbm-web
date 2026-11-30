@@ -250,7 +250,7 @@ if (window.ONESIGNAL_APP_ID) OneSignalDeferred.push(async OS => {
         <button class="inst" id="appBtn" aria-label="Descargar la app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;vertical-align:-3px;margin-right:5px"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7M9 11l3 3 3-3"/></svg><span class="l">Descargar la app</span><span class="s">App</span></button>
         <button class="bell" id="bellBtn" aria-label="Avisos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><i></i></button>
       </div>
-      <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Busca un pelotero: Anglada, Contreras, Valle…"></label>
+      <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Busca: Anglada, Contreras, Valle…"></label>
     </div>
   </header>
   <main class="wrap" id="view"></main>
@@ -429,7 +429,7 @@ function inicio(){
   const proxId = PROX_ID;
   const shelves = D.series.map(s => `<section>${H(esc(s.name), "", `<button class="more" data-open="${s.id}">${L("Ver todo →","See all →")}</button>`)}<div class="row">${s.v.slice(0,8).map(tile).join("")}</div></section>`).join("");
   return `<div class="libro"><div>
-  <section><div class="hero"><div class="pic"><img src="${TH_EN.has(last) ? img(last) : window.THUMB_REMOTE ? "https://i.ytimg.com/vi/" + last + "/maxresdefault.jpg" : img(last)}" onerror="this.onerror=null;this.src=img(last)" alt=""><span class="tag">${L("● Estreno del día","● Latest episode")}</span></div>
+  <section><div class="hero"><div class="pic"><img src="${TH_EN.has(last) ? img(last) : window.THUMB_REMOTE ? "https://i.ytimg.com/vi/" + last + "/maxresdefault.jpg" : img(last)}" onerror="this.onerror=null;this.src='${img(last)}'" alt=""><span class="tag">${L("● Estreno del día","● Latest episode")}</span></div>
     <div class="body"><div class="who">${esc(V[last].p)}</div><h3>${esc(V[last].t)}</h3><div class="meta">${V[last].d}</div>
     <div class="btns"><a class="btn yt" href="${YTU(last)}" target="_blank" rel="noopener">${L("▶ Ver ahora","▶ Watch now")}</a><button class="btn ghost" data-open-sheet>${L("🔔 Avísame","🔔 Notify me")}</button><button class="btn ghost" data-share="${last}" data-t="${esc(V[last].p + ": " + V[last].t)}">${L("📤 Compartir","📤 Share")}</button></div>${EN?`<p class="meta" style="margin-top:10px">🎧 English audio: ⚙ Settings → Audio track → English</p>`:""}</div></div></section>
   </div><div><section>${H(L("Próximo jueves","Next Thursday"))}<${proxId?`a href="${YTU(proxId)}" target="_blank" rel="noopener"`:"div"} class="board${proxId?" pb":""}">${proxId?`<div class="pth"><img src="${TH_EN.has(proxId) ? img(proxId) : window.THUMB_REMOTE ? "https://i.ytimg.com/vi/" + proxId + "/maxresdefault.jpg" : img(proxId)}" onerror="this.onerror=null;this.src=img('${proxId}')" alt="" loading="lazy"><span class="tag">${L("● Próximo estreno","● Next premiere")}</span></div>`:""}<div class="day"><small>${esc(d[0].toUpperCase())}</small><b>${esc(d[1])}</b><small>${esc((d[3]||"").slice(0,3).toUpperCase())}</small></div>
@@ -625,7 +625,7 @@ if (EN) {
   const walk = n => { if (n.nodeType === 3) { const k = n.nodeValue.trim(); if (T[k]) n.nodeValue = n.nodeValue.replace(k, T[k]); return; } if (n.nodeType === 1 && n.id !== "view") n.childNodes.forEach(walk); };
   walk(document.body);
   document.querySelectorAll('a[href="https://rectaalpecho.com/"]').forEach(a => a.href = "https://www.straight2dchest.com/news/");
-  const q = document.getElementById("q"); q.placeholder = "Search a player: Liván, Soler, Casanova…";
+  const q = document.getElementById("q"); q.placeholder = "Search: Liván, Soler, Casanova…";
   const fb = document.getElementById("fbText"); if (fb) fb.placeholder = "What would you like to find, what would you change, which player would you like to see…";
   const b = document.querySelector(".brand b"); if (b) b.innerHTML = "Straight <i>2D</i> Chest";
 }
