@@ -2,7 +2,7 @@
 (function () {
   var app = document.getElementById('app'), nav = document.getElementById('sec'), buscar = document.getElementById('buscar');
   var CATS = [['', 'Inicio'], ['humor', 'Humor'], ['deportes', 'Deportes'], ['musica', 'Música'], ['chamaquitos', 'Infantiles']];
-  var COLOR = { cubaencasa: ['#1F4E9C', '#8E1F2F'], larisa: ['#8E1F2F', '#2A1D15'], elhome: ['#B5651D', '#2A1D15'], lacosa: ['#2E7D4F', '#12261A'], welcome: ['#5B3A8E', '#1B1230'], recta: ['#1F4E9C', '#0E1E3D'], chamaquitos: ['#E8AE3C', '#C2541D'], mbm: ['#444', '#111'] };
+  var COLOR = { cubaencasa: ['#1F4E9C', '#8E1F2F'], larisa: ['#8E1F2F', '#2A1D15'], elhome: ['#B5651D', '#2A1D15'], lacosa: ['#8FD19E', '#2E7D4F'], welcome: ['#5B3A8E', '#1B1230'], recta: ['#1F4E9C', '#0E1E3D'], chamaquitos: ['#E8AE3C', '#C2541D'], mbm: ['#444', '#111'] };
   var canales = [], porK = {}, porLista = {}, porVideo = {}, reloj, arrastro = false;
 
   function el(t, c, txt) { var e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; return e; }
@@ -101,7 +101,8 @@
     var col = COLOR[c.k] || []; a.style.setProperty('--a', col[0] || ''); a.style.setProperty('--b', col[1] || '');
     var d = el('span'); d.appendChild(el('small', null, c.sub.split('·')[0].trim() === c.title ? ({ humor: 'Humor', deportes: 'Deportes', musica: 'Música', chamaquitos: 'Para la familia' })[c.cat] || '' : c.sub.split('·')[0].trim()));
     d.appendChild(document.createTextNode(c.title)); a.appendChild(d);
-    var i = new Image(); i.alt = c.title; i.onload = function () { a.textContent = ''; a.appendChild(i); }; i.src = 'img/marcas/' + c.k + '.jpg'; // arte propio, si existe
+    var i = new Image(); i.alt = c.title; i.onload = function () { a.textContent = ''; a.classList.add('logo'); a.appendChild(i); }; // el logo del canal; si no carga, queda el nombre
+    i.src = c.k === 'cubaencasa' ? 'img/logo-oscuro.svg' : 'img/logos/' + c.k + '.png';
     return a;
   }
   function fila(titulo, nodos, mas) {
@@ -188,7 +189,7 @@
   function canal(c) {
     if (c.largos.length) app.appendChild(heroe(mas(c.largos, 3).map(function (x) { return { x: x, eti: 'Lo Más Visto · ' + c.title }; })));
     var cab = el('div', 'cab g'), d = el('div'); d.appendChild(el('small', null, c.sub)); d.appendChild(el('h1', null, c.title)); cab.appendChild(d);
-    var s = el('a', 'bt yt', 'Suscríbete en YouTube'); s.href = sub(c); s.target = '_blank'; s.rel = 'noopener'; cab.appendChild(s); app.appendChild(cab);
+    app.appendChild(cab);
     if (c.largos.length) app.appendChild(fila('Lo Más Visto', mas(c.largos).map(function (x, n) { return tarjeta(x, { num: n < 10 ? n + 1 : 0 }); })));
     var u = ultimo(c); if (u.length > 6) app.appendChild(fila('Lo Último', mas(u, 16).map(function (x) { return tarjeta(x); })));
     if (c.cols.length) {
@@ -201,7 +202,7 @@
   function lista(l) {
     var cab = el('div', 'cab g'), d = el('div'), sm = el('small'), a = el('a', null, '‹ ' + l.c.title); a.href = '#c=' + l.c.k; sm.appendChild(a);
     d.appendChild(sm); d.appendChild(el('h1', null, corto(l.t))); cab.appendChild(d);
-    var s = el('a', 'bt yt', 'Suscríbete en YouTube'); s.href = sub(l.c); s.target = '_blank'; s.rel = 'noopener'; cab.appendChild(s); app.appendChild(cab);
+    app.appendChild(cab);
     var w = el('div', 'g'), r = el('div', 'rejilla'); l.xs.forEach(function (x) { r.appendChild(tarjeta(x)); }); w.appendChild(r); app.appendChild(w);
   }
   function busca(q) {
