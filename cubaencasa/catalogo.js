@@ -85,10 +85,7 @@
       var fr = enl('franja', PLAY, '<b>Cuba en Casa ya tiene app</b><span>Descárgala gratis en Google Play</span>');
       nav.parentNode.parentNode.insertBefore(fr, nav.parentNode);
     }
-    var home = opt(ios ? 'https://apps.apple.com/app/el-home-de-la-risa/id6836433003' : 'https://play.google.com/store/apps/details?id=com.marrerobernalmedia.elhome', '#FBF3E4', I.app, 'Descarga la app de El Home de la Risa', 'La casa del humor cubano, en tu teléfono');
-    var rec = opt(ios ? 'https://apps.apple.com/app/recta-al-pecho/id6836433496' : 'https://play.google.com/store/apps/details?id=com.marrerobernalmedia.recta', '#1F4E9C', I.app, 'Descarga la app de Recta Al Pecho', 'Las entrevistas de pelota, en tu teléfono');
-    home.querySelector('.ic').style.color = '#120C09'; rec.querySelector('.ic').style.color = '#fff';
-    hoja.appendChild(home); hoja.appendChild(rec);
+    // Las apps de El Home y de Recta ya no se ofrecen aquí (Eliam, 30-nov-2026): la idea es que todos se queden en Cuba en Casa.
     var op = opt(null, '#3a2a20', '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>', '¿Cómo mejoramos Cuba en Casa?', 'Danos tu opinión: una idea, algo que falla o lo que quieres ver');
     op.addEventListener('click', function () { abre(false); opiniones(); }); hoja.appendChild(op);
     var pie2 = document.querySelector('.pie');
