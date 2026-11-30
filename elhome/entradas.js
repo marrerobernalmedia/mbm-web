@@ -146,7 +146,7 @@ ${varios ? `<div class="en-elige">Elige tu turno:</div>` : ""}${g.funciones.map(
     hoja(`<h3>Descarga y Reserva</h3>
 <p>Las entradas se reservan solo desde la app de ${esc(APP)}. Bájala gratis y reserva tus entradas para <b>${esc(g.titulo)}</b> (${esc(larga(g.fecha))}${g.hora ? ", turno de las " + esc(g.hora) : ""}). En la app también tendrás tu entrada con código para la puerta y los avisos de la grabación.</p>
 <div class="en-stores"><div><a class="en-badge-t" href="${PLAY}" target="_blank" rel="noopener"><img src="${B}tiendas/google-play.png" alt="Disponible en Google Play"></a><em class="en-soon">Ya disponible</em></div>
-<div>${IOS ? `<a class="en-badge-t" href="${IOS}" target="_blank" rel="noopener"><img src="${B}tiendas/app-store.svg" alt="App Store"></a><em class="en-soon">Ya disponible</em>` : `<span class="en-badge-t off"><img src="${B}tiendas/app-store.svg" alt="App Store"></span><em class="en-soon">En iPhone, muy pronto</em>`}</div></div>
+<div>${IOS ? `<a class="en-badge-t" href="${IOS}" target="_blank" rel="noopener"><img src="${B}tiendas/app-store.svg" alt="App Store"></a><em class="en-soon">Ya disponible</em>` : `<span class="en-store off" style="margin:0"> App Store</span><em class="en-soon">En iPhone, muy pronto</em>`}</div></div>
 <button class="close" data-en-x>Cerrar</button>`);
   }
 
