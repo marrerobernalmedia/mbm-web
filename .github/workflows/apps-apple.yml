@@ -17,6 +17,9 @@ on:
       version:
         description: "Versión que se sube (la 1.0 está en revisión de Apple)"
         default: "1.0.1"
+      app:
+        description: "Solo esta app (elhome, recta, mba o cubaencasa); vacío = todas"
+        default: ""
   push:
     branches: [main]
     paths: ["apple/**", "!apple/tienda/**", ".github/workflows/apps-apple.yml"]
@@ -32,7 +35,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        app: [elhome, recta, mba, cubaencasa]
+        app: ${{ fromJSON((github.event_name == 'workflow_dispatch' && inputs.app != '') && format('["{0}"]', inputs.app) || '["elhome","recta","mba","cubaencasa"]') }}
     env:
       SUBIR: ${{ github.event_name == 'workflow_dispatch' && inputs.subir }}
     steps:
