@@ -49,6 +49,8 @@
       var ve = function (ids) { return (ids || []).map(function (id) { return porVideo[id]; }).filter(Boolean); };
       return { k: slug(c.name), nombre: c.name, aka: c.aka || [], img: c.banner ? HOME + c.banner : '', lr: ve(c.lr), todo: ve(c.all) };
     }).filter(function (c) { return c.img && c.todo.length; });
+    comicos.forEach(function (c) { c.n = c.todo.reduce(function (t, x) { return t + (x.v.n || 0); }, 0); });
+    comicos.sort(function (a, b) { return b.n - a.n; }); // por popularidad: suma de vistas de todo su trabajo, como en la app de El Home
     comicos.forEach(function (c) { porComico[c.k] = c; });
   }
   function comicoTarjeta(c) {
