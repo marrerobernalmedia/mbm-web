@@ -55,7 +55,7 @@
       </a>
       <a class="ch" href="https://www.cubaencasa.com/" target="_blank" rel="noopener">
         <div class="cover" style="background-image:url(<?php echo esc_url(get_theme_file_uri('img/cubaencasa.jpg')); ?>)"></div>
-        <div class="body"><img class="av" src="<?php echo esc_url(get_theme_file_uri('img/av_cubaencasa.jpg')); ?>" alt="Cuba en Casa"><div><h3>Cuba en Casa</h3><p>The Cuban entertainment portal: comedy, baseball, music and kids' songs in one place. New.</p><span class="n">Web portal · the full house catalog</span></div></div>
+        <div class="body"><img class="av" src="<?php echo esc_url(get_theme_file_uri('img/av_cubaencasa.jpg')); ?>" alt="Cuba en Casa"><div><h3>Cuba en Casa</h3><p>The Cuban entertainment portal: comedy, baseball, music and kids' songs in one place. New.</p><span class="n"><span data-seg="yt.cubaencasa">6</span> on YouTube · <span data-seg="fb.cubaencasa">32</span> on Facebook</span></div></div>
       </a>
     </div>
   </div>
@@ -175,7 +175,7 @@
 <section id="facebook" style="background:var(--bg2);border-block:1px solid var(--line)">
   <div class="wrap">
     <div class="kicker">Our Facebook pages</div>
-    <h2>Eleven pages, one network.</h2>
+    <h2>Twelve pages, one network.</h2>
     <p class="lead">Each page has its own audience and tone. Your campaign can run on one, several or all of them at once, with production done by us.</p>
     <div class="fb-grid">
       <a class="fb" href="https://www.facebook.com/RisaEsCosaSeria/" target="_blank" rel="noopener" data-fb="larisa"><img src="<?php echo esc_url(get_theme_file_uri('img/marcas/iso_larisa.jpg')); ?>" alt="La Risa es Cosa Seria"><b>La Risa es Cosa Seria</b><span><i data-seg="fb.larisa" data-fmt="full">584,344</i> followers</span></a>
@@ -188,6 +188,7 @@
       <a class="fb" href="https://www.facebook.com/marrerobernalmedia/" target="_blank" rel="noopener" data-fb="mbm"><img src="<?php echo esc_url(get_theme_file_uri('img/mbm-iso.svg')); ?>" alt="Marrero Bernal Media"><b>Marrero Bernal Media</b><span><i data-seg="fb.mbm" data-fmt="full">1,325</i> followers</span></a>
       <a class="fb" href="https://www.facebook.com/aquinoserienadie/" target="_blank" rel="noopener" data-fb="nadie"><img src="<?php echo esc_url(get_theme_file_uri('img/marcas/ansn.png')); ?>" alt="Aquí No Se Ríe Nadie"><b>Aquí No Se Ríe Nadie</b><span><i data-seg="fb.nadie" data-fmt="full">263</i> followers · premieres spring 2027</span></a>
       <a class="fb" href="https://www.facebook.com/ChamaquitoTV/" target="_blank" rel="noopener" data-fb="chamaquitos"><img src="<?php echo esc_url(get_theme_file_uri('img/av_chamaquitos.jpg')); ?>" alt="Chamaquitos" style="border-radius:50%"><b>Chamaquitos</b><span><i data-seg="fb.chamaquitos" data-fmt="full">12</i> followers · new kids' channel</span></a>
+      <a class="fb" href="https://www.facebook.com/cubaencasaoficial" target="_blank" rel="noopener" data-fb="cubaencasa"><img src="<?php echo esc_url(get_theme_file_uri('img/av_cubaencasa.jpg')); ?>" alt="Cuba en Casa" style="border-radius:50%"><b>Cuba en Casa</b><span><i data-seg="fb.cubaencasa" data-fmt="full">32</i> followers · new portal</span></a>
       <a class="fb" href="https://www.facebook.com/marrerobernal" target="_blank" rel="noopener" data-fb="mba"><img src="<?php echo esc_url(get_theme_file_uri('img/marcas/iso_mba.png')); ?>" alt="Marrero Bernal & Associates"><b>Marrero Bernal &amp; Associates</b><span><i data-seg="fb.mba" data-fmt="full">5,214</i> followers · sponsor</span></a>
     </div>
     <p style="color:var(--mut);font-size:13px;margin-top:18px">Facebook total: <b style="color:var(--fg)"><span data-seg="tot.fbTodo" data-fmt="full">884,493</span></b> followers, plus <span data-seg="tot.igTodo" data-fmt="full">116,658</span> on Instagram.</p>
