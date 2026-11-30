@@ -199,6 +199,7 @@
     if (comicos.length) app.appendChild(fila('Los Cómicos', comicos.map(comicoTarjeta)));
     if (temporadas.length) app.appendChild(filaTemporadas());
     var comp = filaCompilatorios(); if (comp) app.appendChild(comp);
+    var eh = porLista['show-home']; if (eh && eh.xs.length) app.appendChild(fila(eh.t, eh.xs.map(function (x) { return tarjeta(x); }), '#l=' + eh.id));
     if (comicos.length) {}
     else if (cols.length) app.appendChild(fila('Los Cómicos Más Vistos', mas(cols, 40).map(function (l) { return coleccion(l, 1); }), '#cat=humor'));
   }
