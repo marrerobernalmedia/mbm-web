@@ -80,9 +80,9 @@
     if (!Av) return;
     function pinta(r) { var si = !!(r && r.suscrito); b.classList.toggle('si', si); lbl.textContent = si ? 'Avisos activados ✓' : 'Activar avisos'; push.disabled = si; }
     function lee() { return Av.estado().then(pinta).catch(function () {}); }
-    push.addEventListener('click', function () { Av.pedir().then(lee, lee); });
-    pinta();
-    Av.iniciar({ appId: OSID }).then(lee).catch(function () {});
+    // OneSignal solo arranca cuando la persona toca «Activar avisos» (después arranca solo en cada apertura): sin ese toque no se registra nada.
+    push.addEventListener('click', function () { Av.iniciar({ appId: OSID }).then(function () { return Av.pedir(); }).then(lee, lee); });
+    pinta(); lee();
     document.addEventListener('visibilitychange', function () { if (!document.hidden) lee(); });
   }
 
