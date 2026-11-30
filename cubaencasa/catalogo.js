@@ -267,8 +267,6 @@
       var f = el('section', 'fila g'); f.appendChild(el('h2', null, 'Colecciones'));
       var r = el('div', 'rejilla'); c.cols.forEach(function (l) { r.appendChild(coleccion(l)); }); f.appendChild(r); app.appendChild(f);
     }
-    var cortos = c.todos.filter(function (x) { return !largo(x); }).sort(function (a, b) { return (b.v.n || 0) - (a.v.n || 0); });
-    if (cortos.length && c.cat !== 'humor') app.appendChild(fila('Cortos', mas(cortos, 24).map(function (x) { return tarjeta(x); })));
   }
   function lista(l) {
     var cab = el('div', 'cab g'), d = el('div'), sm = el('small'), a = el('a', null, '‹ ' + l.c.title); a.href = dir('c=' + l.c.k); sm.appendChild(a);
