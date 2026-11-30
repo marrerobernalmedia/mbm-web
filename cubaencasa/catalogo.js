@@ -42,7 +42,7 @@
     d.appendChild(el('small', null, c.sub)); d.appendChild(el('h3', null, c.title)); hd.appendChild(d);
     var a = el('a', null, 'Suscríbete'); a.href = 'https://www.youtube.com/channel/' + c.id + '?sub_confirmation=1'; a.target = '_blank'; a.rel = 'noopener'; hd.appendChild(a);
     s.appendChild(hd);
-    var filas = [], enLista = {};
+    var filas = [], enLista = {}, vistos = {};
     function vistas(id) { return (c.videos[id] && c.videos[id].n) || 0; }
     function porVistas(ids) { return ids.slice().sort(function (x, y) { return vistas(y) - vistas(x); }); }
     function esLargo(id) { var x = c.videos[id].s; return !x || x > 180; }
@@ -52,8 +52,12 @@
     c.lists.map(function (l) {
       var ids = porVistas(l.v.filter(function (id) { return c.videos[id]; }));
       ids.forEach(function (id) { enLista[id] = 1; });
-      return { t: l.t, v: ids, n: ids.reduce(function (a, id) { return a + vistas(id); }, 0) };
-    }).sort(function (a, b) { return b.n - a.n; }).forEach(function (l) { if (l.v.length) filas.push([l.t, l.v]); });
+      // n = vistas promedio por video: así suben los cómicos más vistos y no las listas que lo mezclan todo.
+      return { t: l.t, v: ids, n: ids.length ? ids.reduce(function (a, id) { return a + vistas(id); }, 0) / ids.length : 0 };
+    }).sort(function (a, b) { return b.n - a.n; }).forEach(function (l) {
+      var clave = l.t + '|' + l.v.length; // el show y el podcast del mismo cómico salen una sola vez
+      if (l.v.length && !vistos[clave]) { vistos[clave] = 1; filas.push([l.t, l.v]); }
+    });
     var sueltos = largos.filter(function (id) { return !enLista[id]; });
     if (sueltos.length && c.lists.length) filas.push(['Más videos', sueltos]);
     var cortos = todos.filter(function (id) { return !esLargo(id) && !enLista[id]; });
