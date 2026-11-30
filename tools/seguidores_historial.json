@@ -3950,6 +3950,13 @@
 {
 "fecha": "2026-11-30",
 "red": "Facebook",
+"cuenta": "cubaencasa",
+"seguidores": 42,
+"fuente": "Eliam (lectura en Facebook)"
+},
+{
+"fecha": "2026-11-30",
+"red": "Facebook",
 "cuenta": "cuero",
 "seguidores": 2461,
 "fuente": "Pepe (API de Meta)"
@@ -3960,6 +3967,13 @@
 "cuenta": "elhome",
 "seguidores": 21864,
 "fuente": "Pepe (API de Meta)"
+},
+{
+"fecha": "2026-11-30",
+"red": "Facebook",
+"cuenta": "eliam",
+"seguidores": 11772,
+"fuente": "Eliam (lectura en Facebook)"
 },
 {
 "fecha": "2026-11-30",
