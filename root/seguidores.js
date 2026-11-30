@@ -6,7 +6,7 @@ window.SEGUIDORES = {
   "actualizado": "2026-11-29",
   "fb": {"larisa":588686,"lacosa":176119,"recta":73460,"elhome":21800,"mba":5214,"cuero":2454,"welcome":5877,"mbm":2386,"eliam":11715,"nadie":10304,"chamaquitos":146,"cubaencasa":32},
   "ig": {"larisa":50513,"lacosa":31307,"mbm":9817,"recta":9530,"welcome":3736,"elhome":4131,"nadie":47,"cuero":22,"mba":220,"eliam":7137,"chamaquitos":10,"cubaencasa":11},
-  "yt": {"larisa":92706,"recta":19234,"lacosa":14536,"elhome":3766,"welcome":3130,"mbm":36,"chamaquitos":39,"cubaencasa":6}
+  "yt": {"larisa":92706,"recta":19234,"lacosa":14536,"elhome":3766,"welcome":3130,"mbm":36,"chamaquitos":39,"cubaencasa":5}
 };
 (function(){
   var S=window.SEGUIDORES, RED=["larisa","lacosa","recta","elhome","welcome","mbm","cuero","nadie","chamaquitos","cubaencasa","eliam","mba"]; /* cubaencasa desde el 29-nov-2026 */ /* chamaquitos desde el 22-nov-2026 */ /* eliam y mba suman a la red desde el 16-nov-2026 (pedido de Eliam) */
