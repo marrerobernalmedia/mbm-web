@@ -10,6 +10,12 @@
   function norm(s) { return (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
   function vistasTxt() { return ''; } // las vistas ordenan el catálogo, pero no se muestran
   function corto(t) { return t.split('|')[0].split('—')[0].trim(); }
+  function juegos(l) { return l.xs.filter(enVivo).length * 2 >= l.xs.length ? 1 : 0; }
+  // Un nombre escrito TODO EN MAYÚSCULAS pasa a Mayúscula Inicial; los demás se dejan como están.
+  function titulo(t) {
+    if (t !== t.toUpperCase()) return t;
+    return t.toLowerCase().replace(/(^|\s)([a-záéíóúñü])/g, function (m, a, b) { return a + b.toUpperCase(); }).replace(/\s(De|Del|La|Las|El|Los|Y|En|Que)(?=\s)/g, function (m) { return m.toLowerCase(); });
+  }
   function mini(id, alta) { return 'https://i.ytimg.com/vi/' + id + '/' + (alta ? 'maxresdefault' : 'mqdefault') + '.jpg'; }
   function sub(c) { return 'https://www.youtube.com/channel/' + c.id + '?sub_confirmation=1'; }
   function largo(x) { return !x.v.s || x.v.s > (x.c.cat === 'chamaquitos' || x.c.cat === 'musica' ? 60 : 180); } // una canción de 2-3 minutos no es un corto
@@ -188,6 +194,14 @@
     if (k === 'humor' && comicos.length) app.appendChild(fila('Los Cómicos', comicos.map(comicoTarjeta)));
     if (k === 'humor' && temporadas.length) app.appendChild(filaTemporadas());
     var comp = k === 'humor' && filaCompilatorios(); if (comp) app.appendChild(comp);
+    if (k === 'deportes') { // en Deportes, cada show de Recta en su propia fila (lo más visto ya está en el inicio)
+      cs.forEach(function (c) {
+        c.cols.filter(function (l) { return !/^\s*recta al pecho\s*[—-]/i.test(l.t) && l.xs.length > 1; }).sort(function (a, b) { return juegos(a) - juegos(b); }).forEach(function (l) { // los juegos transmitidos, al final
+          app.appendChild(fila(titulo(corto(l.t)), mas(l.xs, 40).map(function (x) { return tarjeta(x); }), '#l=' + l.id));
+        });
+      });
+      return;
+    }
     cs.forEach(function (c) {
       if (c.largos.length) app.appendChild(fila(c.title + ': Lo Más Visto', mas(c.largos).map(function (x) { return tarjeta(x); }), '#c=' + c.k));
       if (c.cols.length > 1) app.appendChild(fila(c.title + ': Colecciones', mas(c.cols, 16).map(function (l) { return coleccion(l); }), '#c=' + c.k));
