@@ -3,7 +3,7 @@
   var app = document.getElementById('app'), nav = document.getElementById('sec'), buscar = document.getElementById('buscar');
   var CATS = [['', 'Inicio'], ['humor', 'Humor'], ['deportes', 'Deportes'], ['musica', 'Música'], ['chamaquitos', 'Chamaquitos']];
   var COLOR = { cubaencasa: ['#1F4E9C', '#8E1F2F'], larisa: ['#8E1F2F', '#2A1D15'], elhome: ['#B5651D', '#2A1D15'], lacosa: ['#2E7D4F', '#12261A'], welcome: ['#5B3A8E', '#1B1230'], recta: ['#1F4E9C', '#0E1E3D'], chamaquitos: ['#E8AE3C', '#C2541D'], mbm: ['#444', '#111'] };
-  var canales = [], porK = {}, porLista = {}, reloj;
+  var canales = [], porK = {}, porLista = {}, reloj, arrastro = false;
 
   function el(t, c, txt) { var e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; return e; }
   function dur(s) { if (!s) return ''; var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + ':' + (m < 10 ? '0' : '') : '') + m + ':' + (x < 10 ? '0' : '') + x; }
@@ -78,13 +78,28 @@
       var bs = el('div', 'bts'), p = el('button', 'bt p', '▶ Reproducir'); p.type = 'button'; p.addEventListener('click', function () { abrir(L.x); });
       var s = el('a', 'bt', 'Ver el canal'); s.href = '#c=' + L.x.c.k;
       bs.appendChild(p); bs.appendChild(s); t.appendChild(bs);
-      im.addEventListener('click', function () { abrir(L.x); }); d.appendChild(im); d.appendChild(t); h.appendChild(d); els.push(d);
+      im.draggable = false; im.addEventListener('click', function () { if (!arrastro) abrir(L.x); }); d.appendChild(im); d.appendChild(t); h.appendChild(d); els.push(d);
       var b = el('button'); b.type = 'button'; b.setAttribute('aria-label', 'Destacado ' + (n + 1)); b.setAttribute('aria-pressed', n ? 'false' : 'true'); b.appendChild(el('i'));
       b.addEventListener('click', function () { ve(n); arranca(); }); pts.appendChild(b);
     });
     function ve(n) { i = n; els.forEach(function (e, k) { e.classList.toggle('on', k === n); }); [].forEach.call(pts.children, function (b, k) { b.setAttribute('aria-pressed', k === n ? 'true' : 'false'); }); }
     function arranca() { clearInterval(reloj); if (laminas.length > 1 && !matchMedia('(prefers-reduced-motion:reduce)').matches) reloj = setInterval(function () { if (!modal && document.contains(h)) ve((i + 1) % laminas.length); }, 7000); }
-    if (laminas.length > 1) h.appendChild(pts);
+    if (laminas.length > 1) {
+      h.appendChild(pts);
+      // Deslizar con el dedo (o arrastrar con el ratón) a izquierda y derecha.
+      var x0 = null, y0 = 0;
+      function paso(d) { ve((i + d + laminas.length) % laminas.length); arranca(); }
+      h.addEventListener('pointerdown', function (e) { x0 = e.clientX; y0 = e.clientY; arrastro = false; });
+      h.addEventListener('pointerup', function (e) {
+        if (x0 === null) return; var dx = e.clientX - x0, dy = e.clientY - y0; x0 = null;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) { arrastro = true; paso(dx < 0 ? 1 : -1); setTimeout(function () { arrastro = false; }, 350); }
+      });
+      h.addEventListener('pointercancel', function () { x0 = null; });
+      [['i', -1, 'Destacado anterior'], ['d', 1, 'Destacado siguiente']].forEach(function (f) {
+        var b = el('button', 'hflecha ' + f[0], '‹'); b.type = 'button'; b.setAttribute('aria-label', f[2]);
+        b.addEventListener('click', function () { paso(f[1]); }); h.appendChild(b);
+      });
+    }
     arranca(); return h;
   }
   function mas(xs, n) { return xs.slice(0, n || 20); }

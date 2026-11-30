@@ -13,7 +13,11 @@ button{font:inherit;color:inherit}
 .nav .sec a[aria-current=page]{color:#fff;background:rgba(255,255,255,.12)}
 .nav input{flex:1 1 180px;max-width:300px;min-width:0;font:inherit;font-size:15px;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:9px 16px}
 .nav input::placeholder{color:rgba(255,255,255,.5)}
-.heroe{display:grid;margin-top:8px}
+.heroe{display:grid;margin-top:8px;position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.hflecha{position:absolute;top:calc(50% - 40px);width:40px;height:56px;border:0;border-radius:10px;background:rgba(0,0,0,.55);font-size:30px;line-height:1;cursor:pointer;z-index:2}
+.hflecha.i{left:6px}
+.hflecha.d{right:6px;transform:scaleX(-1)}
+@media (hover:none){.hflecha{display:none}}
 .heroe .lam{grid-area:1/1;display:flex;align-items:center;gap:clamp(16px,3vw,40px);opacity:0;visibility:hidden;transition:opacity .6s ease,visibility .6s}
 .heroe .lam.on{opacity:1;visibility:visible}
 .heroe img{order:2;flex:none;width:min(52%,calc(46svh*16/9));aspect-ratio:16/9;object-fit:cover;border-radius:14px;display:block;box-shadow:0 14px 40px rgba(0,0,0,.55);cursor:pointer}
