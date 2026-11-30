@@ -37,6 +37,7 @@ public class MainActivity extends BridgeActivity {
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
+        registerPlugin(MbmAvisosPlugin.class); // avisos de video nuevo (OneSignal)
         super.onCreate(savedInstanceState);
 
         final WebView web = getBridge() != null ? getBridge().getWebView() : null;

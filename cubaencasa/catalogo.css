@@ -103,3 +103,6 @@ button{font:inherit;color:inherit}
  .nav input{max-width:none;flex-basis:100%;order:3}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+.nav .camp{flex:none;border:1px solid rgba(255,255,255,.25);border-radius:999px;background:transparent;color:#fff;font:600 14px Poppins,system-ui,sans-serif;padding:8px 14px;cursor:pointer}
+.nav .camp.si{border-color:transparent;color:var(--gris);cursor:default}

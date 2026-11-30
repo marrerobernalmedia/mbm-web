@@ -30,6 +30,20 @@
     return '';
   }
 
+  // Avisos de video nuevo: solo dentro de la app de teléfono (OneSignal nativo, plugin MbmAvisos). El ID no es secreto.
+  var OSID = 'e8d128a3-bb05-4595-9c6e-f6cbce8c2985';
+  function avisos() {
+    var C = window.Capacitor, Av = C && C.Plugins && C.Plugins.MbmAvisos;
+    if (!Av || !Av.iniciar || !/CubaEnCasaApp/.test(navigator.userAgent)) return;
+    var b = el('button', 'camp'); b.type = 'button';
+    function pinta(r) { var si = !!(r && r.suscrito); b.textContent = si ? '🔔 Avisos activados' : '🔔 Avísame de lo nuevo'; b.disabled = si; b.classList.toggle('si', si); }
+    function lee() { return Av.estado().then(pinta).catch(function () {}); }
+    b.addEventListener('click', function () { Av.pedir().then(lee, lee); });
+    pinta(); buscar.parentNode.insertBefore(b, buscar);
+    Av.iniciar({ appId: OSID }).then(lee).catch(function () {});
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) lee(); });
+  }
+
   function el(t, c, txt) { var e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; return e; }
   function dur(s) { if (!s) return ''; var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + ':' + (m < 10 ? '0' : '') : '') + m + ':' + (x < 10 ? '0' : '') + x; }
   function norm(s) { return (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
@@ -392,6 +406,7 @@
       var r = actual(); if (!r || /^cat=/.test(r)) { var y = scrollY; ruta(); scrollTo(0, y); } // no interrumpe a quien está viendo un video
     }).catch(function () {});
   }
+  try { avisos(); } catch (e) {}
   fetch('/api/catalog.php').then(function (r) { return r.json(); }).then(function (j) {
     canales = j.channels || []; prepara(); ruta();
     var sc = document.createElement('script'); sc.src = HOME + 'data.js'; sc.async = true;

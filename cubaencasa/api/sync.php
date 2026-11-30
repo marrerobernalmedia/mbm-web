@@ -66,6 +66,43 @@ function yt_items($playlistId) {
     return $out;
 }
 
+// Aviso al teléfono (OneSignal) por cada video nuevo de la red. La clave REST vive en cubaencasa-config.php
+// (define('ONESIGNAL_REST_KEY', '...')); sin ella no se manda nada. Un video se avisa una sola vez: los ya vistos
+// quedan anotados en avisos.json. La primera vez de cada canal solo se anota lo que hay, sin avisar.
+const CEC_ONESIGNAL_APP = 'e8d128a3-bb05-4595-9c6e-f6cbce8c2985';
+function cec_avisar($dir, $pick, $titulo, $videos) {
+    if ($pick['cat'] === 'trailers') return 0;
+    $f = "$dir/avisos.json";
+    $reg = is_file($f) ? (json_decode((string)@file_get_contents($f), true) ?: []) : [];
+    $primera = !isset($reg[$pick['k']]);
+    $vistos = $reg[$pick['k']] ?? [];
+    $min = ($pick['cat'] === 'chamaquitos' || $pick['cat'] === 'musica') ? 60 : 180; // los cortos no se avisan
+    $n = 0;
+    foreach ($videos as $id => $v) {
+        if (isset($vistos[$id])) continue;
+        if (!empty($v['p']) || empty($v['s'])) continue;          // estreno que aún no sale: se mira en la próxima pasada
+        $vistos[$id] = 1;
+        if ($primera || $v['s'] <= $min) continue;
+        if (strtotime($v['d'] ?? '') < time() - 2 * 86400) continue; // solo lo recién salido
+        if (!defined('ONESIGNAL_REST_KEY') || ONESIGNAL_REST_KEY === '' || $n >= 2) continue;
+        $cuerpo = [
+            'app_id' => CEC_ONESIGNAL_APP, 'target_channel' => 'push', 'included_segments' => ['Total Subscriptions'],
+            'headings' => ['en' => 'Nuevo en ' . $titulo, 'es' => 'Nuevo en ' . $titulo],
+            'contents' => ['en' => $v['t'], 'es' => $v['t']],
+            'big_picture' => "https://i.ytimg.com/vi/$id/hqdefault.jpg", 'ios_attachments' => ['foto' => "https://i.ytimg.com/vi/$id/hqdefault.jpg"],
+            'data' => ['v' => $id],
+        ];
+        $ctx = stream_context_create(['http' => ['method' => 'POST', 'ignore_errors' => true, 'timeout' => 20,
+            'header' => "Content-Type: application/json; charset=utf-8\r\nAuthorization: Key " . ONESIGNAL_REST_KEY . "\r\n",
+            'content' => json_encode($cuerpo, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)]]);
+        @file_get_contents('https://api.onesignal.com/notifications?c=push', false, $ctx);
+        $n++;
+    }
+    $reg[$pick['k']] = $vistos;
+    @file_put_contents("$f.tmp", json_encode($reg)); @rename("$f.tmp", $f);
+    return $n;
+}
+
 function iso_seconds($d) {
     if (!preg_match('/^P(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?)?$/', $d, $m)) return 0;
     return ((int)($m[1] ?? 0)) * 86400 + ((int)($m[2] ?? 0)) * 3600 + ((int)($m[3] ?? 0)) * 60 + (int)($m[4] ?? 0);
@@ -105,6 +142,7 @@ try {
             $cuando = $v['liveStreamingDetails']['actualStartTime'] ?? ($v['snippet']['publishedAt'] ?? '');
             if ($cuando) $videos[$v['id']]['d'] = $cuando; // fecha y hora del estreno, para ordenar bien dos videos del mismo día
             if (!empty($v['liveStreamingDetails'])) $videos[$v['id']]['e'] = 1; // fue una transmisión en vivo
+            if (!empty($v['liveStreamingDetails']) && empty($v['liveStreamingDetails']['actualStartTime'])) $videos[$v['id']]['p'] = 1; // estreno programado que aún no empieza
         }
     }
 
@@ -118,7 +156,8 @@ try {
     $tmp = "$dir/{$pick['k']}.v2.json.tmp";
     file_put_contents($tmp, json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
     rename($tmp, "$dir/{$pick['k']}.v2.json");
-    echo json_encode(['ok' => true, 'k' => $pick['k'], 'videos' => count($videos), 'lists' => count($lists)]);
+    $avisados = cec_avisar($dir, $pick, $data['title'], $videos);
+    echo json_encode(['ok' => true, 'k' => $pick['k'], 'videos' => count($videos), 'lists' => count($lists), 'avisos' => $avisados]);
 } catch (Exception $e) {
     // Si falla, se deja la copia anterior y se reintenta en media hora.
     if (is_file("$dir/{$pick['k']}.v2.json")) @touch("$dir/{$pick['k']}.v2.json", time()); // cuenta como recién intentado; vuelve a probar cuando venza su vigencia

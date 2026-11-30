@@ -5,7 +5,8 @@
   "description": "App de iPhone y iPad de Cuba en Casa (Capacitor: abre www.cubaencasa.com en vivo)",
   "dependencies": {
     "@capacitor/core": "8.6.0",
-    "@capacitor/ios": "8.6.0"
+    "@capacitor/ios": "8.6.0",
+    "mbm-avisos": "file:../plugins/mbm-avisos"
   },
   "devDependencies": {
     "@capacitor/cli": "8.6.0"
