@@ -125,7 +125,7 @@
         var t = v.ps ? Date.parse(v.ps) : NaN;
         if (t <= Date.now()) return; // ya llegó su hora: se trata como un video más
         var x = { c: c, id: id, v: v, cuando: isNaN(t) ? null : t }; delete c.videos[id];
-        if (c.cat !== 'trailers' && largo(x)) { c.prox.push(x); porProx[id] = x; }
+        if (c.cat !== 'trailers' && x.cuando && largo(x)) { /* sin hora programada (una transmisión de reserva) no se anuncia */ c.prox.push(x); porProx[id] = x; }
       });
       c.todos = Object.keys(c.videos).map(function (id) { return { c: c, id: id, v: c.videos[id] }; });
       c.todos.forEach(function (x) { if (!porVideo[x.id]) porVideo[x.id] = x; });
