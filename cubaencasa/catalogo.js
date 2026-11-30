@@ -3,7 +3,7 @@
   var app = document.getElementById('app'), nav = document.getElementById('sec'), buscar = document.getElementById('buscar');
   var CATS = [['', 'Inicio'], ['humor', 'Humor'], ['deportes', 'Deportes'], ['musica', 'Música'], ['chamaquitos', 'Infantiles']];
   var TV = document.documentElement.classList.contains('tv') || /CECTV/.test(navigator.userAgent);
-  if (!TV) CATS.push(['entradas', 'Entradas']); // entradas gratis a las grabaciones: las mismas de El Home (en el televisor no van)
+  // Las entradas gratis a las grabaciones (las mismas de El Home) no van en el menú: tienen su boleto dorado arriba, junto a las redes. En el televisor no van.
   var COLOR = { cubaencasa: ['#1F4E9C', '#8E1F2F'], larisa: ['#8E1F2F', '#2A1D15'], elhome: ['#2A1D15', '#0E0A08'], lacosa: ['#8FD19E', '#2E7D4F'], welcome: ['#5B3A8E', '#1B1230'], recta: ['#1F4E9C', '#0E1E3D'], chamaquitos: ['#E8AE3C', '#C2541D'], mbm: ['#444', '#111'] };
   var canales = [], porK = {}, porLista = {}, porVideo = {}, porProx = {}, vistos = {}, reloj, arrastro = false;
   // Direcciones propias (indexables) de cada vista: /humor/, /humorista/<nombre>/, /show/<nombre>/, /canal/<nombre>/.
@@ -59,6 +59,9 @@
     var red = el('span', 'sig');
     red.appendChild(enl('yt', YT, I.yt, 'Suscríbete en YouTube')); red.appendChild(enl('fb', FB, I.fb, 'Síguenos en Facebook')); red.appendChild(enl('ig', IG, I.ig, 'Síguenos en Instagram'));
     nav.parentNode.insertBefore(b, nav); nav.parentNode.insertBefore(red, nav);
+    // El boleto dorado de las entradas gratis a las grabaciones (texto de verdad, para que se traduzca con el sitio).
+    var tq = el('a', 'tique'); tq.href = dir('cat=entradas'); tq.setAttribute('aria-label', 'Entradas gratis a las grabaciones'); tq.appendChild(el('span', null, 'Entradas'));
+    nav.parentNode.insertBefore(tq, nav);
     // La hoja que abre la campana (como la de Recta Al Pecho).
     var raiz = el('div', 'hojar'); raiz.hidden = true;
     var velo = el('div', 'velo'), hoja = el('div', 'hoja'); hoja.setAttribute('role', 'dialog'); hoja.setAttribute('aria-label', 'Avisos');
@@ -448,6 +451,7 @@
     else inicio();
     document.title = t ? t + ' | Cuba en Casa' : TIT;
     [].forEach.call(nav.children, function (a) { if (a.dataset.k === cat) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    var tq = document.querySelector('.nav .tique'); if (tq) tq.classList.toggle('en', cat === 'entradas');
     if (!(m && m[1] === 'q')) { buscar.value = ''; scrollTo(0, 0); }
   }
 
@@ -559,7 +563,7 @@
     if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     var a = e.target.closest ? e.target.closest('a') : null;
     if (!a || a.target || a.origin !== location.origin || (a.pathname === location.pathname && a.hash)) return;
-    if (!/^\/($|(humor|deportes|musica|infantiles)\/?$|(canal|humorista|show)\/[a-z0-9-]+\/?$)/.test(a.pathname)) return;
+    if (!/^\/($|(humor|deportes|musica|infantiles|entradas)\/?$|(canal|humorista|show)\/[a-z0-9-]+\/?$)/.test(a.pathname)) return;
     e.preventDefault(); if (a.pathname + a.hash !== location.pathname + location.hash) history.pushState(null, '', a.pathname + a.hash); ruta();
   });
 
