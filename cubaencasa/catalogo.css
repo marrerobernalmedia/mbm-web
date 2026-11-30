@@ -70,6 +70,7 @@ button{font:inherit;color:inherit}
 .ficha{margin-top:26px;display:flex;flex-wrap:wrap;gap:16px 24px;align-items:end}
 .ficha img{width:min(100%,440px);aspect-ratio:16/9;object-fit:cover;border-radius:12px}
 .ficha h1{margin:0;font-size:clamp(26px,3.6vw,46px);line-height:1.05;text-wrap:balance}
+.ficha p{margin:6px 0 0;color:var(--ambar);font-weight:600}
 .ficha small{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ambar);font-weight:700;margin-bottom:4px}
 .ficha small a{text-decoration:none}
 .rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px 14px;margin-top:20px}

@@ -47,7 +47,7 @@
   function cargaComicos(d) {
     comicos = ((d && d.comics) || []).map(function (c) {
       var ve = function (ids) { return (ids || []).map(function (id) { return porVideo[id]; }).filter(Boolean); };
-      return { k: slug(c.name), nombre: c.name, img: c.banner ? HOME + c.banner : '', lr: ve(c.lr), todo: ve(c.all) };
+      return { k: slug(c.name), nombre: c.name, aka: c.aka || [], img: c.banner ? HOME + c.banner : '', lr: ve(c.lr), todo: ve(c.all) };
     }).filter(function (c) { return c.img && c.todo.length; });
     comicos.forEach(function (c) { porComico[c.k] = c; });
   }
@@ -59,7 +59,7 @@
   function comico(c) {
     var f = el('div', 'ficha g'), i = el('img'); i.alt = ''; i.src = c.img; f.appendChild(i);
     var d = el('div'), sm = el('small'), a = el('a', null, '‹ Humor'); a.href = '#cat=humor'; sm.appendChild(a); d.appendChild(sm);
-    d.appendChild(el('h1', null, c.nombre)); f.appendChild(d); app.appendChild(f);
+    d.appendChild(el('h1', null, c.nombre)); if (c.aka.length) d.appendChild(el('p', null, 'También como ' + c.aka.join(' y '))); f.appendChild(d); app.appendChild(f);
     var en = {}; c.lr.forEach(function (x) { en[x.id] = 1; });
     if (c.lr.length) app.appendChild(fila('En La Risa es Cosa Seria', c.lr.map(function (x) { return tarjeta(x); })));
     canales.forEach(function (ch) {
