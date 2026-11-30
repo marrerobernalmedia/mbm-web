@@ -105,6 +105,24 @@ button{font:inherit;color:inherit}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
 .nav .camp{flex:none;display:grid;place-items:center;width:40px;height:40px;margin:0 -8px;border:0;border-radius:50%;background:transparent;color:var(--gris);cursor:pointer}
-.nav .camp svg path:first-child{fill:none}
-.nav .camp.si{color:var(--ambar);cursor:default;opacity:1}
+.nav .camp.si{color:var(--ambar)}
 .nav .camp.si svg path:first-child{fill:currentColor}
+.nav .sig{flex:none;display:flex;gap:8px;align-items:center}
+.nav .sig a{display:grid;place-items:center;width:30px;height:30px;border-radius:50%}
+.nav .sig a svg{width:17px;height:17px}
+.nav .sig .yt{background:#E8272B}.nav .sig .fb{background:#1b6fe0}.nav .sig .ig{background:linear-gradient(45deg,#f09433,#dc2743 50%,#bc1888)}
+.pie .redes{display:none}
+html.hoja-abierta{overflow:hidden}
+.hojar .velo{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.6)}
+.hoja{position:fixed;left:0;right:0;bottom:0;z-index:41;background:var(--panel);border-top:1px solid rgba(255,255,255,.14);border-radius:20px 20px 0 0;max-width:560px;margin:0 auto;padding:18px max(16px,env(safe-area-inset-left,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-right,0px));max-height:85vh;overflow:auto;font-family:Poppins,system-ui,sans-serif;color:#fff}
+.hoja h3{font-weight:800;font-size:22px;margin:0 0 6px;text-wrap:balance}
+.hoja p{color:var(--gris);margin:0 0 14px;font-size:14px}
+.hoja .opt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:12px;border:1px solid rgba(255,255,255,.14);border-radius:14px;background:var(--plomo);margin-bottom:10px;color:#fff;text-decoration:none;font:inherit;cursor:pointer}
+.hoja .opt:disabled{cursor:default}
+.hoja .opt .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none}
+.hoja .opt .ic svg{width:22px;height:22px}
+.hoja .opt .tx{min-width:0;flex:1}
+.hoja .opt b{display:block;font-size:14px}
+.hoja .opt .tx span{display:block;font-size:12.5px;line-height:1.35;color:var(--gris)}
+.hoja .cerrar{display:block;width:100%;margin-top:6px;padding:13px;border:0;border-radius:12px;background:#fff;color:#120C09;font:700 15px Poppins,system-ui,sans-serif;cursor:pointer}
+html.tv .camp,html.tv .sig{display:none}

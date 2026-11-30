@@ -33,15 +33,55 @@
   // Avisos de video nuevo: solo dentro de la app de teléfono (OneSignal nativo, plugin MbmAvisos). El ID no es secreto.
   var OSID = 'e8d128a3-bb05-4595-9c6e-f6cbce8c2985';
   function avisos() {
+    if (document.documentElement.classList.contains('tv') || /CECTV/.test(navigator.userAgent)) return; // en el televisor no va
     var C = window.Capacitor, Av = C && C.Plugins && C.Plugins.MbmAvisos;
-    if (!Av || !Av.iniciar || !/CubaEnCasaApp/.test(navigator.userAgent)) return;
-    var b = el('button', 'camp'); b.type = 'button';
-    var SVG = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6v3.6L4.3 16a1 1 0 0 0 .9 1.5h13.6a1 1 0 0 0 .9-1.5L18 12.6V9a6 6 0 0 0-6-6z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.8 20a2.3 2.3 0 0 0 4.4 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
-    b.innerHTML = SVG;
-    function pinta(r) { var si = !!(r && r.suscrito), t = si ? 'Avisos activados' : 'Avísame de lo nuevo'; b.setAttribute('aria-label', t); b.title = t; b.disabled = si; b.classList.toggle('si', si); }
+    if (Av && (!Av.iniciar || !/CubaEnCasaApp/.test(navigator.userAgent))) Av = null;
+    var ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua);
+    var I = {
+      camp: '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6v3.6L4.3 16a1 1 0 0 0 .9 1.5h13.6a1 1 0 0 0 .9-1.5L18 12.6V9a6 6 0 0 0-6-6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.8 20a2.3 2.3 0 0 0 4.4 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+      yt: '<svg viewBox="0 0 24 24" fill="#fff"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .6 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM9.7 15.1V8.9L15.5 12z"/></svg>',
+      fb: '<svg viewBox="0 0 24 24"><path fill="#fff" d="M13.6 21v-7.3h2.5l.4-3h-2.9V8.9c0-.9.3-1.5 1.5-1.5h1.5V4.7c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.3H8.2v3h2.5V21z"/></svg>',
+      ig: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="#fff" stroke="none"/></svg>',
+      wa: '<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2zm5.300 14.100c-.2.6-1.300 1.200-1.800 1.200-.5.1-1 .2-3.300-.7-2.800-1.100-4.500-3.900-4.700-4.100-.1-.2-1.100-1.500-1.100-2.900s.7-2.100 1-2.400c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.100c.1.2.1.4 0 .6l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.300 1.700 2.100 1.100 1 2.100 1.300 2.400 1.500.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.200z"/></svg>',
+      app: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>'
+    };
+    var YT = 'https://www.youtube.com/@CubaenCasa?sub_confirmation=1', FB = 'https://www.facebook.com/cubaencasaoficial', IG = 'https://www.instagram.com/cubaencasaoficial';
+    function enl(cls, href, html, nom) { var a = el('a', cls); a.href = href; a.target = '_blank'; a.rel = 'noopener'; a.innerHTML = html; if (nom) { a.setAttribute('aria-label', nom); a.title = nom; } return a; }
+    function opt(href, fondo, ico, t, sub) {
+      var o = href ? enl('opt', href, '') : el('button', 'opt'); if (!href) o.type = 'button';
+      var ic = el('span', 'ic'); ic.style.background = fondo; ic.innerHTML = ico; o.appendChild(ic);
+      var d = el('span', 'tx'); d.appendChild(el('b', null, t)); d.appendChild(el('span', null, sub)); o.appendChild(d); return o;
+    }
+    // Arriba: la campana y, al lado, los tres canales para seguirnos.
+    var b = el('button', 'camp'); b.type = 'button'; b.innerHTML = I.camp; b.setAttribute('aria-label', 'Avisos y redes'); b.title = 'Avisos y redes';
+    var red = el('span', 'sig');
+    red.appendChild(enl('yt', YT, I.yt, 'Suscríbete en YouTube')); red.appendChild(enl('fb', FB, I.fb, 'Síguenos en Facebook')); red.appendChild(enl('ig', IG, I.ig, 'Síguenos en Instagram'));
+    nav.parentNode.insertBefore(b, nav); nav.parentNode.insertBefore(red, nav);
+    // La hoja que abre la campana (como la de Recta Al Pecho).
+    var raiz = el('div', 'hojar'); raiz.hidden = true;
+    var velo = el('div', 'velo'), hoja = el('div', 'hoja'); hoja.setAttribute('role', 'dialog'); hoja.setAttribute('aria-label', 'Avisos');
+    hoja.appendChild(el('h3', null, 'Que no se te escape nada')); hoja.appendChild(el('p', null, 'Humor, pelota, música e infantiles: cada semana hay algo nuevo. Elige cómo quieres enterarte.'));
+    var push = null, lbl = null;
+    if (Av) { push = opt(null, 'var(--ambar)', I.camp, 'Activar avisos', 'Te avisamos en este teléfono cada vez que sale un video nuevo'); push.querySelector('.ic').style.color = '#120C09'; lbl = push.querySelector('b'); hoja.appendChild(push); }
+    hoja.appendChild(opt(YT, '#E8272B', I.yt, 'Suscríbete y toca la campanita', 'YouTube te avisa en el momento del estreno'));
+    hoja.appendChild(opt(FB, '#1b6fe0', I.fb, 'Síguenos en Facebook', 'Los estrenos y los mejores momentos'));
+    hoja.appendChild(opt(IG, 'linear-gradient(45deg,#f09433,#dc2743 50%,#bc1888)', I.ig, 'Síguenos en Instagram', 'Lo nuevo de lo cubano, cada día'));
+    hoja.appendChild(opt('https://chat.whatsapp.com/BibOkpcOvAg19Mc25grPvi', '#25d366', I.wa, 'Únete al grupo de WhatsApp', 'Mantente al día con los últimos anuncios de Marrero Bernal Media'));
+    var home = opt(ios ? 'https://apps.apple.com/app/el-home-de-la-risa/id6836433003' : 'https://play.google.com/store/apps/details?id=com.marrerobernalmedia.elhome', '#FBF3E4', I.app, 'Descarga la app de El Home de la Risa', 'La casa del humor cubano, en tu teléfono');
+    var rec = opt(ios ? 'https://apps.apple.com/app/recta-al-pecho/id6836433496' : 'https://play.google.com/store/apps/details?id=com.marrerobernalmedia.recta', '#1F4E9C', I.app, 'Descarga la app de Recta Al Pecho', 'Las entrevistas de pelota, en tu teléfono');
+    home.querySelector('.ic').style.color = '#120C09'; rec.querySelector('.ic').style.color = '#fff';
+    hoja.appendChild(home); hoja.appendChild(rec);
+    var listo = el('button', 'cerrar', 'Listo'); listo.type = 'button'; hoja.appendChild(listo);
+    raiz.appendChild(velo); raiz.appendChild(hoja); document.body.appendChild(raiz);
+    function abre(si) { raiz.hidden = !si; document.documentElement.classList.toggle('hoja-abierta', si); }
+    b.addEventListener('click', function () { abre(true); });
+    velo.addEventListener('click', function () { abre(false); }); listo.addEventListener('click', function () { abre(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !raiz.hidden) abre(false); });
+    if (!Av) return;
+    function pinta(r) { var si = !!(r && r.suscrito); b.classList.toggle('si', si); lbl.textContent = si ? 'Avisos activados ✓' : 'Activar avisos'; push.disabled = si; }
     function lee() { return Av.estado().then(pinta).catch(function () {}); }
-    b.addEventListener('click', function () { Av.pedir().then(lee, lee); });
-    pinta(); nav.parentNode.insertBefore(b, nav); // la campana va entre el logo y «Inicio»
+    push.addEventListener('click', function () { Av.pedir().then(lee, lee); });
+    pinta();
     Av.iniciar({ appId: OSID }).then(lee).catch(function () {});
     document.addEventListener('visibilitychange', function () { if (!document.hidden) lee(); });
   }
