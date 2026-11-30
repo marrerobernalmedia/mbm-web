@@ -71,6 +71,11 @@
     m.appendChild(i); a.appendChild(m); a.appendChild(el('div', 'tit', t.t)); return a;
   }
   function filaTemporadas() { return fila('La Risa Es Cosa Seria: Todas las Temporadas', temporadas.map(temporadaTarjeta)); }
+  // Los compilatorios: la lista «Lo MEJOR del HUMOR HECHO en CUBA» de La Risa.
+  function filaCompilatorios() {
+    var l = porK.larisa && porK.larisa.cols.filter(function (l) { return /^\s*lo mejor del humor/i.test(l.t); })[0];
+    return l && l.xs.length ? fila('Lo Mejor del Humor Hecho en Cuba', mas(l.xs, 30).map(function (x) { return tarjeta(x); }), '#l=' + l.id) : null;
+  }
   function comicoTarjeta(c) {
     var a = el('a', 'v col limpia'); a.href = '#h=' + c.k; a.title = c.nombre;
     var m = el('div', 'mini'), i = el('img'); i.loading = 'lazy'; i.decoding = 'async'; i.alt = c.nombre; i.src = c.img;
@@ -165,6 +170,7 @@
     var cols = [].concat.apply([], red.filter(function (c) { return c.cat === 'humor'; }).map(function (c) { return c.cols; })).filter(function (l) { return l.comico; }).sort(function (a, b) { return b.n - a.n; });
     if (comicos.length) app.appendChild(fila('Los Cómicos', comicos.map(comicoTarjeta)));
     if (temporadas.length) app.appendChild(filaTemporadas());
+    var comp = filaCompilatorios(); if (comp) app.appendChild(comp);
     if (comicos.length) {}
     else if (cols.length) app.appendChild(fila('Los Cómicos Más Vistos', mas(cols, 40).map(function (l) { return coleccion(l, 1); }), '#cat=humor'));
     [['deportes', 'La Pelota, La Pasión de los Cubanos'], ['musica', 'Música Cubana en 4K'], ['chamaquitos', 'Para los Más Pequeños']].forEach(function (p) {
@@ -181,6 +187,7 @@
     if (cs.length > 1) { var m = el('div', 'marcas g'); cs.forEach(function (c) { m.appendChild(marca(c)); }); app.appendChild(m); }
     if (k === 'humor' && comicos.length) app.appendChild(fila('Los Cómicos', comicos.map(comicoTarjeta)));
     if (k === 'humor' && temporadas.length) app.appendChild(filaTemporadas());
+    var comp = k === 'humor' && filaCompilatorios(); if (comp) app.appendChild(comp);
     cs.forEach(function (c) {
       if (c.largos.length) app.appendChild(fila(c.title + ': Lo Más Visto', mas(c.largos).map(function (x) { return tarjeta(x); }), '#c=' + c.k));
       if (c.cols.length > 1) app.appendChild(fila(c.title + ': Colecciones', mas(c.cols, 16).map(function (l) { return coleccion(l); }), '#c=' + c.k));
