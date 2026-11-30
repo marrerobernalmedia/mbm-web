@@ -13,12 +13,13 @@ require $home . '/cubaencasa-config.php';
 if (!defined('YT_API_KEY') || YT_API_KEY === '') { echo '{"ok":false,"e":"key"}'; exit; }
 
 const CEC_MAX_AGE = 72000; // 20 h
+const CEC_DESDE = 1796011387; // copias anteriores a esta fecha se rehacen (ahora guardan la portada de cada lista)
 
 $pick = null; $oldest = PHP_INT_MAX;
 foreach (cec_channels() as $c) {
     $f = "$dir/{$c['k']}.v2.json";
     $t = is_file($f) ? filemtime($f) : 0;
-    if (time() - $t < CEC_MAX_AGE) continue;
+    if (time() - $t < CEC_MAX_AGE && $t >= CEC_DESDE) continue;
     if ($t < $oldest) { $oldest = $t; $pick = $c; }
 }
 if (!$pick) { echo '{"ok":true,"fresh":true}'; exit; }
@@ -77,7 +78,10 @@ try {
             $items = yt_items($pl['id']);
             if (!$items) continue;
             foreach ($items as $id => $v) if (!isset($videos[$id])) $videos[$id] = $v;
-            $lists[] = ['id' => $pl['id'], 't' => $pl['snippet']['title'] ?? '', 'v' => array_keys($items)];
+            $th = $pl['snippet']['thumbnails'] ?? [];
+            $img = '';
+            foreach (['maxres', 'standard', 'high', 'medium'] as $q) if (!empty($th[$q]['url'])) { $img = $th[$q]['url']; break; }
+            $lists[] = ['id' => $pl['id'], 't' => $pl['snippet']['title'] ?? '', 'i' => $img, 'v' => array_keys($items)];
         }
         $tok = $j['nextPageToken'] ?? null;
     } while ($tok);

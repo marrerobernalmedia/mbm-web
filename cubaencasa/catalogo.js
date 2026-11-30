@@ -24,7 +24,7 @@
       c.cols = c.lists.map(function (l) {
         var xs = l.v.filter(function (id) { return c.videos[id]; }).map(function (id) { return { c: c, id: id, v: c.videos[id] }; })
           .sort(function (a, b) { return (b.v.n || 0) - (a.v.n || 0); });
-        return { c: c, id: l.id, t: l.t, xs: xs, n: xs.length ? xs.reduce(function (a, x) { return a + (x.v.n || 0); }, 0) / xs.length : 0 };
+        return { c: c, id: l.id, t: l.t, i: l.i || '', comico: c.k === 'larisa' && !NO_COMICO.test(l.t), xs: xs, n: xs.length ? xs.reduce(function (a, x) { return a + (x.v.n || 0); }, 0) / xs.length : 0 };
       }).filter(function (l) { var k = l.t + '|' + l.xs.length; if (!l.xs.length || visto[k]) return false; visto[k] = 1; return true; })
         .sort(function (a, b) { return b.n - a.n; });
       c.cols.forEach(function (l) { porLista[l.id] = l; });
@@ -41,9 +41,11 @@
     b.addEventListener('click', function () { abrir(x); });
     return b;
   }
+  var NO_COMICO = /^\s*(temporada|lo mejor|lo último|leyendas|caras nuevas|la risa es cosa seria\s*$)/i;
   function coleccion(l, conCanal) {
     var a = el('a', 'v col'); a.href = '#l=' + l.id;
-    var m = el('div', 'mini'), i = el('img'); i.loading = 'lazy'; i.decoding = 'async'; i.alt = ''; i.src = mini(l.xs[0].id);
+    var m = el('div', 'mini'), i = el('img'); i.loading = 'lazy'; i.decoding = 'async'; i.alt = ''; i.src = l.i || mini(l.xs[0].id);
+    if (l.comico) { a.className = 'v col limpia'; i.alt = corto(l.t); a.title = corto(l.t); m.appendChild(i); a.appendChild(m); return a; } // la portada del show ya lo dice todo
     var s = el('div', 'sobre'); s.appendChild(el('b', null, corto(l.t)));
     s.appendChild(el('small', null, (conCanal ? l.c.title + ' · ' : '') + l.xs.length + ' videos'));
     m.appendChild(i); m.appendChild(s); a.appendChild(m); return a;
@@ -113,8 +115,8 @@
     app.appendChild(fila('Los 10 más vistos del humor cubano', mas(top, 10).map(function (x, n) { return tarjeta(x, { canal: 1, num: n + 1 }); })));
     var nuevos = [].concat.apply([], red.map(function (c) { return mas(ultimo(c), 6); })).sort(function (a, b) { return a.v.d < b.v.d ? 1 : -1; });
     app.appendChild(fila('Estrenos', mas(nuevos, 18).map(function (x) { return tarjeta(x); })));
-    var cols = [].concat.apply([], red.filter(function (c) { return c.cat === 'humor'; }).map(function (c) { return c.cols; })).filter(function (l) { return l.xs.length >= 3; }).sort(function (a, b) { return b.n - a.n; });
-    if (cols.length) app.appendChild(fila('Los cómicos y programas más vistos', mas(cols, 14).map(function (l) { return coleccion(l, 1); }), '#cat=humor'));
+    var cols = [].concat.apply([], red.filter(function (c) { return c.cat === 'humor'; }).map(function (c) { return c.cols; })).filter(function (l) { return l.comico; }).sort(function (a, b) { return b.n - a.n; });
+    if (cols.length) app.appendChild(fila('Los cómicos más vistos', mas(cols, 40).map(function (l) { return coleccion(l, 1); }), '#cat=humor'));
     [['deportes', 'Deportes: las entrevistas más vistas'], ['musica', 'Música cubana en 4K'], ['chamaquitos', 'Chamaquitos, para los más pequeños']].forEach(function (p) {
       var xs = [].concat.apply([], red.filter(function (c) { return c.cat === p[0]; }).map(function (c) { return c.largos; })).sort(function (a, b) { return (b.v.n || 0) - (a.v.n || 0); });
       if (xs.length) app.appendChild(fila(p[1], mas(xs, 20).map(function (x) { return tarjeta(x, { canal: 1 }); }), '#cat=' + p[0]));
