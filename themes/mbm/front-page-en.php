@@ -53,6 +53,10 @@
         <div class="cover" style="background-image:url(<?php echo esc_url(get_theme_file_uri('img/chamaquitos.jpg')); ?>)"></div>
         <div class="body"><img class="av" src="<?php echo esc_url(get_theme_file_uri('img/av_chamaquitos.jpg')); ?>" alt="Chamaquitos"><div><h3>Chamaquitos</h3><p>Animated children's songs in Spanish. Our newest channel.</p><span class="n"><span data-seg="yt.chamaquitos">7</span> on YouTube · <span data-seg="fb.chamaquitos">12</span> on Facebook · <span data-seg="ig.chamaquitos">10</span> on Instagram</span></div></div>
       </a>
+      <a class="ch" href="https://www.cubaencasa.com/" target="_blank" rel="noopener">
+        <div class="cover" style="background-image:url(<?php echo esc_url(get_theme_file_uri('img/cubaencasa.jpg')); ?>)"></div>
+        <div class="body"><img class="av" src="<?php echo esc_url(get_theme_file_uri('img/av_cubaencasa.jpg')); ?>" alt="Cuba en Casa"><div><h3>Cuba en Casa</h3><p>The Cuban entertainment portal: comedy, baseball, music and kids' songs in one place. New.</p><span class="n">Web portal · the full house catalog</span></div></div>
+      </a>
     </div>
   </div>
 </section>
@@ -203,6 +207,7 @@
       <a class="wk" style="background-image:url(<?php echo esc_url(get_theme_file_uri('img/cuero.jpg')); ?>)" href="https://www.lcedr.com" target="_blank" rel="noopener"><div><b>Si de Cuero se Trata · Premieres December 18</b><span>The Cuban roast · original format</span></div></a>
       <a class="wk" style="background-image:url(<?php echo esc_url(get_theme_file_uri('img/ansn.jpg') . '?v=2'); ?>)" href="https://www.facebook.com/aquinoserienadie/" target="_blank" rel="noopener"><div><b>Aquí No Se Ríe Nadie · Spring 2027</b><span>The Cuban laugh-off: whoever laughs, drinks · original format</span></div></a>
       <a class="wk" style="background-image:url(<?php echo esc_url(get_theme_file_uri('img/chamaquitos.jpg')); ?>)" href="https://www.chamaquitos.com/" target="_blank" rel="noopener"><div><b>Chamaquitos</b><span>Animated children's songs · AI production, music and animation</span></div></a>
+      <a class="wk" style="background-image:url(<?php echo esc_url(get_theme_file_uri('img/cubaencasa.jpg')); ?>)" href="https://www.cubaencasa.com/" target="_blank" rel="noopener"><div><b>Cuba en Casa</b><span>The Cuban entertainment portal · in-house design, catalog and web development</span></div></a>
     </div>
   </div>
 </section>
