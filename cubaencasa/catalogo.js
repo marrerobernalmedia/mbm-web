@@ -53,6 +53,24 @@
     comicos.sort(function (a, b) { return b.n - a.n; }); // por popularidad: suma de vistas de todo su trabajo, como en la app de El Home
     comicos.forEach(function (c) { porComico[c.k] = c; });
   }
+  // Las temporadas de La Risa, numeradas igual que en el show de la app de El Home.
+  var temporadas = [];
+  function cargaTemporadas(d) {
+    var lr = porK.larisa, show = ((d && d.shows) || []).filter(function (s) { return s.id === 'lrecs'; })[0];
+    if (!lr || !show) return;
+    temporadas = (show.subs || []).filter(function (t) { return /^Temporada\s+\d+/i.test(t.name); }).map(function (t) {
+      var n = parseInt(t.name.replace(/\D/g, ''), 10), xs = (t.v || []).map(function (id) { return porVideo[id]; }).filter(Boolean);
+      var yt = lr.cols.filter(function (l) { return new RegExp('^\\s*Temporada\\s+' + n + '\\b', 'i').test(l.t); })[0];
+      return { c: lr, id: 'lrecs-t' + n, num: n, t: 'Temporada ' + n, i: (yt && yt.i) || (xs[0] ? mini(xs[0].id) : ''), xs: xs };
+    }).filter(function (t) { return t.xs.length; }).sort(function (a, b) { return a.num - b.num; });
+    temporadas.forEach(function (t) { porLista[t.id] = t; });
+  }
+  function temporadaTarjeta(t) {
+    var a = el('a', 'v col limpia'); a.href = '#l=' + t.id;
+    var m = el('div', 'mini'), i = el('img'); i.loading = 'lazy'; i.decoding = 'async'; i.alt = ''; i.src = t.i;
+    m.appendChild(i); a.appendChild(m); a.appendChild(el('div', 'tit', t.t)); return a;
+  }
+  function filaTemporadas() { return fila('La Risa Es Cosa Seria: Todas las Temporadas', temporadas.map(temporadaTarjeta)); }
   function comicoTarjeta(c) {
     var a = el('a', 'v col limpia'); a.href = '#h=' + c.k; a.title = c.nombre;
     var m = el('div', 'mini'), i = el('img'); i.loading = 'lazy'; i.decoding = 'async'; i.alt = c.nombre; i.src = c.img;
@@ -147,6 +165,8 @@
     app.appendChild(fila('Estrenos', mas(nuevos, 18).map(function (x) { return tarjeta(x); })));
     var cols = [].concat.apply([], red.filter(function (c) { return c.cat === 'humor'; }).map(function (c) { return c.cols; })).filter(function (l) { return l.comico; }).sort(function (a, b) { return b.n - a.n; });
     if (comicos.length) app.appendChild(fila('Los Cómicos', comicos.map(comicoTarjeta)));
+    if (temporadas.length) app.appendChild(filaTemporadas());
+    if (comicos.length) {}
     else if (cols.length) app.appendChild(fila('Los Cómicos Más Vistos', mas(cols, 40).map(function (l) { return coleccion(l, 1); }), '#cat=humor'));
     [['deportes', 'La Pelota, La Pasión de los Cubanos'], ['musica', 'Música Cubana en 4K'], ['chamaquitos', 'Chamaquitos, Para los Más Pequeños']].forEach(function (p) {
       var xs = [].concat.apply([], red.filter(function (c) { return c.cat === p[0]; }).map(function (c) { return c.largos; })).sort(function (a, b) { return (b.v.n || 0) - (a.v.n || 0); });
@@ -160,6 +180,7 @@
     if (top.length) app.appendChild(heroe(mas(top, 4).map(function (x) { return { x: x, eti: 'Lo Más Visto · ' + x.c.title }; })));
     if (cs.length > 1) { var m = el('div', 'marcas g'); cs.forEach(function (c) { m.appendChild(marca(c)); }); app.appendChild(m); }
     if (k === 'humor' && comicos.length) app.appendChild(fila('Los Cómicos', comicos.map(comicoTarjeta)));
+    if (k === 'humor' && temporadas.length) app.appendChild(filaTemporadas());
     cs.forEach(function (c) {
       if (c.largos.length) app.appendChild(fila(c.title + ': Lo Más Visto', mas(c.largos).map(function (x) { return tarjeta(x); }), '#c=' + c.k));
       if (c.cols.length > 1) app.appendChild(fila(c.title + ': Colecciones', mas(c.cols, 16).map(function (l) { return coleccion(l); }), '#c=' + c.k));
@@ -251,7 +272,7 @@
   fetch('api/catalog.php').then(function (r) { return r.json(); }).then(function (j) {
     canales = j.channels || []; prepara(); ruta();
     var sc = document.createElement('script'); sc.src = HOME + 'data.js'; sc.async = true;
-    sc.onload = function () { cargaComicos(window.APPDATA); var r = location.hash.slice(1); if (comicos.length && (!r || /^(h|cat)=/.test(r))) ruta(); };
+    sc.onload = function () { cargaComicos(window.APPDATA); cargaTemporadas(window.APPDATA); var r = location.hash.slice(1); if ((comicos.length || temporadas.length) && (!r || /^(h=|cat=|l=lrecs-)/.test(r))) ruta(); };
     document.head.appendChild(sc);
     fetch('api/sync.php').catch(function () {});
   }).catch(function () { app.textContent = ''; app.appendChild(el('p', 'vacio g', 'No pudimos cargar los videos ahora mismo. Recarga la página en un momento.')); });
