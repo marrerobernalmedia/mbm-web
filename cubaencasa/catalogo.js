@@ -108,9 +108,9 @@
     var lam = ['cubaencasa', 'larisa', 'recta', 'lacosa', 'elhome', 'welcome'].map(function (k) { var c = porK[k], u = c && ultimo(c)[0]; return u && { x: u, eti: 'Estreno · ' + c.title }; }).filter(Boolean);
     if (lam.length) app.appendChild(heroe(lam));
     var m = el('div', 'marcas g'); red.forEach(function (c) { m.appendChild(marca(c)); }); app.appendChild(m);
-    var todos = [].concat.apply([], red.map(function (c) { return c.largos; }));
+    var todos = [].concat.apply([], red.filter(function (c) { return c.cat === 'humor'; }).map(function (c) { return c.largos; }));
     var top = todos.slice().sort(function (a, b) { return (b.v.n || 0) - (a.v.n || 0); });
-    app.appendChild(fila('Los 10 más vistos', mas(top, 10).map(function (x, n) { return tarjeta(x, { canal: 1, num: n + 1 }); })));
+    app.appendChild(fila('Los 10 más vistos del humor cubano', mas(top, 10).map(function (x, n) { return tarjeta(x, { canal: 1, num: n + 1 }); })));
     var nuevos = [].concat.apply([], red.map(function (c) { return mas(ultimo(c), 6); })).sort(function (a, b) { return a.v.d < b.v.d ? 1 : -1; });
     app.appendChild(fila('Estrenos', mas(nuevos, 18).map(function (x) { return tarjeta(x); })));
     var cols = [].concat.apply([], red.filter(function (c) { return c.cat === 'humor'; }).map(function (c) { return c.cols; })).filter(function (l) { return l.xs.length >= 3; }).sort(function (a, b) { return b.n - a.n; });
