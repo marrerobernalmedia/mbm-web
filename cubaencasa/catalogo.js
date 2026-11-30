@@ -5,7 +5,7 @@
   var TV = document.documentElement.classList.contains('tv') || /CECTV/.test(navigator.userAgent);
   if (!TV) CATS.push(['entradas', 'Entradas']); // entradas gratis a las grabaciones: las mismas de El Home (en el televisor no van)
   var COLOR = { cubaencasa: ['#1F4E9C', '#8E1F2F'], larisa: ['#8E1F2F', '#2A1D15'], elhome: ['#2A1D15', '#0E0A08'], lacosa: ['#8FD19E', '#2E7D4F'], welcome: ['#5B3A8E', '#1B1230'], recta: ['#1F4E9C', '#0E1E3D'], chamaquitos: ['#E8AE3C', '#C2541D'], mbm: ['#444', '#111'] };
-  var canales = [], porK = {}, porLista = {}, porVideo = {}, porProx = {}, reloj, arrastro = false;
+  var canales = [], porK = {}, porLista = {}, porVideo = {}, porProx = {}, vistos = {}, reloj, arrastro = false;
   // Direcciones propias (indexables) de cada vista: /humor/, /humorista/<nombre>/, /show/<nombre>/, /canal/<nombre>/.
   // tools/build_cubaencasa_seo.js genera la página de cada una con las mismas reglas; si cambian aquí, cambian allá.
   var CATP = { humor: 'humor', deportes: 'deportes', musica: 'musica', chamaquitos: 'infantiles', entradas: 'entradas' }, PCAT = { humor: 'humor', deportes: 'deportes', musica: 'musica', infantiles: 'chamaquitos', entradas: 'entradas' };
@@ -86,6 +86,10 @@
     var rec = opt(ios ? 'https://apps.apple.com/app/recta-al-pecho/id6836433496' : 'https://play.google.com/store/apps/details?id=com.marrerobernalmedia.recta', '#1F4E9C', I.app, 'Descarga la app de Recta Al Pecho', 'Las entrevistas de pelota, en tu teléfono');
     home.querySelector('.ic').style.color = '#120C09'; rec.querySelector('.ic').style.color = '#fff';
     hoja.appendChild(home); hoja.appendChild(rec);
+    var op = opt(null, '#3a2a20', '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>', '¿Cómo mejoramos Cuba en Casa?', 'Danos tu opinión: una idea, algo que falla o lo que quieres ver');
+    op.addEventListener('click', function () { abre(false); opiniones(); }); hoja.appendChild(op);
+    var pie2 = document.querySelector('.pie');
+    if (pie2) { var so = el('span'), bo = el('button', 'enlace', '¿Cómo mejoramos Cuba en Casa?'); bo.type = 'button'; bo.addEventListener('click', opiniones); so.appendChild(bo); pie2.insertBefore(so, pie2.children[2] || null); }
     var listo = el('button', 'cerrar', 'Listo'); listo.type = 'button'; hoja.appendChild(listo);
     raiz.appendChild(velo); raiz.appendChild(hoja); document.body.appendChild(raiz);
     function abre(si) { raiz.hidden = !si; document.documentElement.classList.toggle('hoja-abierta', si); }
@@ -99,6 +103,53 @@
     push.addEventListener('click', function () { Av.iniciar({ appId: OSID }).then(function () { return Av.pedir(); }).then(lee, lee); });
     pinta(); lee();
     document.addEventListener('visibilitychange', function () { if (!document.hidden) lee(); });
+    // Al abrir la app: si los avisos no están activados, se ofrece activarlos. Si la cierra, vuelve a ofrecerse a los 3 días.
+    setTimeout(function () {
+      Av.estado().then(function (r) {
+        if (r && r.suscrito) return;
+        var no = 0; try { no = +localStorage.getItem('cec_aviso_no') || 0; } catch (e) {}
+        if (Date.now() - no < 3 * 864e5 || !raiz.hidden || document.querySelector('.invita')) return;
+        var d = el('div', 'invita'), ok = el('button', 'ok', 'Activar'), x = el('button', 'x', '×');
+        ok.type = x.type = 'button'; x.setAttribute('aria-label', 'Cerrar');
+        d.appendChild(el('span', null, '🔔 Activa los avisos: te avisamos de cada estreno.')); d.appendChild(ok); d.appendChild(x); document.body.appendChild(d);
+        ok.addEventListener('click', function () { d.remove(); push.click(); });
+        x.addEventListener('click', function () { try { localStorage.setItem('cec_aviso_no', String(Date.now())); } catch (e) {} d.remove(); });
+      }).catch(function () {});
+    }, 5000);
+  }
+
+  // Opiniones: «¿Cómo mejoramos Cuba en Casa?» (lo mismo que en El Home y Recta). Se guardan en el servidor, fuera del sitio.
+  var opRaiz = null;
+  function opiniones() {
+    if (!opRaiz) {
+      opRaiz = el('div', 'hojar'); var velo = el('div', 'velo'), h = el('div', 'hoja op'); h.setAttribute('role', 'dialog'); h.setAttribute('aria-label', 'Danos tu opinión');
+      h.innerHTML = '<h3>¿Cómo mejoramos Cuba en Casa?</h3><p>Lo lee el equipo. El sitio y la app mejoran cada semana con lo que nos dicen.</p>' +
+        '<form><div class="tipos">' + [['Idea', '💡 Una idea'], ['Algo no funciona', '🔧 Algo no funciona'], ['Quiero ver', '🎬 Quiero ver…'], ['Me gusta', '❤️ Me gusta']].map(function (t, i) { return '<button type="button" data-t="' + t[0] + '" aria-pressed="' + (i ? 'false' : 'true') + '">' + t[1] + '</button>'; }).join('') + '</div>' +
+        '<div class="rot">¿Qué nota le das?</div><div class="estrellas">' + [1, 2, 3, 4, 5].map(function (n) { return '<button type="button" data-n="' + n + '" aria-label="' + n + (n === 1 ? ' estrella' : ' estrellas') + '">★</button>'; }).join('') + '</div>' +
+        '<label>Cuéntanos<textarea name="texto" maxlength="2000" placeholder="Qué te gustaría encontrar, qué cambiarías, qué humorista o pelotero quieres ver…"></textarea></label>' +
+        '<label>Tu nombre o WhatsApp (si quieres que te respondamos)<input type="text" name="contacto" maxlength="120"></label>' +
+        '<div class="trampa" aria-hidden="true"><input type="text" name="web" tabindex="-1" autocomplete="off"></div>' +
+        '<button class="enviar" type="submit">Enviar mi opinión</button><div class="msg" role="status"></div></form>';
+      var c = el('button', 'cerrar', 'Cerrar'); c.type = 'button'; h.appendChild(c);
+      opRaiz.appendChild(velo); opRaiz.appendChild(h); document.body.appendChild(opRaiz);
+      var tipo = 'Idea', nota = 0, fm = h.querySelector('form'), msg = h.querySelector('.msg'), env = h.querySelector('.enviar');
+      function cierra() { opRaiz.hidden = true; document.documentElement.classList.remove('hoja-abierta'); }
+      velo.addEventListener('click', cierra); c.addEventListener('click', cierra);
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !opRaiz.hidden) cierra(); });
+      h.querySelector('.tipos').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; tipo = b.dataset.t; [].forEach.call(this.children, function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); }); });
+      h.querySelector('.estrellas').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; nota = +b.dataset.n === nota ? 0 : +b.dataset.n; [].forEach.call(this.children, function (o) { o.classList.toggle('si', +o.dataset.n <= nota); }); });
+      fm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var fd = new FormData(fm); if (!String(fd.get('texto')).trim() && !nota) { msg.textContent = 'Escribe algo o marca una nota.'; return; }
+        fd.set('tipo', tipo); fd.set('nota', nota); fd.set('pantalla', (/CubaEnCasaApp/.test(navigator.userAgent) ? 'app' : 'web') + ' ' + (actual() || 'inicio').slice(0, 30));
+        env.disabled = true; msg.textContent = '';
+        fetch('/api/opiniones.php', { method: 'POST', body: fd }).then(function (r) { return r.json().then(function (j) { if (!j.ok) throw r.status; }); }).then(function () {
+          fm.reset(); nota = 0; [].forEach.call(h.querySelectorAll('.estrellas button'), function (o) { o.classList.remove('si'); });
+          msg.textContent = '¡Gracias! Ya lo recibimos.'; env.disabled = false; setTimeout(cierra, 1600);
+        }).catch(function (st) { msg.textContent = st === 429 ? 'Acabas de mandar una. Espera un momento y prueba otra vez.' : 'No se pudo enviar. Prueba otra vez en un momento.'; env.disabled = false; });
+      });
+    }
+    opRaiz.querySelector('.msg').textContent = ''; opRaiz.hidden = false; document.documentElement.classList.add('hoja-abierta');
   }
 
   function el(t, c, txt) { var e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; return e; }
@@ -467,6 +518,27 @@
     app.appendChild(w);
     var col = x.c.cols.filter(function (l) { return l.xs.length < 60 && l.xs.some(function (y) { return y.id === x.id; }); })[0];
     function sin(xs) { return xs.filter(function (y) { return y.id !== x.id; }); }
+    // Reproducción continua: al terminar el video arranca solo el siguiente (el próximo de su colección; si no, lo más visto del canal).
+    // Nunca se repite uno ya visto en esta tanda, para no dar vueltas entre dos videos.
+    vistos[x.id] = 1;
+    var cola = (col ? sin(col.xs) : []).concat(sin(x.c.largos)).filter(function (y) { return !vistos[y.id]; }), sig = cola[0];
+    if (sig) {
+      var prox = el('p', 'sigue'); prox.appendChild(document.createTextNode('A continuación: ')); prox.appendChild(el('b', null, sig.v.t)); w.appendChild(prox);
+      var oyeFin = function (e) {
+        if (!f.isConnected) { removeEventListener('message', oyeFin); clearInterval(pide); return; }
+        if (e.source !== f.contentWindow) return;
+        var d; try { d = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch (z) { return; }
+        if (!d) return;
+        clearInterval(pide); // el reproductor ya contesta
+        if (d.event === 'infoDelivery' && d.info && d.info.playerState === 0) { removeEventListener('message', oyeFin); abrir(sig); }
+      };
+      addEventListener('message', oyeFin);
+      // El reproductor de YouTube solo informa de su estado si se le pide; se insiste hasta que contesta.
+      var pide = setInterval(function () {
+        if (!f.isConnected) { clearInterval(pide); removeEventListener('message', oyeFin); return; }
+        try { f.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 1, channel: 'widget' }), '*'); } catch (z) {}
+      }, 1000);
+    }
     if (col && col.xs.length > 1) app.appendChild(fila('Más de ' + corto(col.t), mas(sin(col.xs)).map(function (y) { return tarjeta(y); }), dir('l=' + col.id)));
     var otros = sin(x.c.largos);
     if (otros.length) app.appendChild(fila('Lo Más Visto de ' + x.c.title, mas(otros).map(function (y) { return tarjeta(y); }), dir('c=' + x.c.k)));
