@@ -15,7 +15,7 @@
     <a href="<?php echo esc_url(home_url('/')); ?>"><img src="<?php echo esc_url(get_theme_file_uri('img/logo.svg')); ?>" alt="Marrero Bernal Media"></a>
     <ul>
       <li><a href="#red">The network</a></li>
-      <li><a href="#apps">Apps</a></li>
+      <li><a href="#apps">Cuba en Casa</a></li>
       <li><a href="#servicios">Services</a></li>
       <li><a href="#trabajos">Productions</a></li>
       <li><a href="#publicidad">Advertising</a></li>

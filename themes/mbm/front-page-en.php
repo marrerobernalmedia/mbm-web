@@ -74,47 +74,30 @@
 
 <section id="apps" style="background:var(--bg2);border-block:1px solid var(--line)">
   <div class="wrap">
-    <div class="kicker">Apps</div>
-    <h2>Our shows, on your phone.</h2>
-    <p class="lead">Three free apps with every episode and the week's premieres. All three are on Google Play; El Home de la Risa and Recta Al Pecho are on the App Store too.</p>
-    <div class="apps">
-      <div class="app">
-        <img src="<?php echo esc_url(get_theme_file_uri('img/marcas/elhome.png')); ?>" alt="El Home de la Risa">
-        <div>
-          <h3>El Home de la Risa</h3>
-          <p>The home of Cuban humor: La Risa es Cosa Seria, La Cosa Es De Risa, Welcome to Apagonia and every show, by episode and by comedian.</p>
-          <div class="ctas">
-            <a class="btn btn-acc" href="https://www.elhomedelarisa.com/" target="_blank" rel="noopener">Open the app</a>
-            <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=com.marrerobernalmedia.elhome" target="_blank" rel="noopener">Get it on Google Play</a>
-            <a class="btn btn-ghost" href="https://apps.apple.com/app/el-home-de-la-risa/id6836433003" target="_blank" rel="noopener">Get it on the App Store</a>
-          </div>
-        </div>
-      </div>
-      <div class="app">
-        <img src="<?php echo esc_url(get_theme_file_uri('img/marcas/pelotero.png?v=2')); ?>" alt="Straight 2D Chest">
-        <div>
-          <h3>Straight 2D Chest</h3>
-          <p>Sports, with baseball as the passion: the interviews with English audio, the series, the myths with their answers and the stories from straight2dchest.com.</p>
-          <div class="ctas">
-            <a class="btn btn-acc" href="https://marrerobernalmedia.com/recta/?lang=en" target="_blank" rel="noopener">Open the app</a>
-            <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=com.marrerobernalmedia.recta" target="_blank" rel="noopener">Get it on Google Play</a>
-            <a class="btn btn-ghost" href="https://apps.apple.com/app/recta-al-pecho/id6836433496" target="_blank" rel="noopener">Get it on the App Store</a>
-          </div>
-        </div>
-      </div>
+    <div class="kicker">Cuba en Casa</div>
+    <h2>All our productions, in one place.</h2>
+    <p class="lead">Cuba en Casa is the free site and app where everything we produce lives. No account needed: open it and watch.</p>
+    <div class="apps" style="grid-template-columns:1fr">
       <div class="app">
         <img src="<?php echo esc_url(get_theme_file_uri('img/marcas/cubaencasa.png')); ?>" alt="Cuba en Casa">
         <div>
           <h3>Cuba en Casa</h3>
-          <p>The Cuban entertainment portal: comedy, baseball, music and kids' songs from the whole network, in one place.</p>
+          <ul style="margin:8px 0 14px;padding-left:18px;line-height:1.55">
+          <li><b>Cuban comedy.</b> La Risa es Cosa Seria with every season, El Home de la Risa, La Cosa Es De Risa, Welcome to Apagonia and the Apagonia Hoy newscast, by show and by comedian.</li>
+          <li><b>Baseball.</b> Recta Al Pecho: interviews with Cuban ballplayers and their series.</li>
+          <li><b>Cuban music.</b> Concerts and music videos in 4K.</li>
+          <li><b>For kids.</b> Chamaquitos: classic children's songs, animated for the little ones.</li>
+          <li><b>Premieres.</b> Upcoming premieres with their date, and a phone notification when each new video is out.</li>
+          <li><b>Free tickets.</b> Tickets to our live-audience tapings are reserved from the app.</li>
+          </ul>
           <div class="ctas">
             <a class="btn btn-acc" href="https://www.cubaencasa.com/" target="_blank" rel="noopener">Open the site</a>
             <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=com.marrerobernalmedia.cubaencasa" target="_blank" rel="noopener">Get it on Google Play</a>
           </div>
+          <p style="color:var(--mut);font-size:13px;margin-top:12px">Coming soon to the App Store and Google TV.</p>
         </div>
       </div>
     </div>
-    <p style="color:var(--mut);font-size:13px;margin-top:16px">To install from the browser: open the app, tap Share (iPhone) or the ⋮ menu (Android) and choose "Add to Home Screen". The APK requires allowing installs from known sources.</p>
   </div>
 </section>
 

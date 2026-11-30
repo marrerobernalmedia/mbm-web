@@ -74,47 +74,30 @@
 
 <section id="apps" style="background:var(--bg2);border-block:1px solid var(--line)">
   <div class="wrap">
-    <div class="kicker">Apps</div>
-    <h2>Nuestros shows, en tu teléfono.</h2>
-    <p class="lead">Tres apps gratis con todos los capítulos y los estrenos de la semana. Las tres están en Google Play; El Home de la Risa y Recta Al Pecho, también en el App Store.</p>
-    <div class="apps">
-      <div class="app">
-        <img src="<?php echo esc_url(get_theme_file_uri('img/marcas/elhome.png')); ?>" alt="El Home de la Risa">
-        <div>
-          <h3>El Home de la Risa</h3>
-          <p>La casa del humor cubano: La Risa es Cosa Seria, La Cosa Es De Risa, Welcome to Apagonia y todos los shows, por capítulo y por humorista.</p>
-          <div class="ctas">
-            <a class="btn btn-acc" href="https://www.elhomedelarisa.com/" target="_blank" rel="noopener">Abrir la app</a>
-            <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=com.marrerobernalmedia.elhome" target="_blank" rel="noopener">Bájala en Google Play</a>
-            <a class="btn btn-ghost" href="https://apps.apple.com/app/el-home-de-la-risa/id6836433003" target="_blank" rel="noopener">Bájala en App Store</a>
-          </div>
-        </div>
-      </div>
-      <div class="app">
-        <img src="<?php echo esc_url(get_theme_file_uri('img/marcas/pelotero.png?v=2')); ?>" alt="Recta Al Pecho">
-        <div>
-          <h3>Recta Al Pecho</h3>
-          <p>Béisbol sin filtro: las entrevistas, las series Las Fugas y Los Borrados, los mitos con su respuesta y las noticias de rectaalpecho.com.</p>
-          <div class="ctas">
-            <a class="btn btn-acc" href="https://marrerobernalmedia.com/recta/" target="_blank" rel="noopener">Abrir la app</a>
-            <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=com.marrerobernalmedia.recta" target="_blank" rel="noopener">Bájala en Google Play</a>
-            <a class="btn btn-ghost" href="https://apps.apple.com/app/recta-al-pecho/id6836433496" target="_blank" rel="noopener">Bájala en App Store</a>
-          </div>
-        </div>
-      </div>
+    <div class="kicker">Cuba en Casa</div>
+    <h2>Todas nuestras producciones, en un solo lugar.</h2>
+    <p class="lead">Cuba en Casa es el portal y la app gratis donde vive todo lo que producimos. No hay que crear cuenta: abres y ves.</p>
+    <div class="apps" style="grid-template-columns:1fr">
       <div class="app">
         <img src="<?php echo esc_url(get_theme_file_uri('img/marcas/cubaencasa.png')); ?>" alt="Cuba en Casa">
         <div>
           <h3>Cuba en Casa</h3>
-          <p>El portal del entretenimiento cubano: humor, pelota, música e infantiles de toda la red, en un solo lugar.</p>
+          <ul style="margin:8px 0 14px;padding-left:18px;line-height:1.55">
+          <li><b>Humor cubano.</b> La Risa es Cosa Seria con todas sus temporadas, El Home de la Risa, La Cosa Es De Risa, Welcome to Apagonia y el noticiero Apagonia Hoy, por show y por humorista.</li>
+          <li><b>Pelota.</b> Recta Al Pecho: las entrevistas a los peloteros cubanos y sus series.</li>
+          <li><b>Música cubana.</b> Conciertos y videos musicales en 4K.</li>
+          <li><b>Infantiles.</b> Chamaquitos: las canciones de siempre, animadas para los más pequeños.</li>
+          <li><b>Estrenos.</b> Los próximos estrenos con su día, y el aviso en el teléfono cuando sale cada video nuevo.</li>
+          <li><b>Entradas gratis.</b> Las entradas a nuestras grabaciones con público se reservan desde la app.</li>
+          </ul>
           <div class="ctas">
-            <a class="btn btn-acc" href="https://www.cubaencasa.com/" target="_blank" rel="noopener">Abrir el sitio</a>
+            <a class="btn btn-acc" href="https://www.cubaencasa.com/" target="_blank" rel="noopener">Ver el sitio</a>
             <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=com.marrerobernalmedia.cubaencasa" target="_blank" rel="noopener">Bájala en Google Play</a>
           </div>
+          <p style="color:var(--mut);font-size:13px;margin-top:12px">Próximamente en el App Store y en Google TV.</p>
         </div>
       </div>
     </div>
-    <p style="color:var(--mut);font-size:13px;margin-top:16px">Para instalarla desde el navegador: abre la app, toca Compartir (iPhone) o el menú ⋮ (Android) y elige "Añadir a pantalla de inicio". El APK requiere permitir la instalación de apps de origen conocido.</p>
   </div>
 </section>
 
