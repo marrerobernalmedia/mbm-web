@@ -41,6 +41,32 @@
     b.addEventListener('click', function () { abrir(x); });
     return b;
   }
+  // Los cómicos: el mismo índice (nombre, portada del show y todo su trabajo) que usa El Home de la Risa.
+  var HOME = 'https://www.elhomedelarisa.com/', comicos = [], porComico = {};
+  function slug(t) { return t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+  function cargaComicos(d) {
+    comicos = ((d && d.comics) || []).map(function (c) {
+      var ve = function (ids) { return (ids || []).map(function (id) { return porVideo[id]; }).filter(Boolean); };
+      return { k: slug(c.name), nombre: c.name, img: c.banner ? HOME + c.banner : '', lr: ve(c.lr), todo: ve(c.all) };
+    }).filter(function (c) { return c.img && c.todo.length; });
+    comicos.forEach(function (c) { porComico[c.k] = c; });
+  }
+  function comicoTarjeta(c) {
+    var a = el('a', 'v col limpia'); a.href = '#h=' + c.k; a.title = c.nombre;
+    var m = el('div', 'mini'), i = el('img'); i.loading = 'lazy'; i.decoding = 'async'; i.alt = c.nombre; i.src = c.img;
+    m.appendChild(i); a.appendChild(m); return a;
+  }
+  function comico(c) {
+    var f = el('div', 'ficha g'), i = el('img'); i.alt = ''; i.src = c.img; f.appendChild(i);
+    var d = el('div'), sm = el('small'), a = el('a', null, '‹ Humor'); a.href = '#cat=humor'; sm.appendChild(a); d.appendChild(sm);
+    d.appendChild(el('h1', null, c.nombre)); f.appendChild(d); app.appendChild(f);
+    var en = {}; c.lr.forEach(function (x) { en[x.id] = 1; });
+    if (c.lr.length) app.appendChild(fila('En La Risa es Cosa Seria', c.lr.map(function (x) { return tarjeta(x); })));
+    canales.forEach(function (ch) {
+      var xs = c.todo.filter(function (x) { return x.c === ch && !en[x.id]; }).sort(function (a, b) { return (b.v.n || 0) - (a.v.n || 0); });
+      if (xs.length) app.appendChild(fila((ch.k === 'larisa' && c.lr.length ? 'Más en ' : 'En ') + ch.title, xs.map(function (x) { return tarjeta(x); })));
+    });
+  }
   var NO_COMICO = /^\s*(temporada|lo mejor|lo último|leyendas|caras nuevas|la risa es cosa seria\s*$)/i;
   function coleccion(l, conCanal) {
     var a = el('a', 'v col'); a.href = '#l=' + l.id;
@@ -116,7 +142,8 @@
     var nuevos = [].concat.apply([], red.map(function (c) { return mas(ultimo(c), 6); })).sort(function (a, b) { return a.v.d < b.v.d ? 1 : -1; });
     app.appendChild(fila('Estrenos', mas(nuevos, 18).map(function (x) { return tarjeta(x); })));
     var cols = [].concat.apply([], red.filter(function (c) { return c.cat === 'humor'; }).map(function (c) { return c.cols; })).filter(function (l) { return l.comico; }).sort(function (a, b) { return b.n - a.n; });
-    if (cols.length) app.appendChild(fila('Los cómicos más vistos', mas(cols, 40).map(function (l) { return coleccion(l, 1); }), '#cat=humor'));
+    if (comicos.length) app.appendChild(fila('Los cómicos', comicos.map(comicoTarjeta)));
+    else if (cols.length) app.appendChild(fila('Los cómicos más vistos', mas(cols, 40).map(function (l) { return coleccion(l, 1); }), '#cat=humor'));
     [['deportes', 'Deportes: las entrevistas más vistas'], ['musica', 'Música cubana en 4K'], ['chamaquitos', 'Chamaquitos, para los más pequeños']].forEach(function (p) {
       var xs = [].concat.apply([], red.filter(function (c) { return c.cat === p[0]; }).map(function (c) { return c.largos; })).sort(function (a, b) { return (b.v.n || 0) - (a.v.n || 0); });
       if (xs.length) app.appendChild(fila(p[1], mas(xs, 20).map(function (x) { return tarjeta(x, { canal: 1 }); }), '#cat=' + p[0]));
@@ -128,6 +155,7 @@
     var top = [].concat.apply([], cs.map(function (c) { return c.largos; })).sort(function (a, b) { return (b.v.n || 0) - (a.v.n || 0); });
     if (top.length) app.appendChild(heroe(mas(top, 4).map(function (x) { return { x: x, eti: 'Lo más visto · ' + x.c.title }; })));
     if (cs.length > 1) { var m = el('div', 'marcas g'); cs.forEach(function (c) { m.appendChild(marca(c)); }); app.appendChild(m); }
+    if (k === 'humor' && comicos.length) app.appendChild(fila('Los cómicos', comicos.map(comicoTarjeta)));
     cs.forEach(function (c) {
       if (c.largos.length) app.appendChild(fila(c.title + ': lo más visto', mas(c.largos).map(function (x) { return tarjeta(x); }), '#c=' + c.k));
       if (c.cols.length > 1) app.appendChild(fila(c.title + ': colecciones', mas(c.cols, 16).map(function (l) { return coleccion(l); }), '#c=' + c.k));
@@ -164,11 +192,12 @@
   }
 
   function ruta() {
-    var h = decodeURIComponent(location.hash.slice(1)), m = h.match(/^(c|l|cat|q|v)=(.+)$/), cat = '';
+    var h = decodeURIComponent(location.hash.slice(1)), m = h.match(/^(c|l|cat|q|v|h)=(.+)$/), cat = '';
     clearInterval(reloj); app.textContent = '';
     if (m && m[1] === 'c' && porK[m[2]]) { canal(porK[m[2]]); cat = porK[m[2]].cat; }
     else if (m && m[1] === 'l' && porLista[m[2]]) { lista(porLista[m[2]]); cat = porLista[m[2]].c.cat; }
     else if (m && m[1] === 'v' && porVideo[m[2]]) { ver(porVideo[m[2]]); cat = porVideo[m[2]].c.cat; }
+    else if (m && m[1] === 'h' && porComico[m[2]]) { comico(porComico[m[2]]); cat = 'humor'; }
     else if (m && m[1] === 'cat') { categoria(m[2]); cat = m[2]; }
     else if (m && m[1] === 'q') { busca(m[2]); cat = null; }
     else inicio();
@@ -217,6 +246,9 @@
 
   fetch('api/catalog.php').then(function (r) { return r.json(); }).then(function (j) {
     canales = j.channels || []; prepara(); ruta();
+    var sc = document.createElement('script'); sc.src = HOME + 'data.js'; sc.async = true;
+    sc.onload = function () { cargaComicos(window.APPDATA); var r = location.hash.slice(1); if (comicos.length && (!r || /^(h|cat)=/.test(r))) ruta(); };
+    document.head.appendChild(sc);
     fetch('api/sync.php').catch(function () {});
   }).catch(function () { app.textContent = ''; app.appendChild(el('p', 'vacio g', 'No pudimos cargar los videos ahora mismo. Recarga la página en un momento.')); });
 })();
