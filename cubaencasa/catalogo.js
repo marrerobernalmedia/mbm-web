@@ -36,10 +36,12 @@
     var C = window.Capacitor, Av = C && C.Plugins && C.Plugins.MbmAvisos;
     if (!Av || !Av.iniciar || !/CubaEnCasaApp/.test(navigator.userAgent)) return;
     var b = el('button', 'camp'); b.type = 'button';
-    function pinta(r) { var si = !!(r && r.suscrito); b.textContent = si ? '🔔 Avisos activados' : '🔔 Avísame de lo nuevo'; b.disabled = si; b.classList.toggle('si', si); }
+    var SVG = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6v3.6L4.3 16a1 1 0 0 0 .9 1.5h13.6a1 1 0 0 0 .9-1.5L18 12.6V9a6 6 0 0 0-6-6z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.8 20a2.3 2.3 0 0 0 4.4 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+    b.innerHTML = SVG;
+    function pinta(r) { var si = !!(r && r.suscrito), t = si ? 'Avisos activados' : 'Avísame de lo nuevo'; b.setAttribute('aria-label', t); b.title = t; b.disabled = si; b.classList.toggle('si', si); }
     function lee() { return Av.estado().then(pinta).catch(function () {}); }
     b.addEventListener('click', function () { Av.pedir().then(lee, lee); });
-    pinta(); buscar.parentNode.insertBefore(b, buscar);
+    pinta(); nav.parentNode.insertBefore(b, nav); // la campana va entre el logo y «Inicio»
     Av.iniciar({ appId: OSID }).then(lee).catch(function () {});
     document.addEventListener('visibilitychange', function () { if (!document.hidden) lee(); });
   }

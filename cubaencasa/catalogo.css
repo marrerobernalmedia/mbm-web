@@ -104,5 +104,7 @@ button{font:inherit;color:inherit}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
-.nav .camp{flex:none;border:1px solid rgba(255,255,255,.25);border-radius:999px;background:transparent;color:#fff;font:600 14px Poppins,system-ui,sans-serif;padding:8px 14px;cursor:pointer}
-.nav .camp.si{border-color:transparent;color:var(--gris);cursor:default}
+.nav .camp{flex:none;display:grid;place-items:center;width:40px;height:40px;margin:0 -8px;border:0;border-radius:50%;background:transparent;color:var(--gris);cursor:pointer}
+.nav .camp svg path:first-child{fill:none}
+.nav .camp.si{color:var(--ambar);cursor:default;opacity:1}
+.nav .camp.si svg path:first-child{fill:currentColor}
