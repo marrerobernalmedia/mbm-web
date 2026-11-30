@@ -32,6 +32,7 @@ const thumb = id => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 const canales = cat.channels, porK = {}, porVideo = {};
 for (const c of canales) {
   porK[c.k] = c;
+  Object.keys(c.videos).forEach(id => { if (c.videos[id].p) delete c.videos[id]; }); // un estreno que aún no sale no entra en las páginas
   c.todos = Object.keys(c.videos).map(id => ({ c, id, v: c.videos[id] }));
   c.todos.forEach(x => { if (!porVideo[x.id]) porVideo[x.id] = x; });
   c.largos = c.todos.filter(largo).filter(x => !enVivo(x)).sort(porVistas);

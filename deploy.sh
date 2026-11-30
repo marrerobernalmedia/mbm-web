@@ -68,3 +68,15 @@ for A in elhome recta; do
   fi
   { TZ=America/Los_Angeles date '+%Y-%m-%d %H:%M:%S'; echo "$OUT" | head -c 500; echo; } > "$DEST/$A/avisos-estado.txt" 2>/dev/null || true
 done
+# Cuba en Casa: pone al día el catálogo (un canal por corrida) y manda el aviso de cada video nuevo, cada 5 minutos,
+# sin depender de que alguien visite el sitio. El resultado de la última corrida queda en sync-estado.txt (sin claves).
+for D in "$HOME/public_html/cubaencasa.com" "$HOME/cubaencasa.com"; do
+  [ -f "$D/api/sync.php" ] || continue
+  if [ -n "$PHP" ]; then
+    OUT=$(cd "$D/api" && "$PHP" sync.php 2>&1 | tail -n 3) || true
+  else
+    OUT="No encontré php en el servidor"
+  fi
+  { TZ=America/Los_Angeles date '+%Y-%m-%d %H:%M:%S'; echo "$OUT" | head -c 300; echo; } > "$D/sync-estado.txt" 2>/dev/null || true
+  break
+done

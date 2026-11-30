@@ -15,7 +15,7 @@ if (!defined('YT_API_KEY') || YT_API_KEY === '') { echo '{"ok":false,"e":"key"}'
 
 const CEC_MAX_AGE = 10800; // 3 h
 const CEC_MIN_FORZADO = 600; // 10 min
-const CEC_DESDE = 1796013252; // copias anteriores a esta fecha se rehacen (ahora guardan la fecha y hora exactas del estreno)
+const CEC_DESDE = 1796066879; // copias anteriores a esta fecha se rehacen (ahora guardan la hora programada de los estrenos que aún no salen)
 
 // Los estrenos de la red salen a las 8:00 AM de Las Vegas: de 8 a 10 la copia vale solo 20 minutos, para que el estreno entre enseguida.
 $hora = (int)(new DateTime('now', new DateTimeZone('America/Los_Angeles')))->format('Gi');
@@ -27,6 +27,13 @@ foreach (cec_channels() as $c) {
     $t = is_file($f) ? filemtime($f) : 0;
     if (time() - $t < $vigencia && $t >= CEC_DESDE) continue;
     if ($t < $oldest) { $oldest = $t; $pick = $c; }
+}
+// Un estreno programado cuya hora ya llegó: su canal se refresca enseguida (cada 2 minutos como mucho, durante una hora),
+// para que entre al catálogo y salga su aviso sin esperar a que venza la copia.
+$prox = is_file("$dir/estrenos.json") ? (json_decode((string)@file_get_contents("$dir/estrenos.json"), true) ?: []) : [];
+foreach (cec_channels() as $c) foreach ($prox[$c['k']] ?? [] as $ts) {
+    $f = "$dir/{$c['k']}.v2.json";
+    if (time() >= $ts && time() - $ts < 3600 && is_file($f) && filemtime($f) < $ts + 3600 && time() - filemtime($f) >= 120) { $pick = $c; break 2; }
 }
 $pedido = isset($_GET['k']) ? preg_replace('/[^a-z]/', '', (string)$_GET['k']) : '';
 if ($pedido !== '') foreach (cec_channels() as $c) if ($c['k'] === $pedido) {
@@ -142,7 +149,10 @@ try {
             $cuando = $v['liveStreamingDetails']['actualStartTime'] ?? ($v['snippet']['publishedAt'] ?? '');
             if ($cuando) $videos[$v['id']]['d'] = $cuando; // fecha y hora del estreno, para ordenar bien dos videos del mismo día
             if (!empty($v['liveStreamingDetails'])) $videos[$v['id']]['e'] = 1; // fue una transmisión en vivo
-            if (!empty($v['liveStreamingDetails']) && empty($v['liveStreamingDetails']['actualStartTime'])) $videos[$v['id']]['p'] = 1; // estreno programado que aún no empieza
+            if (!empty($v['liveStreamingDetails']) && empty($v['liveStreamingDetails']['actualStartTime'])) {
+                $videos[$v['id']]['p'] = 1; // estreno programado que aún no empieza
+                if (!empty($v['liveStreamingDetails']['scheduledStartTime'])) $videos[$v['id']]['ps'] = $v['liveStreamingDetails']['scheduledStartTime'];
+            }
         }
     }
 
@@ -156,6 +166,10 @@ try {
     $tmp = "$dir/{$pick['k']}.v2.json.tmp";
     file_put_contents($tmp, json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
     rename($tmp, "$dir/{$pick['k']}.v2.json");
+    $horas = [];
+    foreach ($videos as $v) if (!empty($v['p']) && !empty($v['ps']) && ($ts = strtotime($v['ps']))) $horas[] = $ts;
+    $prox[$pick['k']] = $horas;
+    @file_put_contents("$dir/estrenos.json.tmp", json_encode($prox)); @rename("$dir/estrenos.json.tmp", "$dir/estrenos.json");
     $avisados = cec_avisar($dir, $pick, $data['title'], $videos);
     echo json_encode(['ok' => true, 'k' => $pick['k'], 'videos' => count($videos), 'lists' => count($lists), 'avisos' => $avisados]);
 } catch (Exception $e) {
