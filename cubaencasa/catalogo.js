@@ -311,11 +311,26 @@
   });
   addEventListener('hashchange', ruta);
 
+  // Pide al servidor que ponga al día los canales vencidos, uno por llamada; si alguno cambió (un estreno, por ejemplo), recarga el catálogo sin que el visitante haga nada.
+  function refresca(n, hubo) {
+    fetch('api/sync.php').then(function (r) { return r.json(); }).then(function (j) {
+      if (j && j.ok && j.k && n < 8) return refresca(n + 1, true);
+      if (hubo || (j && j.ok && j.k)) recarga();
+    }).catch(function () { if (hubo) recarga(); });
+  }
+  function recarga() {
+    fetch('api/catalog.php?t=' + Date.now()).then(function (r) { return r.json(); }).then(function (j) {
+      if (!j.channels || !j.channels.length) return;
+      canales = j.channels; porK = {}; porLista = {}; porVideo = {}; prepara();
+      if (window.APPDATA) { cargaComicos(window.APPDATA); cargaTemporadas(window.APPDATA); cargaShows(window.APPDATA); }
+      var r = location.hash.slice(1); if (!r || /^cat=/.test(r)) { var y = scrollY; ruta(); scrollTo(0, y); } // no interrumpe a quien está viendo un video
+    }).catch(function () {});
+  }
   fetch('api/catalog.php').then(function (r) { return r.json(); }).then(function (j) {
     canales = j.channels || []; prepara(); ruta();
     var sc = document.createElement('script'); sc.src = HOME + 'data.js'; sc.async = true;
     sc.onload = function () { cargaComicos(window.APPDATA); cargaTemporadas(window.APPDATA); cargaShows(window.APPDATA); var r = location.hash.slice(1); if ((comicos.length || temporadas.length) && (!r || /^(h=|cat=|l=lrecs-|l=show-)/.test(r))) ruta(); };
     document.head.appendChild(sc);
-    fetch('api/sync.php').catch(function () {});
+    refresca(0, false);
   }).catch(function () { app.textContent = ''; app.appendChild(el('p', 'vacio g', 'No pudimos cargar los videos ahora mismo. Recarga la página en un momento.')); });
 })();

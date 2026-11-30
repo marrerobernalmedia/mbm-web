@@ -17,11 +17,15 @@ const CEC_MAX_AGE = 10800; // 3 h
 const CEC_MIN_FORZADO = 600; // 10 min
 const CEC_DESDE = 1796013252; // copias anteriores a esta fecha se rehacen (ahora guardan la fecha y hora exactas del estreno)
 
+// Los estrenos de la red salen a las 8:00 AM de Las Vegas: de 8 a 10 la copia vale solo 20 minutos, para que el estreno entre enseguida.
+$hora = (int)(new DateTime('now', new DateTimeZone('America/Los_Angeles')))->format('Gi');
+$vigencia = ($hora >= 800 && $hora < 1000) ? 1200 : CEC_MAX_AGE;
+
 $pick = null; $oldest = PHP_INT_MAX;
 foreach (cec_channels() as $c) {
     $f = "$dir/{$c['k']}.v2.json";
     $t = is_file($f) ? filemtime($f) : 0;
-    if (time() - $t < CEC_MAX_AGE && $t >= CEC_DESDE) continue;
+    if (time() - $t < $vigencia && $t >= CEC_DESDE) continue;
     if ($t < $oldest) { $oldest = $t; $pick = $c; }
 }
 $pedido = isset($_GET['k']) ? preg_replace('/[^a-z]/', '', (string)$_GET['k']) : '';
@@ -116,7 +120,7 @@ try {
     echo json_encode(['ok' => true, 'k' => $pick['k'], 'videos' => count($videos), 'lists' => count($lists)]);
 } catch (Exception $e) {
     // Si falla, se deja la copia anterior y se reintenta en media hora.
-    if (is_file("$dir/{$pick['k']}.v2.json")) @touch("$dir/{$pick['k']}.v2.json", time() - CEC_MAX_AGE + 1800);
+    if (is_file("$dir/{$pick['k']}.v2.json")) @touch("$dir/{$pick['k']}.v2.json", time()); // cuenta como recién intentado; vuelve a probar cuando venza su vigencia
     echo json_encode(['ok' => false, 'k' => $pick['k'], 'e' => $e->getMessage()]);
 }
 flock($lock, LOCK_UN);
