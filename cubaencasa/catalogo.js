@@ -101,8 +101,8 @@
     var col = COLOR[c.k] || []; a.style.setProperty('--a', col[0] || ''); a.style.setProperty('--b', col[1] || '');
     var d = el('span'); d.appendChild(el('small', null, c.sub.split('·')[0].trim() === c.title ? ({ humor: 'Humor', deportes: 'Deportes', musica: 'Música', chamaquitos: 'Para la familia' })[c.cat] || '' : c.sub.split('·')[0].trim()));
     d.appendChild(document.createTextNode(c.title)); a.appendChild(d);
-    var i = new Image(); i.alt = c.title; i.onload = function () { a.textContent = ''; a.classList.add('logo'); a.appendChild(i); }; // el logo del canal; si no carga, queda el nombre
-    i.src = c.k === 'cubaencasa' ? 'img/logo-oscuro.svg' : 'img/logos/' + c.k + '.png';
+    var i = new Image(); i.alt = c.title; i.onload = function () { a.textContent = ''; if (c.k !== 'elhome') a.classList.add('logo'); a.appendChild(i); }; // el logo del canal; si no carga, queda el nombre
+    i.src = c.k === 'cubaencasa' ? 'img/logo-oscuro.svg' : 'img/logos/' + c.k + (c.k === 'elhome' ? '.jpg' : '.png'); // El Home va con su cartel completo, a todo el botón
     return a;
   }
   function fila(titulo, nodos, mas) {
