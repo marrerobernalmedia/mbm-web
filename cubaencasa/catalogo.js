@@ -77,6 +77,21 @@
     m.appendChild(i); a.appendChild(m); a.appendChild(el('div', 'tit', t.t)); return a;
   }
   function filaTemporadas() { return fila('La Risa Es Cosa Seria: Todas las Temporadas', temporadas.map(temporadaTarjeta)); }
+  // Los shows de humor de El Home, La Cosa y Welcome, tal como están armados en la app de El Home.
+  // Apagonia Hoy junta los capítulos de Welcome y de La Cosa, entrelazados por fecha de estreno.
+  var shows = [];
+  var SHOWS = [['home', 'El Home de la Risa', 'vistas'], ['interrogatorio', 'El Interrogatorio'], ['hoy', 'Apagonia Hoy', 'fecha'], ['conozca', 'Conozca Apagonia Primero… y Kilovatia Después'],
+    ['bacallao', 'Bacallao Sin Pan'], ['despingo', 'El Despingmoment'], ['lady', 'La Risa con Lady'], ['ayer', 'Manual del Cubano'], ['inventor', 'El Inventor de la Semana']];
+  function cargaShows(d) {
+    var por = {}; ((d && d.shows) || []).forEach(function (x) { por[x.id] = x; });
+    shows = SHOWS.map(function (p) {
+      var xs = ((por[p[0]] || {}).v || []).map(function (id) { return porVideo[id]; }).filter(Boolean);
+      if (p[2] === 'vistas') xs.sort(function (a, b) { return (b.v.n || 0) - (a.v.n || 0); });
+      if (p[2] === 'fecha') xs.sort(function (a, b) { return a.v.d < b.v.d ? 1 : a.v.d > b.v.d ? -1 : 0; });
+      return { c: xs[0] && xs[0].c, id: 'show-' + p[0], t: p[1], xs: xs };
+    }).filter(function (l) { return l.xs.length; });
+    shows.forEach(function (l) { porLista[l.id] = l; });
+  }
   // Los compilatorios: la lista «Lo MEJOR del HUMOR HECHO en CUBA» de La Risa.
   function filaCompilatorios() {
     var l = porK.larisa && porK.larisa.cols.filter(function (l) { return /^\s*lo mejor del humor/i.test(l.t); })[0];
@@ -202,6 +217,10 @@
       });
       return;
     }
+    if (k === 'humor' && shows.length) { // un show por fila; sin «lo más visto» ni colecciones por canal
+      shows.forEach(function (l) { app.appendChild(fila(l.t, l.xs.map(function (x) { return tarjeta(x); }), '#l=' + l.id)); });
+      return;
+    }
     cs.forEach(function (c) {
       if (c.largos.length) app.appendChild(fila(c.title + ': Lo Más Visto', mas(c.largos).map(function (x) { return tarjeta(x); }), '#c=' + c.k));
       if (c.cols.length > 1) app.appendChild(fila(c.title + ': Colecciones', mas(c.cols, 16).map(function (l) { return coleccion(l); }), '#c=' + c.k));
@@ -293,7 +312,7 @@
   fetch('api/catalog.php').then(function (r) { return r.json(); }).then(function (j) {
     canales = j.channels || []; prepara(); ruta();
     var sc = document.createElement('script'); sc.src = HOME + 'data.js'; sc.async = true;
-    sc.onload = function () { cargaComicos(window.APPDATA); cargaTemporadas(window.APPDATA); var r = location.hash.slice(1); if ((comicos.length || temporadas.length) && (!r || /^(h=|cat=|l=lrecs-)/.test(r))) ruta(); };
+    sc.onload = function () { cargaComicos(window.APPDATA); cargaTemporadas(window.APPDATA); cargaShows(window.APPDATA); var r = location.hash.slice(1); if ((comicos.length || temporadas.length) && (!r || /^(h=|cat=|l=lrecs-|l=show-)/.test(r))) ruta(); };
     document.head.appendChild(sc);
     fetch('api/sync.php').catch(function () {});
   }).catch(function () { app.textContent = ''; app.appendChild(el('p', 'vacio g', 'No pudimos cargar los videos ahora mismo. Recarga la página en un momento.')); });
