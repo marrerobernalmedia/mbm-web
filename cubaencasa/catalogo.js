@@ -186,6 +186,12 @@
     var lam = ['cubaencasa', 'larisa', 'recta', 'lacosa', 'elhome', 'welcome'].map(function (k) { var c = porK[k], u = c && ultimo(c)[0]; return u && { x: u, eti: 'Estreno · ' + c.title }; }).filter(Boolean);
     if (lam.length) app.appendChild(heroe(lam));
     var m = el('div', 'marcas g'); red.forEach(function (c) { m.appendChild(marca(c)); }); app.appendChild(m);
+    // Orden del inicio: música, infantiles y pelota primero; el humor, que es lo que todo el mundo viene a buscar, al final.
+    [['musica', 'Música Cubana en 4K'], ['chamaquitos', 'Para los Más Pequeños'], ['deportes', 'La Pelota, La Pasión de los Cubanos']].forEach(function (p) {
+      var xs = [].concat.apply([], red.filter(function (c) { return c.cat === p[0]; }).map(function (c) { return c.largos; })).sort(function (a, b) { return (b.v.n || 0) - (a.v.n || 0); });
+      if (p[0] === 'chamaquitos') xs.sort(function (a, b) { return a.v.d < b.v.d ? 1 : a.v.d > b.v.d ? -1 : 0; }); // los infantiles, del más nuevo al más viejo
+      if (xs.length) app.appendChild(fila(p[1], mas(xs, 20).map(function (x) { return tarjeta(x, { canal: 1 }); }), '#cat=' + p[0]));
+    });
     var todos = [].concat.apply([], red.filter(function (c) { return c.cat === 'humor'; }).map(function (c) { return c.largos; }));
     var top = todos.slice().sort(function (a, b) { return (b.v.n || 0) - (a.v.n || 0); });
     app.appendChild(fila('Los 10 Más Vistos del Humor Cubano', mas(top, 10).map(function (x, n) { return tarjeta(x, { canal: 1, num: n + 1 }); })));
@@ -195,11 +201,6 @@
     var comp = filaCompilatorios(); if (comp) app.appendChild(comp);
     if (comicos.length) {}
     else if (cols.length) app.appendChild(fila('Los Cómicos Más Vistos', mas(cols, 40).map(function (l) { return coleccion(l, 1); }), '#cat=humor'));
-    [['deportes', 'La Pelota, La Pasión de los Cubanos'], ['musica', 'Música Cubana en 4K'], ['chamaquitos', 'Para los Más Pequeños']].forEach(function (p) {
-      var xs = [].concat.apply([], red.filter(function (c) { return c.cat === p[0]; }).map(function (c) { return c.largos; })).sort(function (a, b) { return (b.v.n || 0) - (a.v.n || 0); });
-      if (p[0] === 'chamaquitos') xs.sort(function (a, b) { return a.v.d < b.v.d ? 1 : a.v.d > b.v.d ? -1 : 0; }); // los infantiles, del más nuevo al más viejo
-      if (xs.length) app.appendChild(fila(p[1], mas(xs, 20).map(function (x) { return tarjeta(x, { canal: 1 }); }), '#cat=' + p[0]));
-    });
   }
   function categoria(k) {
     var cs = canales.filter(function (c) { return c.cat === k; });
