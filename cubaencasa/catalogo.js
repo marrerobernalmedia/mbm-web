@@ -2,7 +2,7 @@
 (function () {
   var app = document.getElementById('app'), nav = document.getElementById('sec'), buscar = document.getElementById('buscar');
   var CATS = [['', 'Inicio'], ['humor', 'Humor'], ['deportes', 'Deportes'], ['musica', 'Música'], ['chamaquitos', 'Infantiles']];
-  var COLOR = { cubaencasa: ['#1F4E9C', '#8E1F2F'], larisa: ['#8E1F2F', '#2A1D15'], elhome: ['#B5651D', '#2A1D15'], lacosa: ['#8FD19E', '#2E7D4F'], welcome: ['#5B3A8E', '#1B1230'], recta: ['#1F4E9C', '#0E1E3D'], chamaquitos: ['#E8AE3C', '#C2541D'], mbm: ['#444', '#111'] };
+  var COLOR = { cubaencasa: ['#1F4E9C', '#8E1F2F'], larisa: ['#8E1F2F', '#2A1D15'], elhome: ['#2A1D15', '#0E0A08'], lacosa: ['#8FD19E', '#2E7D4F'], welcome: ['#5B3A8E', '#1B1230'], recta: ['#1F4E9C', '#0E1E3D'], chamaquitos: ['#E8AE3C', '#C2541D'], mbm: ['#444', '#111'] };
   var canales = [], porK = {}, porLista = {}, porVideo = {}, reloj, arrastro = false;
 
   function el(t, c, txt) { var e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; return e; }
@@ -101,8 +101,8 @@
     var col = COLOR[c.k] || []; a.style.setProperty('--a', col[0] || ''); a.style.setProperty('--b', col[1] || '');
     var d = el('span'); d.appendChild(el('small', null, c.sub.split('·')[0].trim() === c.title ? ({ humor: 'Humor', deportes: 'Deportes', musica: 'Música', chamaquitos: 'Para la familia' })[c.cat] || '' : c.sub.split('·')[0].trim()));
     d.appendChild(document.createTextNode(c.title)); a.appendChild(d);
-    var i = new Image(); i.alt = c.title; i.onload = function () { a.textContent = ''; if (c.k !== 'elhome') a.classList.add('logo'); a.appendChild(i); }; // el logo del canal; si no carga, queda el nombre
-    i.src = c.k === 'cubaencasa' ? 'img/logo-oscuro.svg' : 'img/logos/' + c.k + (c.k === 'elhome' ? '.jpg' : '.png'); // El Home va con su cartel completo, a todo el botón
+    var i = new Image(); i.alt = c.title; i.onload = function () { a.textContent = ''; a.classList.add('logo'); if (c.k === 'elhome') a.classList.add('cartel'); a.appendChild(i); }; // el logo del canal; si no carga, queda el nombre
+    i.src = c.k === 'cubaencasa' ? 'img/logo-oscuro.svg' : 'img/logos/' + c.k + '.png'; // El Home va con su cartel de bombillos, recortado al borde
     return a;
   }
   function fila(titulo, nodos, mas) {
