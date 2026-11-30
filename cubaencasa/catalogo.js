@@ -130,6 +130,8 @@
     }
     arranca(); return h;
   }
+  // Evento en vivo: un juego o partido transmitido (los estrenos también traen la marca 'e', por eso se mira el título o la duración).
+  function enVivo(x) { return !!x.v.e && (/juego completo|en vivo|🔴|partido/i.test(x.v.t) || x.v.s > 12000); }
   function mas(xs, n) { return xs.slice(0, n || 20); }
   function ultimo(c) { return c.todos.filter(largo).sort(function (a, b) { return a.v.d < b.v.d ? 1 : -1; }); }
 
@@ -147,7 +149,7 @@
     if (comicos.length) app.appendChild(fila('Los cómicos', comicos.map(comicoTarjeta)));
     else if (cols.length) app.appendChild(fila('Los cómicos más vistos', mas(cols, 40).map(function (l) { return coleccion(l, 1); }), '#cat=humor'));
     [['deportes', 'La pelota, la pasión de los cubanos'], ['musica', 'Música cubana en 4K'], ['chamaquitos', 'Chamaquitos, para los más pequeños']].forEach(function (p) {
-      var xs = [].concat.apply([], red.filter(function (c) { return c.cat === p[0]; }).map(function (c) { return c.largos; })).filter(function (x) { return !(p[0] === 'deportes' && x.v.e); }).sort(function (a, b) { return (b.v.n || 0) - (a.v.n || 0); }); // en deportes, sin las transmisiones en vivo
+      var xs = [].concat.apply([], red.filter(function (c) { return c.cat === p[0]; }).map(function (c) { return c.largos; })).filter(function (x) { return !(p[0] === 'deportes' && enVivo(x)); }).sort(function (a, b) { return (b.v.n || 0) - (a.v.n || 0); }); // en deportes, sin las transmisiones en vivo
       if (xs.length) app.appendChild(fila(p[1], mas(xs, 20).map(function (x) { return tarjeta(x, { canal: 1 }); }), '#cat=' + p[0]));
     });
   }
