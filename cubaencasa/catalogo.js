@@ -10,6 +10,7 @@
   function norm(s) { return (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
   function vistasTxt() { return ''; } // las vistas ordenan el catálogo, pero no se muestran
   function corto(t) { return t.split('|')[0].split('—')[0].trim(); }
+  function total(l) { return l.xs.reduce(function (t, x) { return t + (x.v.n || 0); }, 0); }
   function juegos(l) { return l.xs.filter(enVivo).length * 2 >= l.xs.length ? 1 : 0; }
   // Un nombre escrito TODO EN MAYÚSCULAS pasa a Mayúscula Inicial; los demás se dejan como están.
   function titulo(t) {
@@ -211,7 +212,7 @@
     var comp = k === 'humor' && filaCompilatorios(); if (comp) app.appendChild(comp);
     if (k === 'deportes') { // en Deportes, cada show de Recta en su propia fila (lo más visto ya está en el inicio)
       cs.forEach(function (c) {
-        c.cols.filter(function (l) { return !/^\s*recta al pecho\s*[—-]/i.test(l.t) && l.xs.length > 1; }).sort(function (a, b) { return juegos(a) - juegos(b); }).forEach(function (l) { // los juegos transmitidos, al final
+        c.cols.filter(function (l) { return !/^\s*recta al pecho\s*[—-]/i.test(l.t) && l.xs.length > 1; }).sort(function (a, b) { return total(b) - total(a); }).forEach(function (l) { // de mayor a menor por vistas totales del show
           app.appendChild(fila(titulo(corto(l.t)), mas(l.xs, 40).map(function (x) { return tarjeta(x); }), '#l=' + l.id));
         });
       });
