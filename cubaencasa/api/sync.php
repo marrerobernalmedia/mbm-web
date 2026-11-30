@@ -1,5 +1,6 @@
 <?php
-// Refresca UN canal por llamada (el más viejo), como mucho una vez cada 20 horas por canal.
+// Refresca UN canal por llamada (el más viejo), como mucho una vez cada 3 horas por canal.
+// Con ?k=<canal> (larisa, recta, elhome…) refresca ESE canal ya, si su copia tiene más de 10 minutos: se usa justo después de un estreno.
 require __DIR__ . '/lib.php';
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
@@ -12,7 +13,8 @@ if (!$home || !$dir) { echo '{"ok":false,"e":"config"}'; exit; }
 require $home . '/cubaencasa-config.php';
 if (!defined('YT_API_KEY') || YT_API_KEY === '') { echo '{"ok":false,"e":"key"}'; exit; }
 
-const CEC_MAX_AGE = 72000; // 20 h
+const CEC_MAX_AGE = 10800; // 3 h
+const CEC_MIN_FORZADO = 600; // 10 min
 const CEC_DESDE = 1796013252; // copias anteriores a esta fecha se rehacen (ahora guardan la fecha y hora exactas del estreno)
 
 $pick = null; $oldest = PHP_INT_MAX;
@@ -21,6 +23,11 @@ foreach (cec_channels() as $c) {
     $t = is_file($f) ? filemtime($f) : 0;
     if (time() - $t < CEC_MAX_AGE && $t >= CEC_DESDE) continue;
     if ($t < $oldest) { $oldest = $t; $pick = $c; }
+}
+$pedido = isset($_GET['k']) ? preg_replace('/[^a-z]/', '', (string)$_GET['k']) : '';
+if ($pedido !== '') foreach (cec_channels() as $c) if ($c['k'] === $pedido) {
+    $f = "$dir/{$c['k']}.v2.json";
+    if (!is_file($f) || time() - filemtime($f) >= CEC_MIN_FORZADO) $pick = $c;
 }
 if (!$pick) { echo '{"ok":true,"fresh":true}'; exit; }
 
@@ -108,8 +115,8 @@ try {
     rename($tmp, "$dir/{$pick['k']}.v2.json");
     echo json_encode(['ok' => true, 'k' => $pick['k'], 'videos' => count($videos), 'lists' => count($lists)]);
 } catch (Exception $e) {
-    // Si falla, se deja la copia anterior y se reintenta en una hora.
-    if (is_file("$dir/{$pick['k']}.v2.json")) @touch("$dir/{$pick['k']}.v2.json", time() - CEC_MAX_AGE + 3600);
+    // Si falla, se deja la copia anterior y se reintenta en media hora.
+    if (is_file("$dir/{$pick['k']}.v2.json")) @touch("$dir/{$pick['k']}.v2.json", time() - CEC_MAX_AGE + 1800);
     echo json_encode(['ok' => false, 'k' => $pick['k'], 'e' => $e->getMessage()]);
 }
 flock($lock, LOCK_UN);
