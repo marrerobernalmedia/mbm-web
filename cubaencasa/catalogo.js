@@ -12,7 +12,7 @@
   function corto(t) { return t.split('|')[0].split('—')[0].trim(); }
   function mini(id, alta) { return 'https://i.ytimg.com/vi/' + id + '/' + (alta ? 'maxresdefault' : 'mqdefault') + '.jpg'; }
   function sub(c) { return 'https://www.youtube.com/channel/' + c.id + '?sub_confirmation=1'; }
-  function largo(x) { return !x.v.s || x.v.s > 180; }
+  function largo(x) { return !x.v.s || x.v.s > (x.c.cat === 'chamaquitos' || x.c.cat === 'musica' ? 60 : 180); } // una canción de 2-3 minutos no es un corto
 
   function prepara() {
     canales.forEach(function (c) {
