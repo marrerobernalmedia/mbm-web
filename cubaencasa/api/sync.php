@@ -13,7 +13,7 @@ require $home . '/cubaencasa-config.php';
 if (!defined('YT_API_KEY') || YT_API_KEY === '') { echo '{"ok":false,"e":"key"}'; exit; }
 
 const CEC_MAX_AGE = 72000; // 20 h
-const CEC_DESDE = 1796011387; // copias anteriores a esta fecha se rehacen (ahora guardan la portada de cada lista)
+const CEC_DESDE = 1796012110; // copias anteriores a esta fecha se rehacen (ahora marcan las transmisiones en vivo)
 
 $pick = null; $oldest = PHP_INT_MAX;
 foreach (cec_channels() as $c) {
@@ -87,10 +87,11 @@ try {
     } while ($tok);
 
     foreach (array_chunk(array_keys($videos), 50) as $chunk) {
-        $j = yt('videos', ['part' => 'contentDetails,statistics', 'id' => implode(',', $chunk), 'maxResults' => 50]);
+        $j = yt('videos', ['part' => 'contentDetails,statistics,liveStreamingDetails', 'id' => implode(',', $chunk), 'maxResults' => 50]);
         foreach ($j['items'] ?? [] as $v) {
             $videos[$v['id']]['s'] = iso_seconds($v['contentDetails']['duration'] ?? '');
             $videos[$v['id']]['n'] = (int)($v['statistics']['viewCount'] ?? 0);
+            if (!empty($v['liveStreamingDetails'])) $videos[$v['id']]['e'] = 1; // fue una transmisión en vivo
         }
     }
 

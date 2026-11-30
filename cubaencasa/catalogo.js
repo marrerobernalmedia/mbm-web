@@ -146,8 +146,8 @@
     var cols = [].concat.apply([], red.filter(function (c) { return c.cat === 'humor'; }).map(function (c) { return c.cols; })).filter(function (l) { return l.comico; }).sort(function (a, b) { return b.n - a.n; });
     if (comicos.length) app.appendChild(fila('Los cómicos', comicos.map(comicoTarjeta)));
     else if (cols.length) app.appendChild(fila('Los cómicos más vistos', mas(cols, 40).map(function (l) { return coleccion(l, 1); }), '#cat=humor'));
-    [['deportes', 'Deportes: las entrevistas más vistas'], ['musica', 'Música cubana en 4K'], ['chamaquitos', 'Chamaquitos, para los más pequeños']].forEach(function (p) {
-      var xs = [].concat.apply([], red.filter(function (c) { return c.cat === p[0]; }).map(function (c) { return c.largos; })).sort(function (a, b) { return (b.v.n || 0) - (a.v.n || 0); });
+    [['deportes', 'La pelota, la pasión de los cubanos'], ['musica', 'Música cubana en 4K'], ['chamaquitos', 'Chamaquitos, para los más pequeños']].forEach(function (p) {
+      var xs = [].concat.apply([], red.filter(function (c) { return c.cat === p[0]; }).map(function (c) { return c.largos; })).filter(function (x) { return !(p[0] === 'deportes' && x.v.e); }).sort(function (a, b) { return (b.v.n || 0) - (a.v.n || 0); }); // en deportes, sin las transmisiones en vivo
       if (xs.length) app.appendChild(fila(p[1], mas(xs, 20).map(function (x) { return tarjeta(x, { canal: 1 }); }), '#cat=' + p[0]));
     });
   }
