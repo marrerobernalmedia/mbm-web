@@ -67,6 +67,19 @@
     hoja.appendChild(opt(FB, '#1b6fe0', I.fb, 'Síguenos en Facebook', 'Los estrenos y los mejores momentos'));
     hoja.appendChild(opt(IG, 'linear-gradient(45deg,#f09433,#dc2743 50%,#bc1888)', I.ig, 'Síguenos en Instagram', 'Lo nuevo de lo cubano, cada día'));
     hoja.appendChild(opt('https://chat.whatsapp.com/BibOkpcOvAg19Mc25grPvi', '#25d366', I.wa, 'Únete al grupo de WhatsApp', 'Mantente al día con los últimos anuncios de Marrero Bernal Media'));
+    // La app propia de Cuba en Casa: por ahora solo está en Google Play (la de iPhone espera la aprobación de Apple).
+    var PLAY = 'https://play.google.com/store/apps/details?id=com.marrerobernalmedia.cubaencasa';
+    var enLaApp = /CubaEnCasaApp/.test(ua), android = /Android/.test(ua);
+    if (!enLaApp && !ios) {
+      var propia = opt(PLAY, 'var(--ambar)', I.app, 'Descarga la app de Cuba en Casa', 'Gratis en Google Play, para teléfonos y tabletas Android');
+      propia.querySelector('.ic').style.color = '#120C09'; hoja.appendChild(propia);
+      var pie = document.querySelector('.pie');
+      if (pie) { var sp = el('span'); sp.appendChild(enl('', PLAY, 'App para Android en Google Play')); pie.insertBefore(sp, pie.children[2] || null); }
+    }
+    if (!enLaApp && android) {
+      var fr = enl('franja', PLAY, '<b>Cuba en Casa ya tiene app</b><span>Descárgala gratis en Google Play</span>');
+      nav.parentNode.parentNode.insertBefore(fr, nav.parentNode);
+    }
     var home = opt(ios ? 'https://apps.apple.com/app/el-home-de-la-risa/id6836433003' : 'https://play.google.com/store/apps/details?id=com.marrerobernalmedia.elhome', '#FBF3E4', I.app, 'Descarga la app de El Home de la Risa', 'La casa del humor cubano, en tu teléfono');
     var rec = opt(ios ? 'https://apps.apple.com/app/recta-al-pecho/id6836433496' : 'https://play.google.com/store/apps/details?id=com.marrerobernalmedia.recta', '#1F4E9C', I.app, 'Descarga la app de Recta Al Pecho', 'Las entrevistas de pelota, en tu teléfono');
     home.querySelector('.ic').style.color = '#120C09'; rec.querySelector('.ic').style.color = '#fff';
