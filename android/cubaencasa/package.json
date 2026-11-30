@@ -1,0 +1,13 @@
+{
+  "name": "mbm-cubaencasa-android",
+  "private": true,
+  "version": "1.0.0",
+  "description": "App de Android (teléfono y tableta) de Cuba en Casa (Capacitor: abre www.cubaencasa.com en vivo)",
+  "dependencies": {
+    "@capacitor/android": "8.6.0",
+    "@capacitor/core": "8.6.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.6.0"
+  }
+}

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Cuba en Casa</string>
+    <string name="title_activity_main">Cuba en Casa</string>
+    <string name="package_name">com.marrerobernalmedia.cubaencasa</string>
+    <string name="custom_url_scheme">com.marrerobernalmedia.cubaencasa</string>
+</resources>

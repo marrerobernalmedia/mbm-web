@@ -1,10 +1,15 @@
 # Ajustes del proyecto Xcode que Capacitor no pone solo (se puede correr varias veces).
-# Uso: python3 apple/ajustar_ios.py elhome|recta|mba
+# Uso: python3 apple/ajustar_ios.py elhome|recta|mba|cubaencasa
 import sys, os
 app = sys.argv[1]; R = os.path.join(os.path.dirname(os.path.abspath(__file__)), app, "ios", "App")
 p = f"{R}/App/Info.plist"; s = open(p).read()
 s = s.replace("<key>CFBundleDevelopmentRegion</key>\n\t<string>en</string>", "<key>CFBundleDevelopmentRegion</key>\n\t<string>es</string>")
 s = s.replace("<string>armv7</string>", "<string>arm64</string>")
+if app == "cubaencasa":
+    # Sin avisos: solo los ajustes comunes de arriba.
+    if "ITSAppUsesNonExemptEncryption" not in s:
+        s = s.replace("\t<key>UIViewControllerBasedStatusBarAppearance</key>", "\t<key>ITSAppUsesNonExemptEncryption</key>\n\t<false/>\n\t<key>UIViewControllerBasedStatusBarAppearance</key>")
+    open(p, "w").write(s); print(app, "ajustado"); sys.exit()
 if app == "mba":
     # Sin avisos por ahora; el escáner de documentos usa la cámara y las fotos.
     if "NSCameraUsageDescription" not in s:
