@@ -250,3 +250,15 @@ body{background:var(--paper)!important;color:var(--ink)!important}
 /* Entre 1100 y 1500 px el menú se aprieta para que el cambio de idioma no se salga de la pantalla */
 @media (min-width:1100px) and (max-width:1500px){.top .wrap{gap:10px}nav.main a{font-size:13px;letter-spacing:.3px;padding:9px 6px}.lang{margin-left:4px}.lang a{padding:6px 7px}}
 @media (min-width:1100px) and (max-width:1300px){.top .wrap{gap:6px}.brand img{height:52px}nav.main a{font-size:12px;letter-spacing:0;padding:8px 4px}.lang a{padding:5px 5px;gap:3px}}
+
+/* Banner de Cuba en Casa (Eliam, 1-dic-2026): «Sal del cuarto y entra a la casa». Se puede cerrar y vuelve a los 7 días. */
+.cecb{position:relative;display:flex;align-items:center;gap:14px;margin-top:20px;padding:13px 44px 13px 14px;border-radius:16px;border:1px solid rgba(232,169,58,.45);background:linear-gradient(100deg,#1a110b,#3b2511 70%,#5a3613);color:#FBF3E4;text-decoration:none;box-shadow:0 6px 22px rgba(0,0,0,.35)}
+.cecb[hidden]{display:none}
+.cecb>img{width:58px;height:58px;border-radius:14px;flex:none}
+.cecb .t{flex:1;min-width:0;line-height:1.25}
+.cecb .t b{display:block;font-size:18px;font-weight:800;color:#F2B544;text-wrap:balance}
+.cecb .t span{display:block;font-size:13.5px;color:rgba(251,243,228,.86);margin-top:3px}
+.cecb .go{flex:none;background:#F2B544;color:#1a110b;font-weight:800;font-size:14.5px;border-radius:999px;padding:11px 18px;white-space:nowrap;text-decoration:none}
+.cecb .x{position:absolute;top:6px;right:6px;width:30px;height:30px;border:0;border-radius:999px;background:rgba(0,0,0,.35);color:#FBF3E4;font-size:18px;line-height:1;cursor:pointer;padding:0}
+@media (max-width:640px){.cecb{flex-wrap:wrap;padding-right:14px}.cecb .t{flex-basis:calc(100% - 76px);padding-right:26px}.cecb .go{flex:1 0 100%;text-align:center}}
+@media (min-width:900px){.cecb{padding:16px 54px 16px 20px;gap:18px}.cecb>img{width:68px;height:68px;border-radius:16px}.cecb .t b{font-size:23px}.cecb .t span{font-size:15.5px}.cecb .go{font-size:16px;padding:13px 24px}}
