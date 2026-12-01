@@ -1,5 +1,5 @@
 /* Puerta de la app (Eliam, 30-nov-2026): quien entra al sitio desde el navegador de un teléfono (Android o iPhone)
-   va a Cuba en Casa para bajar la app, como hacen Disney+ o Paramount+. No aplica dentro de la app (teléfono o televisor),
+   va a la página para bajar la app, como hacen Disney+ o Paramount+. No aplica dentro de la app (teléfono o televisor),
    ni a los buscadores ni a las vistas previas de enlaces. Recta Al Pecho NO lleva esta puerta. */
 (function () {
   try {
@@ -14,8 +14,6 @@
     if (ios && !/Safari\/|CriOS|FxiOS|EdgiOS|OPiOS|FBAN|FBAV|Instagram/i.test(u)) app = true;
     // La sesión de la app se recuerda mientras dure, por si una página interna no trae la seña.
     try { if (app) sessionStorage.setItem('eh_app', '1'); else if (sessionStorage.getItem('eh_app') === '1') app = true; } catch (e) {}
-    // Eliam, 1-dic-2026: ya no va a la página de la app de El Home sino a Cuba en Casa, la única app que se promociona.
-    // Allá, un Android cae en la página para bajar la app; un iPhone ve el sitio hasta que Apple apruebe su app.
-    if (!app) location.replace('https://www.cubaencasa.com/');
+    if (!app) location.replace('/app/' + (location.search || ''));
   } catch (e) {}
 })();

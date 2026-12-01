@@ -23,11 +23,5 @@
   RewriteEngine On
   RewriteCond %{HTTP_HOST} ^elhomedelarisa\.com$ [NC]
   RewriteRule ^(.*)$ https://www.elhomedelarisa.com/$1 [R=301,L]
-  # Eliam, 1-dic-2026: los dominios de humor mandan a la app de Cuba en Casa (la única que se promociona).
-  # La página de descarga de El Home (a la que reenvía larisaapp.com) lleva ahora a Cuba en Casa:
-  # iPhone y iPad al sitio (su app sigue en revisión de Apple); los demás a la página para bajar la app.
-  RewriteCond %{HTTP_USER_AGENT} (iPhone|iPad|iPod) [NC]
-  RewriteRule ^app/?(index\.html)?$ https://www.cubaencasa.com/ [R=302,L]
-  RewriteRule ^app/?(index\.html)?$ https://www.cubaencasa.com/app/ [R=302,L]
 </IfModule>
 ErrorDocument 404 /404.html
