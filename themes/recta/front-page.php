@@ -4,7 +4,7 @@ $lead = $latest[0] ?? null; $side = array_slice($latest, 1, 3);
 $shown = [];
 ?>
 <main class="wrap">
-<div class="cecb" id="cecb" hidden><img src="<?php echo esc_url(get_theme_file_uri('img/cubaencasa-app.png')); ?>" alt="Cuba en Casa" width="58" height="58"><div class="t"><b>⚾ Sigue Recto a la Casa</b><span>Recta es el cuarto de la pelota. <strong>CUBA EN CASA</strong> es la casa entera: pelota, humor, música, animados y documentales. En 4K y gratis.</span></div><a class="go" id="cecgo" href="https://www.cubaencasa.com/app/?de=rectaweb" target="_blank" rel="noopener">Entrar a la casa</a><button class="x" type="button" id="cecx" aria-label="Cerrar">×</button></div>
+<div class="cecb" id="cecb" hidden><img src="<?php echo esc_url(get_theme_file_uri('img/cubaencasa-app.png')); ?>" alt="Cuba en Casa" width="58" height="58"><div class="t"><b>⚾ Sigue Recto a la Casa</b><span>Recta es el cuarto de la pelota. <strong>CUBA EN CASA</strong> es la casa entera: pelota, humor, música, animados y documentales. En 4K y gratis.</span></div><a class="go" id="cecgo" href="https://www.cubaencasa.com/" target="_blank" rel="noopener">Entrar a la casa</a><button class="x" type="button" id="cecx" aria-label="Cerrar">×</button></div>
 <script>(function(){var b=document.getElementById('cecb'),u=navigator.userAgent;try{if(Date.now()-(+localStorage.getItem('cec_banner_x')||0)<7*864e5)return}catch(e){}
 if(/iPhone|iPad|iPod/.test(u))document.getElementById('cecgo').href='https://apps.apple.com/us/app/cuba-en-casa/id6840876891';
 else if(/Android/.test(u))document.getElementById('cecgo').href='https://play.google.com/store/apps/details?id=com.marrerobernalmedia.cubaencasa&referrer='+encodeURIComponent('utm_source=rectaweb&utm_medium=banner');

@@ -495,7 +495,7 @@ function cecBanner(t, s, go, de){
   if (document.documentElement.classList.contains("tv") || /MBMTV/.test(navigator.userAgent)) return "";
   const ua = navigator.userAgent, url = /iPhone|iPad|iPod/.test(ua) ? "https://apps.apple.com/us/app/cuba-en-casa/id6840876891"
     : /Android/.test(ua) ? "https://play.google.com/store/apps/details?id=com.marrerobernalmedia.cubaencasa&referrer=" + encodeURIComponent("utm_source=" + de + "&utm_medium=banner")
-    : "https://www.cubaencasa.com/app/?de=" + de;
+    : "https://www.cubaencasa.com/";
   return `<div class="cecb" id="cecb"><img src="${CECB_ICO}" alt="Cuba en Casa" width="58" height="58"><div class="t"><b>${t}</b><span>${s}</span></div><a class="go" href="${url}" target="_blank" rel="noopener">${go}</a><button class="x" type="button" data-cecx aria-label="Cerrar">×</button></div>`;
 }
 document.addEventListener("click", e => { if (!e.target.closest("[data-cecx]")) return; try { localStorage.setItem("cec_banner_x", Date.now()); } catch (x) {} const b = document.getElementById("cecb"); if (b) b.remove(); });
