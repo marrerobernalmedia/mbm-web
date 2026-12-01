@@ -12,3 +12,13 @@ ErrorDocument 404 /404.html
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteRule ^(humor|deportes|musica|infantiles|entradas|(canal|humorista|show)/[a-z0-9-]+)/?$ /index.html [L]
 </IfModule>
+
+# La app y el navegador siempre piden al servidor la versión vigente de las páginas, el código y los estilos
+# (los cambios se ven al momento, igual que en El Home); las imágenes sí se guardan.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|js|css)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+    Header unset Expires
+    Header unset Pragma
+  </FilesMatch>
+</IfModule>
