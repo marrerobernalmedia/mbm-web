@@ -38,6 +38,9 @@
     if (document.documentElement.classList.contains('tv') || /CECTV/.test(navigator.userAgent)) return; // en el televisor no va
     var C = window.Capacitor, Av = C && C.Plugins && C.Plugins.MbmAvisos;
     if (Av && (!Av.iniciar || !/CubaEnCasaApp/.test(navigator.userAgent))) Av = null;
+    // Tabletas Fire de Amazon (modelo KF… en la marca del navegador): no traen los servicios de Google y los avisos de OneSignal no se registran,
+    // así que ahí no se ofrece «Activar avisos» (queda YouTube, Facebook, Instagram y WhatsApp). (1-dic-2026, app de Amazon)
+    if (Av && /\bKF[A-Z]{2,}[A-Z0-9]*\b|\bSilk\//.test(navigator.userAgent)) Av = null;
     var ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua);
     var I = {
       camp: '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6v3.6L4.3 16a1 1 0 0 0 .9 1.5h13.6a1 1 0 0 0 .9-1.5L18 12.6V9a6 6 0 0 0-6-6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.8 20a2.3 2.3 0 0 0 4.4 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
