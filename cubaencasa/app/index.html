@@ -30,6 +30,7 @@ ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;width:100%;text-align
 li{background:var(--panel);border-radius:12px;padding:11px 14px;font-size:15px;line-height:1.35}
 .fotos{display:flex;gap:10px;overflow-x:auto;width:100%;scroll-snap-type:x mandatory;padding-bottom:4px;-webkit-overflow-scrolling:touch}
 .fotos img{width:44%;max-width:210px;flex:none;border-radius:14px;scroll-snap-align:center;aspect-ratio:9/16;object-fit:cover;background:var(--panel)}
+.alt{font-size:14px;color:var(--ambar);font-weight:600}
 .pie{font-size:12px;color:rgba(251,243,228,.5)}
 .pie a{color:inherit}
 </style>
@@ -43,6 +44,7 @@ li{background:var(--panel);border-radius:12px;padding:11px 14px;font-size:15px;l
     <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a1 1 0 0 1 1 1v9.59l3.3-3.3a1 1 0 1 1 1.4 1.42l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.42l3.3 3.3V4a1 1 0 0 1 1-1ZM5 19a1 1 0 1 0 0 2h14a1 1 0 1 0 0-2H5Z"/></svg>
     <span id="bajartxt">Descargar gratis en Google Play</span>
   </a>
+  <a class="alt" id="alt" href="https://play.google.com/store/apps/details?id=com.marrerobernalmedia.cubaencasa" hidden>¿No abre? Ir a Google Play</a>
   <span class="gratis">Es gratis. Te avisa al teléfono cada vez que sale un video nuevo.</span>
   <div class="fotos" aria-label="Así se ve la app">
     <img src="/tienda/play-1-inicio.jpg" alt="Pantalla de inicio de la app" loading="lazy">
@@ -67,6 +69,7 @@ li{background:var(--panel);border-radius:12px;padding:11px 14px;font-size:15px;l
   var play=b.href;
   b.href='intent://www.cubaencasa.com/#Intent;scheme=https;package=com.marrerobernalmedia.cubaencasa;S.browser_fallback_url='+encodeURIComponent(play)+';end';
   document.getElementById('bajartxt').textContent='Abrir o descargar la app';
+  document.getElementById('alt').hidden=false;
 })();
 </script>
 </body>
