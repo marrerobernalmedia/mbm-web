@@ -106,8 +106,12 @@ button{font:inherit;color:inherit}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
-.nav .camp{flex:none;display:grid;place-items:center;width:40px;height:40px;margin:0 -8px;border:0;border-radius:50%;background:transparent;color:var(--gris);cursor:pointer}
-.nav .camp.si{color:var(--ambar)}
+/* La campana va como un botón más, del color de la marca y algo mayor que las redes, para que se vea (Eliam, 30-nov-2026) */
+.nav .camp{flex:none;display:grid;place-items:center;width:36px;height:36px;padding:0;border:2px solid var(--ambar);border-radius:50%;background:var(--ambar);color:#1a1206;cursor:pointer;box-shadow:0 0 0 0 rgba(232,174,60,.55);animation:campLate 2.6s ease-out infinite}
+.nav .camp svg{width:21px;height:21px}
+.nav .camp.si{background:transparent;color:var(--ambar);animation:none}
+@keyframes campLate{0%{box-shadow:0 0 0 0 rgba(232,174,60,.55)}70%,100%{box-shadow:0 0 0 9px rgba(232,174,60,0)}}
+@media(prefers-reduced-motion:reduce){.nav .camp{animation:none}}
 .nav .camp.si svg path:first-child{fill:currentColor}
 .nav .sig{flex:none;display:flex;gap:8px;align-items:center}
 .nav .sig a{display:grid;place-items:center;width:30px;height:30px;border-radius:50%}
@@ -176,5 +180,5 @@ html.tv .pie .enlace{display:none}
 .nav .tique.en{filter:brightness(1.12)}
 html.tv .nav .tique{display:none}
 @media(max-width:400px){.nav{column-gap:14px}.nav .tique{padding:0 13px;font-size:12px}}
-@media(max-width:380px){.nav{column-gap:9px}.nav .sig{gap:6px}.nav .tique{padding:0 11px;font-size:11.5px;letter-spacing:.04em}}
-@media(max-width:340px){.nav{column-gap:7px}.nav .logo img{height:28px}.nav .tique{padding:0 10px;font-size:10.5px;letter-spacing:.02em;height:28px}.nav .sig{gap:4px}.nav .sig a{width:24px;height:24px}.nav .sig a svg{width:14px;height:14px}}
+@media(max-width:380px){.nav{column-gap:9px}.nav .camp{width:32px;height:32px}.nav .camp svg{width:19px;height:19px}.nav .sig{gap:6px}.nav .tique{padding:0 11px;font-size:11.5px;letter-spacing:.04em}}
+@media(max-width:340px){.nav{column-gap:7px}.nav .camp{width:27px;height:27px}.nav .camp svg{width:16px;height:16px}.nav .logo img{height:28px}.nav .tique{padding:0 10px;font-size:10.5px;letter-spacing:.02em;height:28px}.nav .sig{gap:4px}.nav .sig a{width:24px;height:24px}.nav .sig a svg{width:14px;height:14px}}
