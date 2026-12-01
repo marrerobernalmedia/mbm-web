@@ -31,12 +31,28 @@ ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;width:100%;text-align
 li{background:var(--panel);border-radius:12px;padding:11px 14px;font-size:15px;line-height:1.35}
 .fotos{display:flex;gap:10px;overflow-x:auto;width:100%;scroll-snap-type:x mandatory;padding-bottom:4px;-webkit-overflow-scrolling:touch}
 .fotos img{width:44%;max-width:210px;flex:none;border-radius:14px;scroll-snap-align:center;aspect-ratio:9/16;object-fit:cover;background:var(--panel)}
+.insignia{display:block;line-height:0}
+.insignia img{height:64px;width:auto;max-width:100%}
+/* Franja de arriba al estilo de la que Apple pone sola en el iPhone (Android no tiene una propia): nombre de la app y botón Abrir. */
+.franja{position:fixed;inset:0 0 auto 0;z-index:5;display:flex;align-items:center;gap:10px;background:#F4EFE6;color:#1a1410;
+  padding:calc(8px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) 8px max(12px,env(safe-area-inset-left,0px));box-shadow:0 1px 0 rgba(0,0,0,.18)}
+.franja img{width:44px;height:44px;border-radius:10px;flex:none}
+.franja div{flex:1;min-width:0;text-align:left;line-height:1.2}
+.franja b{display:block;font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.franja span{display:block;font-size:12px;color:#5d5348;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.franja a{flex:none;background:#0B57D0;color:#fff;text-decoration:none;font-weight:700;font-size:14px;border-radius:999px;padding:9px 18px}
+body.confranja{padding-top:calc(78px + env(safe-area-inset-top,0px))}
 .alt{font-size:14px;color:var(--ambar);font-weight:600}
 .pie{font-size:12px;color:rgba(251,243,228,.5)}
 .pie a{color:inherit}
 </style>
 </head>
 <body>
+<div class="franja" id="franja" hidden>
+  <img src="/img/icono-512.png" alt="" width="44" height="44">
+  <div><b>Cuba en Casa</b><span>Gratis · En Google Play</span></div>
+  <a id="franjabtn" href="https://play.google.com/store/apps/details?id=com.marrerobernalmedia.cubaencasa">Abrir</a>
+</div>
 <main>
   <img class="logo" src="/img/logo-oscuro.svg?v=2" alt="Cuba en Casa" width="250" height="120">
   <h1>Cuba ahora está en tu casa<b>Baja la app y míralo todo</b></h1>
@@ -45,6 +61,7 @@ li{background:var(--panel);border-radius:12px;padding:11px 14px;font-size:15px;l
     <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a1 1 0 0 1 1 1v9.59l3.3-3.3a1 1 0 1 1 1.4 1.42l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.42l3.3 3.3V4a1 1 0 0 1 1-1ZM5 19a1 1 0 1 0 0 2h14a1 1 0 1 0 0-2H5Z"/></svg>
     <span id="bajartxt">Descargar gratis en Google Play</span>
   </a>
+  <a class="insignia" id="insignia" href="https://play.google.com/store/apps/details?id=com.marrerobernalmedia.cubaencasa"><img src="/tienda/google-play.png" alt="Disponible en Google Play" width="216" height="64"></a>
   <a class="alt" id="alt" href="https://play.google.com/store/apps/details?id=com.marrerobernalmedia.cubaencasa" hidden>¿No abre? Ir a Google Play</a>
   <span class="gratis">Es gratis. Te avisa al teléfono cada vez que sale un video nuevo.</span>
   <div class="fotos" aria-label="Así se ve la app">
@@ -66,9 +83,12 @@ li{background:var(--panel);border-radius:12px;padding:11px 14px;font-size:15px;l
 // Si la app ya está instalada, el botón la abre; si no, lleva a Google Play (lo decide Android con este enlace).
 // Dentro del navegador de Facebook o Instagram ese enlace no funciona: ahí se deja el de Google Play.
 (function(){var ua=navigator.userAgent,b=document.getElementById('bajar');
-  if(!/Android/i.test(ua)||/FBAN|FBAV|FB_IAB|Instagram/i.test(ua))return;
+  if(!/Android/i.test(ua))return;
+  // La franja de arriba sale en todo Android; en iPhone la pone Apple sola cuando exista la app.
+  document.getElementById('franja').hidden=false;document.body.className='confranja';
+  if(/FBAN|FBAV|FB_IAB|Instagram/i.test(ua)){document.getElementById('franjabtn').textContent='Instalar';return;}
   var play=b.href;
-  b.href='intent://www.cubaencasa.com/#Intent;scheme=https;package=com.marrerobernalmedia.cubaencasa;S.browser_fallback_url='+encodeURIComponent(play)+';end';
+  document.getElementById('franjabtn').href=b.href='intent://www.cubaencasa.com/#Intent;scheme=https;package=com.marrerobernalmedia.cubaencasa;S.browser_fallback_url='+encodeURIComponent(play)+';end';
   document.getElementById('bajartxt').textContent='Abrir o descargar la app';
   document.getElementById('alt').hidden=false;
 })();
