@@ -299,6 +299,13 @@ html:not(.tv) .week{display:flex;gap:8px}html:not(.tv) .week .day{flex:1 0 96px}
   html:not(.tv) .row.cinta{display:flex;overflow-x:auto;scroll-padding-inline:0;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:var(--line) transparent;padding-bottom:10px}
   html:not(.tv) .row.cinta .tile{flex:0 0 calc((100% - 54px)/4);scroll-snap-align:start}
 }
+/* A todo el ancho en pantallas grandes, como Cuba en Casa (Eliam, 1-dic-2026): sin franjas vacías a los lados; en pantallas muy anchas caben más videos por fila. */
+@media (min-width:900px){
+  html:not(.tv) .app{max-width:none}
+  html:not(.tv) .wrap{padding-left:max(clamp(28px,3.4vw,64px),env(safe-area-inset-left,0px));padding-right:max(clamp(28px,3.4vw,64px),env(safe-area-inset-right,0px))}
+  html:not(.tv) .row.cinta .tile{flex:0 0 calc((100% - (var(--cols,4) - 1)*18px)/var(--cols,4))}
+}
+@media (min-width:1600px){html:not(.tv) .shows{grid-template-columns:repeat(5,minmax(0,1fr))}html:not(.tv) .comics{grid-template-columns:repeat(7,minmax(0,1fr))}html:not(.tv) .list{grid-template-columns:repeat(3,minmax(0,1fr))}}
 /* El buscador siempre cabe arriba, a la derecha del menú */
 @media (min-width:1280px){
   html:not(.tv) .hdrow .hd{flex:1 1 auto;min-width:0;gap:12px}
@@ -774,8 +781,8 @@ render();
   const tv = document.documentElement.classList.contains("tv"); /* el televisor mide 960 px de ancho: lleva siempre el menú arriba */
   const place = () => { if (tv || mq.matches) { hd.insertBefore(nav, document.getElementById("appBtn")); hdr.classList.add("hdrow"); hd.appendChild(search); } else { document.body.appendChild(nav); hdr.classList.remove("hdrow"); hdr.appendChild(search); } };
   place(); mq.addEventListener("change", place);
-  const fit = () => document.querySelectorAll("#view .row").forEach(r => { const n = r.children.length; r.style.setProperty("--cols", n >= 4 ? 4 : Math.max(1, n)); });
-  new MutationObserver(fit).observe(document.getElementById("view"), { childList: true }); fit();
+  const fit = () => { const mx = tv ? 4 : innerWidth >= 2200 ? 6 : innerWidth >= 1600 ? 5 : 4; document.querySelectorAll("#view .row").forEach(r => { const n = r.children.length; r.style.setProperty("--cols", n >= mx ? mx : Math.max(1, n)); }); };
+  new MutationObserver(fit).observe(document.getElementById("view"), { childList: true }); fit(); addEventListener("resize", fit);
   const y = document.getElementById("yr"); if (y) y.textContent = new Date().getFullYear();
 })();
 // --- enlaces directos desde las páginas de humorista y de show: /?humorista=Nombre · /?show=id ---
