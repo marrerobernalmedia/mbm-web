@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Baja la app de Cuba en Casa</title>
+<meta name="description" content="Cuba ahora está en tu casa. Baja gratis la app de Cuba en Casa: humor, música, pelota, animados, documentales y entrevistas cubanas en un solo lugar.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#120C09">
+<link rel="icon" type="image/png" href="/img/favicon-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--fondo:#120C09;--panel:#1E1510;--crema:#FBF3E4;--ambar:#E8AE3C;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Poppins,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--crema);background:var(--fondo);-webkit-font-smoothing:antialiased;min-height:100vh;min-height:100dvh;
+  padding:max(22px,env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) max(26px,env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px));
+  background-image:radial-gradient(120% 60% at 50% 0,rgba(232,174,60,.16),transparent 70%)}
+main{max-width:520px;margin:0 auto;display:grid;gap:18px;justify-items:center;text-align:center}
+.logo{width:min(250px,64vw);height:auto}
+h1{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;text-transform:uppercase;line-height:1.04;letter-spacing:.02em;margin:4px 0 0;font-size:clamp(34px,10.5vw,52px);text-wrap:balance}
+h1 b{font-weight:400;color:var(--ambar);display:block;font-size:.62em;margin-top:6px}
+p{margin:0;font-size:16px;line-height:1.5;color:rgba(251,243,228,.86);text-wrap:pretty}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;text-decoration:none;background:var(--ambar);color:#120C09;font-weight:700;font-size:19px;line-height:1.2;border-radius:16px;padding:18px 16px;box-shadow:0 10px 30px rgba(232,174,60,.28)}
+.btn svg{width:26px;height:26px;flex:none}
+.gratis{font-size:13px;color:rgba(251,243,228,.66)}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;width:100%;text-align:left}
+li{background:var(--panel);border-radius:12px;padding:11px 14px;font-size:15px;line-height:1.35}
+.fotos{display:flex;gap:10px;overflow-x:auto;width:100%;scroll-snap-type:x mandatory;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+.fotos img{width:44%;max-width:210px;flex:none;border-radius:14px;scroll-snap-align:center;aspect-ratio:9/16;object-fit:cover;background:var(--panel)}
+.pie{font-size:12px;color:rgba(251,243,228,.5)}
+.pie a{color:inherit}
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="/img/logo-oscuro.svg?v=2" alt="Cuba en Casa" width="250" height="120">
+  <h1>Cuba ahora está en tu casa<b>Baja la app y míralo todo</b></h1>
+  <p>El humor, la música, la pelota, los animados, los documentales y las entrevistas de los cubanos, en un solo lugar y en 4K.</p>
+  <a class="btn" id="bajar" href="https://play.google.com/store/apps/details?id=com.marrerobernalmedia.cubaencasa">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a1 1 0 0 1 1 1v9.59l3.3-3.3a1 1 0 1 1 1.4 1.42l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.42l3.3 3.3V4a1 1 0 0 1 1-1ZM5 19a1 1 0 1 0 0 2h14a1 1 0 1 0 0-2H5Z"/></svg>
+    <span id="bajartxt">Descargar gratis en Google Play</span>
+  </a>
+  <span class="gratis">Es gratis. Te avisa al teléfono cada vez que sale un video nuevo.</span>
+  <div class="fotos" aria-label="Así se ve la app">
+    <img src="/tienda/play-1-inicio.jpg" alt="Pantalla de inicio de la app" loading="lazy">
+    <img src="/tienda/play-2-humor.jpg" alt="Sección de humor" loading="lazy">
+    <img src="/tienda/play-4-pelota.jpg" alt="Sección de pelota" loading="lazy">
+    <img src="/tienda/play-5-infantiles.jpg" alt="Sección de infantiles" loading="lazy">
+  </div>
+  <ul>
+    <li>😂 Los humoristas más queridos de Cuba</li>
+    <li>🎵 Timba, son y salsa cubana</li>
+    <li>⚾ La pelota contada por sus protagonistas</li>
+    <li>🎨 Canciones y muñequitos para los más chiquitos</li>
+    <li>🎁 Y sorpresas que nunca habían salido</li>
+  </ul>
+  <span class="pie">© Marrero Bernal Media LLC · <a href="/privacidad/">Privacidad</a> · <a href="/soporte/">Ayuda</a></span>
+</main>
+</body>
+</html>

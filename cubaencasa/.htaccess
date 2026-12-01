@@ -7,6 +7,16 @@ ErrorDocument 404 /404.html
   RewriteRule ^(.*)$ https://www.cubaencasa.com/$1 [R=301,L]
   RewriteCond %{HTTP_HOST} ^cubaencasa\.com$ [NC]
   RewriteRule ^(.*)$ https://www.cubaencasa.com/$1 [R=301,L]
+  # Teléfonos Android (Eliam, 30-nov-2026): quien entra al sitio desde el navegador va a la página para bajar la app,
+  # como hacen Disney+ o Paramount+. No aplica a la app misma (CubaEnCasaApp), a la del televisor (CECTV),
+  # a los buscadores ni a las vistas previas de enlaces, ni a privacidad, ayuda, imágenes y datos.
+  RewriteCond %{HTTP_USER_AGENT} Android [NC]
+  RewriteCond %{HTTP_USER_AGENT} !(CubaEnCasaApp|CECTV|bot|crawl|spider|facebookexternalhit|Facebot|WhatsApp|Google-|GoogleOther|Mediapartners|APIs-Google|Lighthouse|DuckDuck|Yandex|Preview) [NC]
+  RewriteCond %{REQUEST_URI} !^/(app|api|img|tienda|privacidad|soporte|\.well-known)/ [NC]
+  RewriteCond %{REQUEST_URI} !\.(js|css|png|jpe?g|svg|webp|gif|ico|json|xml|txt|woff2?|mp4)$ [NC]
+  RewriteCond %{REQUEST_URI} !^/google[a-z0-9]+\.html$ [NC]
+  RewriteRule ^ /app/ [R=302,L]
+  # iPhone y iPad: activar esta misma regla (con iPhone|iPad|iPod y el enlace del App Store en /app/) cuando Apple apruebe la app.
   # Un cómico, show o canal que todavía no tiene su página generada abre igual: el sitio lo resuelve al cargar.
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
@@ -20,5 +30,6 @@ ErrorDocument 404 /404.html
     Header set Cache-Control "no-cache, must-revalidate"
     Header unset Expires
     Header unset Pragma
+    Header merge Vary User-Agent
   </FilesMatch>
 </IfModule>
