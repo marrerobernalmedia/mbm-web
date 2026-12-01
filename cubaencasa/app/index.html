@@ -85,6 +85,11 @@ body.confranja{padding-top:calc(78px + env(safe-area-inset-top,0px))}
 // Si la app ya está instalada, el botón la abre; si no, lleva a Google Play (lo decide Android con este enlace).
 // Dentro del navegador de Facebook o Instagram ese enlace no funciona: ahí se deja el de Google Play.
 (function(){var ua=navigator.userAgent,b=document.getElementById('bajar');
+  // Quien llega tocando un aviso (…/app/?de=push-…) va directo a su tienda, sin pasar por esta página (Eliam, 1-dic-2026).
+  try{if(/[?&]de=push/.test(location.search)){
+    if(/iPhone|iPad|iPod/i.test(ua)){location.replace('https://apps.apple.com/us/app/cuba-en-casa/id6840876891');}
+    else if(/Android/i.test(ua)&&!/FBAN|FBAV|FB_IAB|Instagram/i.test(ua)){location.replace('https://play.google.com/store/apps/details?id=com.marrerobernalmedia.cubaencasa&referrer='+encodeURIComponent('utm_source=push&utm_medium=aviso'));}
+  }}catch(e){}
   // iPhone y iPad: el botón grande va al App Store, se quita la insignia de Google Play y se ven las fotos del iPhone.
   if(/iPhone|iPad|iPod/i.test(ua)){
     b.href='https://apps.apple.com/us/app/cuba-en-casa/id6840876891';
