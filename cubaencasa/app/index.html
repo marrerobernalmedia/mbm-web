@@ -59,5 +59,15 @@ li{background:var(--panel);border-radius:12px;padding:11px 14px;font-size:15px;l
   </ul>
   <span class="pie">© Marrero Bernal Media LLC · <a href="/privacidad/">Privacidad</a> · <a href="/soporte/">Ayuda</a></span>
 </main>
+<script>
+// Si la app ya está instalada, el botón la abre; si no, lleva a Google Play (lo decide Android con este enlace).
+// Dentro del navegador de Facebook o Instagram ese enlace no funciona: ahí se deja el de Google Play.
+(function(){var ua=navigator.userAgent,b=document.getElementById('bajar');
+  if(!/Android/i.test(ua)||/FBAN|FBAV|FB_IAB|Instagram/i.test(ua))return;
+  var play=b.href;
+  b.href='intent://www.cubaencasa.com/#Intent;scheme=https;package=com.marrerobernalmedia.cubaencasa;S.browser_fallback_url='+encodeURIComponent(play)+';end';
+  document.getElementById('bajartxt').textContent='Abrir o descargar la app';
+})();
+</script>
 </body>
 </html>

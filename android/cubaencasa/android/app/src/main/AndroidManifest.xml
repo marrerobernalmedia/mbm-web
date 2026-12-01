@@ -23,6 +23,15 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
 
+            <!-- Para que la página de descarga del sitio (cubaencasa.com/app/) pueda abrir la app si ya está instalada (Eliam, 30-nov-2026) -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="www.cubaencasa.com" />
+                <data android:scheme="https" android:host="cubaencasa.com" />
+            </intent-filter>
+
         </activity>
 
         <provider
