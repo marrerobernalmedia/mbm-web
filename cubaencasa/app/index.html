@@ -32,6 +32,7 @@ li{background:var(--panel);border-radius:12px;padding:11px 14px;font-size:15px;l
 .fotos{display:flex;gap:10px;overflow-x:auto;width:100%;scroll-snap-type:x mandatory;padding-bottom:4px;-webkit-overflow-scrolling:touch}
 .fotos img{width:44%;max-width:210px;flex:none;border-radius:14px;scroll-snap-align:center;aspect-ratio:9/16;object-fit:cover;background:var(--panel)}
 .insignia{display:block;line-height:0}
+.insignia[hidden],.franja[hidden],.alt[hidden]{display:none}
 .insignia img{height:64px;width:auto;max-width:100%}
 /* Franja de arriba al estilo de la que Apple pone sola en el iPhone (Android no tiene una propia): nombre de la app y botón Abrir. */
 .franja{position:fixed;inset:0 0 auto 0;z-index:5;display:flex;align-items:center;gap:10px;background:#F4EFE6;color:#1a1410;
@@ -62,6 +63,7 @@ body.confranja{padding-top:calc(78px + env(safe-area-inset-top,0px))}
     <span id="bajartxt">Descargar gratis en Google Play</span>
   </a>
   <a class="insignia" id="insignia" href="https://play.google.com/store/apps/details?id=com.marrerobernalmedia.cubaencasa"><img src="/tienda/google-play.png" alt="Disponible en Google Play" width="216" height="64"></a>
+  <a class="insignia" id="insignia2" href="https://apps.apple.com/us/app/cuba-en-casa/id6840876891"><img src="/tienda/app-store.svg" alt="Descárgala en el App Store" width="192" height="64"></a>
   <a class="alt" id="alt" href="https://play.google.com/store/apps/details?id=com.marrerobernalmedia.cubaencasa" hidden>¿No abre? Ir a Google Play</a>
   <span class="gratis">Es gratis. Te avisa al teléfono cada vez que sale un video nuevo.</span>
   <div class="fotos" aria-label="Así se ve la app">
@@ -83,8 +85,16 @@ body.confranja{padding-top:calc(78px + env(safe-area-inset-top,0px))}
 // Si la app ya está instalada, el botón la abre; si no, lleva a Google Play (lo decide Android con este enlace).
 // Dentro del navegador de Facebook o Instagram ese enlace no funciona: ahí se deja el de Google Play.
 (function(){var ua=navigator.userAgent,b=document.getElementById('bajar');
+  // iPhone y iPad: el botón grande va al App Store, se quita la insignia de Google Play y se ven las fotos del iPhone.
+  if(/iPhone|iPad|iPod/i.test(ua)){
+    b.href='https://apps.apple.com/us/app/cuba-en-casa/id6840876891';
+    document.getElementById('bajartxt').textContent='Descargar gratis en el App Store';
+    document.getElementById('insignia').hidden=true;
+    var f=document.querySelectorAll('.fotos img');for(var i=0;i<f.length;i++)f[i].src=f[i].getAttribute('src').replace('/play-','/iphone-');
+    return;}
   if(!/Android/i.test(ua))return;
-  // La franja de arriba sale en todo Android; en iPhone la pone Apple sola cuando exista la app.
+  document.getElementById('insignia2').hidden=true;
+  // La franja de arriba sale en todo Android; en iPhone la pone Apple sola (etiqueta apple-itunes-app).
   document.getElementById('franja').hidden=false;document.body.className='confranja';
   if(/FBAN|FBAV|FB_IAB|Instagram/i.test(ua)){document.getElementById('franjabtn').textContent='Instalar';return;}
   var play=b.href;

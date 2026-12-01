@@ -93,8 +93,9 @@
           <div class="ctas">
             <a class="btn btn-acc" href="https://www.cubaencasa.com/" target="_blank" rel="noopener">Ver el sitio</a>
             <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=com.marrerobernalmedia.cubaencasa" target="_blank" rel="noopener">Bájala en Google Play</a>
+            <a class="btn btn-ghost" href="https://apps.apple.com/us/app/cuba-en-casa/id6840876891" target="_blank" rel="noopener">Bájala en el App Store</a>
           </div>
-          <p style="color:var(--mut);font-size:13px;margin-top:12px">Próximamente en el App Store y en Google TV.</p>
+          <p style="color:var(--mut);font-size:13px;margin-top:12px">Próximamente en Google TV.</p>
         </div>
       </div>
     </div>

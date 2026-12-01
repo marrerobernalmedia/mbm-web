@@ -16,7 +16,13 @@ ErrorDocument 404 /404.html
   RewriteCond %{REQUEST_URI} !\.(js|css|png|jpe?g|svg|webp|gif|ico|json|xml|txt|woff2?|mp4)$ [NC]
   RewriteCond %{REQUEST_URI} !^/google[a-z0-9]+\.html$ [NC]
   RewriteRule ^ /app/ [R=302,L]
-  # iPhone y iPad: activar esta misma regla (con iPhone|iPad|iPod y el enlace del App Store en /app/) cuando Apple apruebe la app.
+  # iPhone y iPad (1-dic-2026, Apple ya aprobó la app): la misma regla; /app/ les muestra el botón del App Store.
+  RewriteCond %{HTTP_USER_AGENT} (iPhone|iPad|iPod) [NC]
+  RewriteCond %{HTTP_USER_AGENT} !(CubaEnCasaApp|CECTV|bot|crawl|spider|facebookexternalhit|Facebot|WhatsApp|Google-|GoogleOther|Mediapartners|APIs-Google|Lighthouse|DuckDuck|Yandex|Preview) [NC]
+  RewriteCond %{REQUEST_URI} !^/(app|api|img|tienda|privacidad|soporte|\.well-known)/ [NC]
+  RewriteCond %{REQUEST_URI} !\.(js|css|png|jpe?g|svg|webp|gif|ico|json|xml|txt|woff2?|mp4)$ [NC]
+  RewriteCond %{REQUEST_URI} !^/google[a-z0-9]+\.html$ [NC]
+  RewriteRule ^ /app/ [R=302,L]
   # Un cómico, show o canal que todavía no tiene su página generada abre igual: el sitio lo resuelve al cargar.
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d

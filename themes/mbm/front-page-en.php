@@ -93,8 +93,9 @@
           <div class="ctas">
             <a class="btn btn-acc" href="https://www.cubaencasa.com/" target="_blank" rel="noopener">Open the site</a>
             <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=com.marrerobernalmedia.cubaencasa" target="_blank" rel="noopener">Get it on Google Play</a>
+            <a class="btn btn-ghost" href="https://apps.apple.com/us/app/cuba-en-casa/id6840876891" target="_blank" rel="noopener">Get it on the App Store</a>
           </div>
-          <p style="color:var(--mut);font-size:13px;margin-top:12px">Coming soon to the App Store and Google TV.</p>
+          <p style="color:var(--mut);font-size:13px;margin-top:12px">Coming soon to Google TV.</p>
         </div>
       </div>
     </div>
