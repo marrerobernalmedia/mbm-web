@@ -59,9 +59,24 @@ details{margin:4px 0 18px;font-size:14.5px;color:var(--mute)}
 summary{cursor:pointer;padding:8px 0;font-weight:600;color:var(--fg)}
 footer{border-top:1px solid var(--line);margin-top:10px;padding-block:18px calc(22px + env(safe-area-inset-bottom,0px));font-size:12.5px;color:var(--mute);text-align:center}
 footer a{margin:0 8px}
+/* Franja de arriba en Android, como la que Apple pone sola en el iPhone: nombre de la app y botón Abrir (igual que en Cuba en Casa). */
+.franja{position:fixed;inset:0 0 auto 0;z-index:5;display:flex;align-items:center;gap:10px;background:#f4efe6;color:#1a1410;
+  padding:calc(8px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) 8px max(12px,env(safe-area-inset-left,0px));box-shadow:0 1px 0 rgba(0,0,0,.18)}
+.franja[hidden]{display:none}
+.franja img{width:44px;height:44px;border-radius:10px;flex:none}
+.franja div{flex:1;min-width:0;text-align:left;line-height:1.2}
+.franja b{display:block;font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.franja span{display:block;font-size:12px;color:#5d5348;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.franja a{flex:none;background:#0b57d0;color:#fff;text-decoration:none;font-weight:700;font-size:14px;border-radius:999px;padding:9px 18px}
+body.confranja{padding-top:calc(62px + env(safe-area-inset-top,0px))}
 </style>
 </head>
 <body>
+<div class="franja" id="franja" hidden>
+  <img src="../icons/icon-192.png" alt="" width="44" height="44">
+  <div><b>El Home de la Risa</b><span>Gratis · En Google Play</span></div>
+  <a id="franjabtn" data-play href="https://play.google.com/store/apps/details?id=com.marrerobernalmedia.elhome">Abrir</a>
+</div>
 <header><div class="wrap"><img src="../icons/icon-192.png" alt="" width="46" height="46"><div><b>El Home <i>de la</i> Risa</b><span>La casa del humor cubano</span></div></div></header>
 
 <main class="wrap">
@@ -134,10 +149,14 @@ footer a{margin:0 8px}
   var ios=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1), and=/android/i.test(ua);
   var safari=ios&&/safari/i.test(ua)&&!/crios|fxios|edgios|opios|fban|fbav|instagram|line\/|gsa\/|whatsapp/i.test(ua);
   var cual=and?'and':ios?'ios':'pc';
+  // La franja de arriba sale en todo Android; dentro de Facebook o Instagram dice «Instalar» y va a Google Play.
+  var fb=document.getElementById('franjabtn');
+  if(and){document.getElementById('franja').hidden=false;document.body.className+=' confranja';if(/FBAN|FBAV|FB_IAB|Instagram/i.test(ua))fb.textContent='Instalar'}
   // Android (fuera de Facebook/Instagram): el botón abre la app si ya está instalada y, si no, lleva a Google Play.
   if(and&&!/FBAN|FBAV|FB_IAB|Instagram/i.test(ua)){var bp=document.querySelector('#and [data-play]'),alt=document.getElementById('altplay');
     alt.href=bp.href;alt.hidden=false;
     bp.href='intent://www.elhomedelarisa.com/#Intent;scheme=https;package=com.marrerobernalmedia.elhome;S.browser_fallback_url='+encodeURIComponent(bp.href)+';end';
+    fb.href=bp.href;
     document.getElementById('andh').textContent='Ábrela o bájala en tu Android'}
   document.getElementById(cual).hidden=false;
   document.getElementById('dir').textContent=corta;
