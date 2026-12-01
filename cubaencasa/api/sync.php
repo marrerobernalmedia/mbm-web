@@ -88,9 +88,13 @@ function cec_avisar($dir, $pick, $titulo, $videos) {
     $n = 0;
     foreach ($videos as $id => $v) {
         if (isset($vistos[$id])) continue;
-        if (!empty($v['p']) || empty($v['s'])) continue;          // estreno que aún no sale: se mira en la próxima pasada
+        if (!empty($v['p']) || !isset($v['s'])) continue;         // estreno que aún no sale: se mira en la próxima pasada
+        // Mientras un estreno está corriendo, YouTube da duración 0 (pasó el 1-dic-2026: se anotó como «corto» y no se avisó).
+        // Un estreno en curso se avisa ya; un video normal sin duración todavía se mira en la próxima pasada.
+        $enCurso = $v['s'] === 0 && !empty($v['e']);
+        if ($v['s'] === 0 && !$enCurso) continue;
         $vistos[$id] = 1;
-        if ($primera || $v['s'] <= $min) continue;
+        if ($primera || (!$enCurso && $v['s'] <= $min)) continue;
         if (strtotime($v['d'] ?? '') < time() - 2 * 86400) continue; // solo lo recién salido
         if (!defined('ONESIGNAL_REST_KEY') || ONESIGNAL_REST_KEY === '' || $n >= 2) continue;
         $cuerpo = [
