@@ -69,6 +69,16 @@ footer a{margin:0 8px}
 .franja span{display:block;font-size:12px;color:#5d5348;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .franja a{flex:none;background:#0b57d0;color:#fff;text-decoration:none;font-weight:700;font-size:14px;border-radius:999px;padding:9px 18px}
 body.confranja{padding-top:calc(62px + env(safe-area-inset-top,0px))}
+/* Banner de Cuba en Casa (Eliam, 1-dic-2026): «Sal del Home y entra a la Casa» */
+.cecb{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:4px 0 20px;padding:13px 14px;border-radius:16px;border:1px solid rgba(232,169,58,.45);background:linear-gradient(100deg,#1a110b,#3b2511 70%,#5a3613);color:#FBF3E4;box-shadow:0 6px 22px rgba(0,0,0,.35)}
+.cecb>img{width:58px;height:58px;border-radius:14px;flex:none}
+.cecb .t{flex:1 1 calc(100% - 76px);min-width:0;line-height:1.25;padding-right:26px}
+.cecb .t b{display:block;font-size:18px;font-weight:800;color:#F2B544}
+.cecb .t span{display:block;font-size:13.5px;color:rgba(251,243,228,.86);margin-top:3px}
+.cecb .t strong{color:#FBF3E4}
+.cecb .go{flex:1 0 100%;text-align:center;background:#F2B544;color:#1a110b;font-weight:800;font-size:15px;border-radius:999px;padding:12px 18px;text-decoration:none}
+.cecb .x{position:absolute;top:6px;right:6px;width:30px;height:30px;border:0;border-radius:999px;background:rgba(0,0,0,.35);color:#FBF3E4;font-size:18px;line-height:1;cursor:pointer;padding:0}
+@media (min-width:760px){.cecb{flex-wrap:nowrap;padding:16px 54px 16px 18px}.cecb .t{flex:1;padding-right:0}.cecb .go{flex:none}}
 </style>
 </head>
 <body>
@@ -80,6 +90,11 @@ body.confranja{padding-top:calc(62px + env(safe-area-inset-top,0px))}
 <header><div class="wrap"><img src="../icons/icon-192.png" alt="" width="46" height="46"><div><b>El Home <i>de la</i> Risa</b><span>La casa del humor cubano</span></div></div></header>
 
 <main class="wrap">
+  <div class="cecb" id="cecb"><img src="../brand/cubaencasa-app.png" alt="Cuba en Casa" width="58" height="58"><div class="t"><b>🚪 Sal del Home y entra a la Casa</b><span>El Home es un cuarto. <strong>CUBA EN CASA</strong> es la casa entera: todo el humor y además música, pelota, animados y documentales. En 4K y gratis.</span></div><a class="go" id="cecgo" href="https://www.cubaencasa.com/" target="_blank" rel="noopener">Entrar a la Casa</a><button class="x" type="button" id="cecx" aria-label="Cerrar">×</button></div>
+  <script>(function(){var u=navigator.userAgent,g=document.getElementById('cecgo');
+  if(/iPhone|iPad|iPod/.test(u))g.href='https://apps.apple.com/us/app/cuba-en-casa/id6840876891';
+  else if(/Android/.test(u))g.href='https://play.google.com/store/apps/details?id=com.marrerobernalmedia.cubaencasa&referrer='+encodeURIComponent('utm_source=elhomeapp&utm_medium=banner');
+  document.getElementById('cecx').onclick=function(){document.getElementById('cecb').remove()};})();</script>
   <h1>El mejor humor cubano, <i>en tu bolsillo</i></h1>
   <p class="lead">Gratis. Todo organizado y sin distracciones.</p>
 
