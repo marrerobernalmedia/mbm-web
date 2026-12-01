@@ -92,7 +92,7 @@ h2 small{font-family:var(--body);font-size:12.5px;color:var(--mute)}
 .show{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--sc,var(--lime))}
 .tile h4,.item h4{margin:3px 0 2px;font-size:14px;font-weight:600;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .tile .show{margin-top:8px}
-.who{font-size:12.5px;color:var(--bulb);font-weight:600}
+.who{font-size:12.5px;color:var(--bulb);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .more{font-size:13px;font-weight:800;color:var(--lime);margin-left:auto}
 
 .list{display:flex;flex-direction:column;gap:14px}
@@ -486,7 +486,8 @@ const sname = s => s.short || s.name;
 // Título sin el nombre repetido del humorista: ver TITULO_LIMPIO en ajustes.js
 const tt = id => window.TITULO_LIMPIO(D, id);
 const showTag = id => { const s = SH[showOf[id]]; return s ? `<span class="show" style="--sc:${s.col}">${esc(sname(s))}${V[id].n?` ${V[id].n}`:""}</span>` : ""; };
-const who = id => V[id].c.length ? `<div class="who">${esc(V[id].c.join(" · "))}</div>` : "";
+// Solo los tres primeros humoristas, en una línea (Eliam, 1-dic-2026): con todos, los compilatorios llenaban la tarjeta.
+const who = id => V[id].c.length ? `<div class="who">${esc(V[id].c.slice(0, 3).join(" · "))}</div>` : "";
 const cover = s => s.banner || img(s.v.slice().sort(byViews)[0]);
 
 // Reproductor dentro de la app (player.js): qué se muestra y qué sigue después de cada video
