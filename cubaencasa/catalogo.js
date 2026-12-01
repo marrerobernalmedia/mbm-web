@@ -72,14 +72,18 @@
     hoja.appendChild(opt(FB, '#1b6fe0', I.fb, 'Síguenos en Facebook', 'Los estrenos y los mejores momentos'));
     hoja.appendChild(opt(IG, 'linear-gradient(45deg,#f09433,#dc2743 50%,#bc1888)', I.ig, 'Síguenos en Instagram', 'Lo nuevo de lo cubano, cada día'));
     hoja.appendChild(opt('https://chat.whatsapp.com/BibOkpcOvAg19Mc25grPvi', '#25d366', I.wa, 'Únete al grupo de WhatsApp', 'Mantente al día con los últimos anuncios de Marrero Bernal Media'));
-    // La app propia de Cuba en Casa: por ahora solo está en Google Play (la de iPhone espera la aprobación de Apple).
+    // La app propia de Cuba en Casa: en Google Play y, desde el 1-dic-2026, también en el App Store.
     var PLAY = 'https://play.google.com/store/apps/details?id=com.marrerobernalmedia.cubaencasa';
+    var APPLE = 'https://apps.apple.com/us/app/cuba-en-casa/id6840876891';
     var enLaApp = /CubaEnCasaApp/.test(ua), android = /Android/.test(ua);
-    if (!enLaApp && !ios) {
-      var propia = opt(PLAY, 'var(--ambar)', I.app, 'Descarga la app de Cuba en Casa', 'Gratis en Google Play, para teléfonos y tabletas Android');
-      propia.querySelector('.ic').style.color = '#120C09'; hoja.appendChild(propia);
-      var pie = document.querySelector('.pie');
-      if (pie) { var sp = el('span'); sp.appendChild(enl('', PLAY, 'App para Android en Google Play')); pie.insertBefore(sp, pie.children[2] || null); }
+    if (!enLaApp) {
+      var pie = document.querySelector('.pie'), ref = pie ? pie.children[2] || null : null;
+      var pon = function (url, t, sub, corto) {
+        var o = opt(url, 'var(--ambar)', I.app, t, sub); o.querySelector('.ic').style.color = '#120C09'; hoja.appendChild(o);
+        if (pie) { var sp = el('span'); sp.appendChild(enl('', url, corto)); pie.insertBefore(sp, ref); }
+      };
+      if (!android) pon(APPLE, ios ? 'Descarga la app de Cuba en Casa' : 'App de Cuba en Casa para iPhone', 'Gratis en el App Store, para iPhone y iPad', 'App para iPhone en el App Store');
+      if (!ios) pon(PLAY, android ? 'Descarga la app de Cuba en Casa' : 'App de Cuba en Casa para Android', 'Gratis en Google Play, para teléfonos y tabletas Android', 'App para Android en Google Play');
     }
     if (!enLaApp && android) {
       var fr = enl('franja', PLAY, '<b>Cuba en Casa ya tiene app</b><span>Descárgala gratis en Google Play</span>');
@@ -489,7 +493,7 @@
     if (window.ENTRADAS_CFG) return; // ya se está cargando
     var Av = window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.MbmAvisos;
     window.ENTRADAS_CFG = {
-      base: HOME, app: 'Cuba en Casa', privacidad: '/privacidad/', ios: '',
+      base: HOME, app: 'Cuba en Casa', privacidad: '/privacidad/', ios: 'https://apps.apple.com/us/app/cuba-en-casa/id6840876891',
       play: 'https://play.google.com/store/apps/details?id=com.marrerobernalmedia.cubaencasa',
       esApp: function () { return /CubaEnCasaApp/.test(navigator.userAgent); },
       etiqueta: function (k, v) { if (Av && Av.etiqueta) Av.etiqueta({ clave: k, valor: v }); }
