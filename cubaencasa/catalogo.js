@@ -201,6 +201,8 @@
       c.cols.forEach(function (l) { porLista[l.id] = l; });
       if (c.cat === 'deportes') c.cols.forEach(function (l) { if (esShow(l)) pagina(l, slug(titulo(corto(l.t)))); });
       if (c.k === 'larisa') c.cols.forEach(function (l) { if (/^\s*lo mejor del humor/i.test(l.t)) pagina(l, 'lo-mejor-del-humor-hecho-en-cuba'); });
+      // «Lo Último en Comedia Cubana» va del más nuevo al más viejo, no por vistas (Eliam, 1-dic-2026).
+      if (c.k === 'larisa') c.cols.forEach(function (l) { if (ULTIMO.test(l.t)) l.xs.sort(function (a, b) { return a.v.d < b.v.d ? 1 : a.v.d > b.v.d ? -1 : 0; }); });
     });
   }
   function esShow(l) { return !/^\s*recta al pecho\s*[—-]/i.test(l.t) && l.xs.length > 1; } // los shows de Recta, sin las listas viejas «RECTA AL PECHO — …"
@@ -276,6 +278,13 @@
   function filaCompilatorios() {
     var l = porK.larisa && porK.larisa.cols.filter(function (l) { return /^\s*lo mejor del humor/i.test(l.t); })[0];
     return l && l.xs.length ? fila('Lo Mejor del Humor Hecho en Cuba', mas(l.xs, 30).map(function (x) { return tarjeta(x); }), dir('l=' + l.id)) : null;
+  }
+  // La lista «Lo Último en Comedia Cubana» de La Risa: los estrenos, el más nuevo primero. Va antes de los cómicos, en el inicio y en Humor.
+  var ULTIMO = /^\s*lo último en comedia/i;
+  function filaUltimo() {
+    var l = porK.larisa && porK.larisa.cols.filter(function (l) { return ULTIMO.test(l.t); })[0];
+    var xs = l ? l.xs.filter(function (x) { return !enVivo(x); }) : [];
+    return xs.length ? fila('Lo Último en Comedia Cubana', mas(xs, 30).map(function (x) { return tarjeta(x); }), dir('l=' + l.id)) : null;
   }
   function comicoTarjeta(c) {
     var a = el('a', 'v col limpia'); a.href = dir('h=' + c.k); a.title = c.nombre;
@@ -398,6 +407,7 @@
     var top = todos.slice().sort(function (a, b) { return (b.v.n || 0) - (a.v.n || 0); });
     app.appendChild(fila('Los 10 Más Vistos del Humor Cubano', mas(top, 10).map(function (x, n) { return tarjeta(x, { canal: 1, num: n + 1 }); })));
     var cols = [].concat.apply([], red.filter(function (c) { return c.cat === 'humor'; }).map(function (c) { return c.cols; })).filter(function (l) { return l.comico; }).sort(function (a, b) { return b.n - a.n; });
+    var ult = filaUltimo(); if (ult) app.appendChild(ult);
     if (comicos.length) app.appendChild(fila('Los Cómicos', comicos.map(comicoTarjeta)));
     if (temporadas.length) app.appendChild(filaTemporadas());
     var comp = filaCompilatorios(); if (comp) app.appendChild(comp);
@@ -411,6 +421,7 @@
     var top = [].concat.apply([], cs.map(function (c) { return c.largos; })).sort(function (a, b) { return (b.v.n || 0) - (a.v.n || 0); });
     if (top.length) app.appendChild(heroe(mas(top, 4).map(function (x) { return { x: x, eti: 'Lo Más Visto · ' + x.c.title }; })));
     if (cs.length > 1) { var m = el('div', 'marcas g'); cs.forEach(function (c) { m.appendChild(marca(c)); }); app.appendChild(m); }
+    var ult = k === 'humor' && filaUltimo(); if (ult) app.appendChild(ult);
     if (k === 'humor' && comicos.length) app.appendChild(fila('Los Cómicos', comicos.map(comicoTarjeta)));
     if (k === 'humor' && temporadas.length) app.appendChild(filaTemporadas());
     var comp = k === 'humor' && filaCompilatorios(); if (comp) app.appendChild(comp);
