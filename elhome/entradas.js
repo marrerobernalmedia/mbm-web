@@ -29,6 +29,7 @@
 .en-reconf{border:1px solid var(--bulb);border-radius:12px;padding:12px;margin:10px 0}
 .en-conf.en-reconf .si{background:var(--lime);border-color:var(--lime);color:#111;font-size:16px;padding:14px 8px}.en-reconf .en-msg{display:block}
 .en-vacio{color:var(--mute);padding:8px 0 30px}
+.en-rec{display:block;width:100%;margin:14px 0 6px;padding:12px;border:1px dashed #555;border-radius:12px;background:none;color:var(--fg);font:inherit;font-size:14px;font-weight:700;cursor:pointer;text-align:center}.en-rec small{display:block;font-weight:400;color:var(--mute);font-size:12.5px;margin-top:2px}
 .en-sec h2 small{font-weight:600}
 .en-list{display:grid;gap:12px}
 @media(min-width:900px){.en-list{grid-template-columns:repeat(2,1fr)}}
@@ -122,7 +123,7 @@
 <div class="en-when"><div class="en-cal"><small>${MES[m - 1].slice(0, 3)}</small><b>${d}</b></div><div><b>${esc(larga(g.fecha).replace(/^./, c => c.toUpperCase()))}</b>${varios ? ` · ${g.funciones.length} turnos` : ""}<br>${lugarHtml(g)}</div></div>
 ${varios ? `<div class="en-elige">Elige tu turno:</div>` : ""}${g.funciones.map(f => turno(f, varios)).join("")}</div></div>`;
   }
-  const html = () => `` + (!G ? `<p class="en-vacio">Cargando…</p>` : G.length ? `<div class="en-list">${G.map(tarjeta).join("")}</div>` : `<p class="en-vacio">Por ahora no hay grabaciones con público anunciadas. Activa los avisos 🔔 y te avisamos cuando se abran las entradas.</p>`);
+  const html = () => `` + (!G ? `<p class="en-vacio">Cargando…</p>` : G.length ? `<div class="en-list">${G.map(tarjeta).join("")}</div>${esApp() ? `<button type="button" class="en-rec" data-en-rec>¿Ya reservaste en otra de nuestras apps?<small>Trae tus entradas aquí con tu celular</small></button>` : ""}` : `<p class="en-vacio">Por ahora no hay grabaciones con público anunciadas. Activa los avisos 🔔 y te avisamos cuando se abran las entradas.</p>`);
   function seccion() { return `<section class="en-sec" id="entradasSec">${html()}</section>`; }
   function pintar() {
     const pon = () => { const s = document.getElementById("entradasSec"); if (s) s.innerHTML = html(); };
@@ -153,6 +154,37 @@ ${varios ? `<div class="en-elige">Elige tu turno:</div>` : ""}${g.funciones.map(
   // Celular de Cuba: 8 números. Si pegan el número con +53 o 53 delante, se le quita.
   const telDig = v => { let d = String(v).replace(/\D/g, "").replace(/^00/, ""); if (d.length > 8 && d.startsWith("53")) d = d.slice(2); return d.slice(0, 8); };
   const telBonito = v => { const d = telDig(v); return d.replace(/^(\d)(\d{0,7})$/, (m, a, b) => b ? a + " " + b : a); };
+
+  // Las reservas son las mismas en todas las apps de la red: con el celular con que se reservó, se traen a esta app (Eliam, 30-nov-2026)
+  function recuperar() {
+    hoja(`<h3>Trae tus entradas a esta app</h3>
+<p>Si ya reservaste en otra de nuestras apps, escribe el celular con el que reservaste y tus entradas aparecen aquí también. No pierdes nada: siguen siendo las mismas.</p>
+<form class="en-f" id="enRec">
+<label for="enTelR">Tu celular de Cuba</label><div class="en-tel"><span>+53</span><input id="enTelR" name="telefono" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="9" placeholder="5 3787159" required value="${esc(telBonito(ls.get("mbm_tel") || ""))}"></div>
+<div style="position:absolute;left:-9999px" aria-hidden="true"><input name="web" tabindex="-1" autocomplete="off"></div>
+<div class="en-msg" id="enMsgR" role="status"></div>
+<button class="en-go" id="enSendR" type="submit">Buscar mis entradas</button>
+</form><button class="close" data-en-x>Cerrar</button>`);
+    const tel = root.querySelector("#enTelR");
+    tel.addEventListener("input", () => { tel.value = telBonito(tel.value); });
+    root.querySelector("#enRec").onsubmit = async e => {
+      e.preventDefault();
+      const msg = root.querySelector("#enMsgR"), send = root.querySelector("#enSendR");
+      if (!/^[56]\d{7}$/.test(telDig(tel.value))) { msg.textContent = "Revisa tu celular: son ocho números y empieza por 5 o por 6."; tel.focus(); return; }
+      const fd = new FormData(e.target); fd.set("accion", "recuperar"); fd.set("disp", disp);
+      send.disabled = true; msg.textContent = "";
+      try {
+        const r = await fetch(B + "reservas.php", { method: "POST", body: fd }).then(x => x.json());
+        if (!r.ok) throw new Error(r.error || "No se pudo consultar. Prueba otra vez.");
+        if (!r.reservas.length) { msg.textContent = "No hay entradas reservadas con ese celular para las próximas grabaciones."; send.disabled = false; return; }
+        ls.set("mbm_tel", fd.get("telefono"));
+        r.reservas.forEach(x => etiqueta(x.grabacion, x.estado));
+        await cargar(true); pintar();
+        const g = F.find(x => x.id === r.reservas[0].grabacion);
+        if (g) entrada(g); else cerrar();
+      } catch (err) { msg.textContent = err.message || "Sin conexión. Prueba otra vez."; send.disabled = false; }
+    };
+  }
 
   function formulario(g) {
     const max = Math.max(1, g.max || 4), l = libres(g);
@@ -255,6 +287,7 @@ ${r.confirmar ? `<div class="en-conf en-reconf"><p><b>¿Vienes a la grabación?<
   }
 
   document.addEventListener("click", e => {
+    if (e.target.closest("[data-en-rec]")) return recuperar();
     const a = e.target.closest("[data-en-res],[data-en-ver]"); if (!a || !G) return;
     const g = F.find(x => x.id === (a.dataset.enRes || a.dataset.enVer)); if (!g) return;
     if (a.dataset.enVer) return entrada(g);

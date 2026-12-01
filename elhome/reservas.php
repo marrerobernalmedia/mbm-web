@@ -9,6 +9,7 @@
 //   GET  ?accion=mias&disp=ID          → reservas de este teléfono
 //   POST accion=reservar  (grabacion, nombre, telefono, cantidad, disp)
 //   POST accion=cancelar  (codigo, disp)
+//   POST accion=recuperar (telefono, disp) → une a esta app las reservas hechas con ese celular en otra app de la red
 // ============================================================
 //   POST accion=reconfirmar (codigo, disp)  → confirmación final desde la app
 //   GET  ?c=TOKEN                      → página del enlace de WhatsApp para confirmar o cancelar (reservas-confirmar.php)
@@ -22,6 +23,9 @@ if (isset($_GET['c']) || isset($_POST['c'])) { require __DIR__ . '/reservas-conf
 header('Content-Type: application/json; charset=utf-8');
 
 $accion = $_POST['accion'] ?? $_GET['accion'] ?? '';
+// Una misma reserva puede verse desde varias apps de la red (El Home, Cuba en Casa): 'disp' es el aparato que la creó y 'disps' los demás que la tienen.
+function es_de($r, $disp) { return $disp !== '' && ((($r['disp'] ?? '') === $disp) || in_array($disp, $r['disps'] ?? [], true)); }
+function unir_disp(&$r, $disp) { if ($disp === '' || es_de($r, $disp)) return; if (empty($r['disp'])) { $r['disp'] = $disp; return; } $r['disps'] = array_slice(array_merge($r['disps'] ?? [], [$disp]), -5); }
 $G = grabaciones();
 
 if ($accion === 'grabaciones') { echo @file_get_contents(__DIR__ . '/grabaciones.json') ?: '[]'; exit; }
@@ -52,7 +56,7 @@ if ($accion === 'mias') {
   }
   $db = leer_reservas();
   $out = [];
-  foreach ($db['reservas'] as $r) if (($r['disp'] ?? '') === $disp && $r['estado'] !== 'cancelada') { $p = publica($r); if ($ensayo) $p['enlace'] = enlace_confirmar($r); $out[] = $p; }
+  foreach ($db['reservas'] as $r) if (es_de($r, $disp) && $r['estado'] !== 'cancelada') { $p = publica($r); if ($ensayo) $p['enlace'] = enlace_confirmar($r); $out[] = $p; }
   echo json_encode(['ok' => true, 'reservas' => $out]); exit;
 }
 
@@ -87,14 +91,14 @@ if ($accion === 'reservar') {
     }
     // Una sola reserva por teléfono (aparato): si esta app ya reservó con otro número para esta grabación, no puede hacer otra (Eliam, 11-nov-2026)
     foreach ($db['reservas'] as $x) {
-      if ($x['estado'] !== 'cancelada' && ($x['disp'] ?? '') === $disp && ($G[$x['grabacion']]['grupo'] ?? '') === $g['grupo'] && preg_replace('/\D/', '', $x['telefono']) !== $dig)
+      if ($x['estado'] !== 'cancelada' && es_de($x, $disp) && ($G[$x['grabacion']]['grupo'] ?? '') === $g['grupo'] && preg_replace('/\D/', '', $x['telefono']) !== $dig)
         return ['aparato' => true];
     }
     // Mismo teléfono y misma grabación: se actualiza la reserva que ya tiene
     foreach ($db['reservas'] as &$r) {
       if ($r['grabacion'] === $gid && $r['estado'] !== 'cancelada' && preg_replace('/\D/', '', $r['telefono']) === $dig) {
         $libres = $g['cupo'] - ocupadas($db, $gid) + ($r['estado'] === 'confirmada' ? $r['cantidad'] : 0);
-        $r['nombre'] = $nombre; $r['telefono'] = $tel; if ($disp) $r['disp'] = $disp;
+        $r['nombre'] = $nombre; $r['telefono'] = $tel; unir_disp($r, $disp);
         if ($cant <= $libres) { $r['cantidad'] = $cant; $r['estado'] = 'confirmada'; }
         elseif ($r['estado'] !== 'confirmada') { $r['cantidad'] = $cant; $r['estado'] = 'espera'; }
         $r['actualizada'] = date('c');
@@ -118,7 +122,7 @@ if ($accion === 'cancelar') {
   $cod = strtoupper(limpio($_POST['codigo'] ?? '', 12));
   $disp = limpio($_POST['disp'] ?? '', 64);
   $ok = con_reservas(function (&$db) use ($cod, $disp) {
-    foreach ($db['reservas'] as &$r) if ($r['codigo'] === $cod && ($r['disp'] ?? '') === $disp && $disp !== '') {
+    foreach ($db['reservas'] as &$r) if ($r['codigo'] === $cod && es_de($r, $disp)) {
       $r['estado'] = 'cancelada'; $r['actualizada'] = date('c'); promover($db, $r['grabacion']); return true;
     }
     return false;
@@ -130,7 +134,7 @@ if ($accion === 'reconfirmar') {
   $cod = strtoupper(limpio($_POST['codigo'] ?? '', 12));
   $disp = limpio($_POST['disp'] ?? '', 64);
   $r = con_reservas(function (&$db) use ($cod, $disp) {
-    foreach ($db['reservas'] as &$r) if ($r['codigo'] === $cod && ($r['disp'] ?? '') === $disp && $disp !== '') {
+    foreach ($db['reservas'] as &$r) if ($r['codigo'] === $cod && es_de($r, $disp)) {
       if ($r['estado'] === 'cancelada') return ['cancelada' => true];
       $r['reconf'] = date('c'); $r['reconf_via'] = 'app'; $r['actualizada'] = date('c'); return ['r' => $r];
     }
@@ -139,6 +143,27 @@ if ($accion === 'reconfirmar') {
   if (!$r) fallo('No encontramos esa reserva.');
   if (isset($r['cancelada'])) fallo('Esa reserva ya se canceló porque no se confirmó a tiempo. Si quedan entradas, puedes reservar de nuevo.');
   echo json_encode(['ok' => true, 'reserva' => publica($r['r'])]); exit;
+}
+
+if ($accion === 'recuperar') {
+  $disp = limpio($_POST['disp'] ?? '', 64);
+  $dig = preg_replace('/^00/', '', preg_replace('/\D/', '', $_POST['telefono'] ?? ''));
+  if (strlen($dig) === 10 && str_starts_with($dig, '53')) $dig = substr($dig, 2);
+  if (!preg_match('/^[56]\d{7}$/', $dig)) fallo('Escribe tu celular de Cuba: ocho números, empezando por 5 o por 6.');
+  if (strlen($disp) < 12) fallo('Las entradas se recuperan desde la app.');
+  if (!limite('recuperar', 5, 3600)) fallo('Demasiados intentos. Prueba en un rato.', 429);
+  $dig = '53' . $dig;
+  $out = con_reservas(function (&$db) use ($G, $dig, $disp) {
+    $out = [];
+    foreach ($db['reservas'] as &$r) {
+      if ($r['estado'] === 'cancelada' || !isset($G[$r['grabacion']]) || $G[$r['grabacion']]['fecha'] < hoy_lv()) continue;
+      if (preg_replace('/\D/', '', $r['telefono']) !== $dig) continue;
+      unir_disp($r, $disp); $out[] = publica($r);
+    }
+    return ['l' => $out];
+  });
+  if (!$out) fallo('No se pudo consultar. Prueba otra vez.', 500);
+  echo json_encode(['ok' => true, 'reservas' => $out['l']]); exit;
 }
 
 fallo('Acción desconocida.');
