@@ -1,14 +1,14 @@
 // Cuba en Casa — portal estilo plataforma de streaming sobre el catálogo de la red.
 (function () {
   var app = document.getElementById('app'), nav = document.getElementById('sec'), buscar = document.getElementById('buscar');
-  var CATS = [['', 'Inicio'], ['humor', 'Humor'], ['deportes', 'Deportes'], ['musica', 'Música'], ['chamaquitos', 'Infantiles']];
+  var CATS = [['', 'Inicio'], ['humor', 'Humor'], ['deportes', 'Deportes'], ['musica', 'Música'], ['chamaquitos', 'Infantiles'], ['trailers', 'Tráilers']];
   var TV = document.documentElement.classList.contains('tv') || /CECTV/.test(navigator.userAgent);
   // Las entradas gratis a las grabaciones (las mismas de El Home) no van en el menú: tienen su boleto dorado arriba, junto a las redes. En el televisor no van.
   var COLOR = { cubaencasa: ['#1F4E9C', '#8E1F2F'], larisa: ['#8E1F2F', '#2A1D15'], elhome: ['#2A1D15', '#0E0A08'], lacosa: ['#8FD19E', '#2E7D4F'], welcome: ['#5B3A8E', '#1B1230'], recta: ['#1F4E9C', '#0E1E3D'], chamaquitos: ['#E8AE3C', '#C2541D'], mbm: ['#444', '#111'] };
   var canales = [], porK = {}, porLista = {}, porVideo = {}, porProx = {}, vistos = {}, reloj, arrastro = false;
   // Direcciones propias (indexables) de cada vista: /humor/, /humorista/<nombre>/, /show/<nombre>/, /canal/<nombre>/.
   // tools/build_cubaencasa_seo.js genera la página de cada una con las mismas reglas; si cambian aquí, cambian allá.
-  var CATP = { humor: 'humor', deportes: 'deportes', musica: 'musica', chamaquitos: 'infantiles', entradas: 'entradas' }, PCAT = { humor: 'humor', deportes: 'deportes', musica: 'musica', infantiles: 'chamaquitos', entradas: 'entradas' };
+  var CATP = { humor: 'humor', deportes: 'deportes', musica: 'musica', chamaquitos: 'infantiles', entradas: 'entradas', trailers: 'trailers' }, PCAT = { humor: 'humor', deportes: 'deportes', musica: 'musica', infantiles: 'chamaquitos', entradas: 'entradas', trailers: 'trailers' };
   var pags = {}, listo = false, vista = null, TIT = document.title;
   function pagina(l, p) { if (p && (!pags[p] || pags[p].id === l.id)) { pags[p] = l; l.p = p; } }
   function dir(r) {
@@ -214,7 +214,7 @@
     var b = el('button', 'v'); b.type = 'button'; b.dataset.id = x.id;
     var m = el('div', 'mini'), i = el('img'); i.loading = 'lazy'; i.decoding = 'async'; i.alt = ''; i.src = mini(x.id);
     m.appendChild(i); if (x.v.s) m.appendChild(el('span', 'dur', dur(x.v.s))); if (o.num) m.appendChild(el('span', 'num', o.num)); if (o.dia) m.appendChild(el('span', 'num dia', o.dia));
-    b.appendChild(m); b.appendChild(el('div', 'tit', x.v.t));
+    b.appendChild(m); b.appendChild(el('div', 'tit', x.c.cat === 'trailers' ? x.v.t.split('👉')[0].trim() : x.v.t));
     b.appendChild(el('div', 'meta', [o.canal ? x.c.title : '', vistasTxt(x.v.n)].filter(Boolean).join(' · ')));
     b.addEventListener('click', function () { abrir(x); });
     return b;
@@ -303,6 +303,28 @@
     i.src = c.k === 'cubaencasa' ? '/img/logo-oscuro.svg?v=2' : '/img/logos/' + c.k + '.png'; // El Home va con su cartel de bombillos, recortado al borde
     return a;
   }
+  // El botón de los tráilers (canal Marrero Bernal Media), junto a los canales de la red (Eliam, 30-nov-2026).
+  function marcaTrailers() {
+    var a = el('a', 'marca'); a.href = dir('cat=trailers'); a.style.setProperty('--a', '#3a2a12'); a.style.setProperty('--b', '#120C09');
+    a.appendChild(document.createTextNode('Tráilers'));
+    var i = new Image(); i.alt = 'Tráilers'; i.onload = function () { a.textContent = ''; a.classList.add('logo'); a.appendChild(i); }; i.src = '/img/logos/trailers.png';
+    return a;
+  }
+  // Tráilers, por categoría: cada lista del canal de tráilers va a Humor o a Deportes según su nombre; del más nuevo al más viejo.
+  function trailers() {
+    var c = canales.filter(function (c) { return c.cat === 'trailers'; })[0];
+    if (!c) { app.appendChild(el('p', 'vacio g', 'Estamos cargando esta sección. Vuelve en unos minutos.')); return; }
+    function junta(re) {
+      var v = {}, xs = [];
+      c.cols.filter(function (l) { return re.test(l.t); }).forEach(function (l) { l.xs.forEach(function (x) { if (!v[x.id]) { v[x.id] = 1; xs.push(x); } }); });
+      return xs.sort(function (a, b) { return a.v.d < b.v.d ? 1 : a.v.d > b.v.d ? -1 : 0; });
+    }
+    var g = [['Tráilers de Humor', junta(/risa|humor|apagonia|cuero/i), 'Humor'], ['Tráilers de Deportes', junta(/recta|b[eé]isbol|pelota|deporte/i), 'Deportes']].filter(function (p) { return p[1].length; });
+    var lam = g.map(function (p) { return { x: p[1][0], eti: 'Tráiler · ' + p[2] }; });
+    if (lam.length) { var h = heroe(lam); [].forEach.call(h.querySelectorAll('h1,h2,h3,.tit'), function (e) { e.textContent = e.textContent.split('👉')[0].trim(); }); app.appendChild(h); }
+    g.forEach(function (p) { app.appendChild(fila(p[0], mas(p[1], 60).map(function (x) { return tarjeta(x); }))); });
+    if (!g.length) app.appendChild(el('p', 'vacio g', 'Todavía no hay tráilers. Vuelve pronto.'));
+  }
   function fila(titulo, nodos, mas) {
     var f = el('section', 'fila'), h = el('h2', 'g'); h.appendChild(el('span', null, titulo));
     if (mas) { var a = el('a', null, 'Ver Todo'); a.href = mas; h.appendChild(a); }
@@ -356,8 +378,8 @@
     var red = canales.filter(function (c) { return c.cat !== 'trailers'; });
     var lam = ['cubaencasa', 'larisa', 'recta', 'lacosa', 'elhome', 'welcome', 'chamaquitos'].map(function (k) { var c = porK[k], u = c && ultimo(c)[0]; return u && { x: u, eti: 'Estreno · ' + c.title }; }).filter(Boolean);
     if (lam.length) app.appendChild(heroe(lam));
-    var m = el('div', 'marcas g'); red.forEach(function (c) { m.appendChild(marca(c)); }); app.appendChild(m);
-    var px = proximos(red); if (px) app.appendChild(px);
+    var m = el('div', 'marcas g'); red.forEach(function (c) { m.appendChild(marca(c)); }); if (red.length !== canales.length) m.appendChild(marcaTrailers()); app.appendChild(m);
+    // Sin fila de «Próximos Estrenos» (Eliam, 30-nov-2026): solo se suben 3 días antes; la gente se entera por el aviso y por la portada.
     // Orden del inicio: música, infantiles y pelota primero; el humor, que es lo que todo el mundo viene a buscar, al final.
     [['chamaquitos', 'Para los Más Pequeños'], ['deportes', 'La Pelota, La Pasión de los Cubanos'], ['musica', 'Música Cubana en 4K']].forEach(function (p) {
       var xs = [].concat.apply([], red.filter(function (c) { return c.cat === p[0]; }).map(function (c) { return c.largos; })).sort(function (a, b) { return (b.v.n || 0) - (a.v.n || 0); });
@@ -405,7 +427,6 @@
     if (c.largos.length) app.appendChild(heroe(mas(c.largos, 3).map(function (x) { return { x: x, eti: 'Lo Más Visto · ' + c.title }; })));
     var cab = el('div', 'cab g'), d = el('div'); d.appendChild(el('small', null, c.sub)); d.appendChild(el('h1', null, c.title)); cab.appendChild(d);
     app.appendChild(cab);
-    var px = proximos([c]); if (px) app.appendChild(px);
     if (c.largos.length) app.appendChild(fila('Lo Más Visto', mas(c.largos).map(function (x, n) { return tarjeta(x, { num: n < 10 ? n + 1 : 0 }); })));
     var u = ultimo(c); if (u.length > 6) app.appendChild(fila('Lo Último', mas(u, 16).map(function (x) { return tarjeta(x); })));
     if (c.cols.length) {
@@ -442,6 +463,7 @@
     else if (m && m[1] === 'l' && porLista[m[2]]) { lista(porLista[m[2]]); cat = porLista[m[2]].c.cat; t = titulo(corto(porLista[m[2]].t)); }
     else if (m && m[1] === 'v' && (porVideo[m[2]] || porProx[m[2]])) { var xv = porVideo[m[2]] || porProx[m[2]]; ver(xv); cat = xv.c.cat; t = xv.v.t; }
     else if (m && m[1] === 'h' && porComico[m[2]]) { comico(porComico[m[2]]); cat = 'humor'; t = porComico[m[2]].nombre; }
+    else if (m && m[1] === 'cat' && m[2] === 'trailers') { trailers(); cat = 'trailers'; t = 'Tráilers'; }
     else if (m && m[1] === 'cat' && m[2] === 'entradas') { entradas(); cat = 'entradas'; t = 'Entradas Gratis a las Grabaciones'; }
     else if (m && m[1] === 'cat') { categoria(m[2]); cat = m[2]; t = ({ humor: 'Humor Cubano', deportes: 'Béisbol Cubano', musica: 'Música Cubana', chamaquitos: 'Infantiles' })[m[2]] || ''; }
     else if (m && m[1] === 'q') { busca(m[2]); cat = null; }
@@ -540,7 +562,7 @@
         try { f.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 1, channel: 'widget' }), '*'); } catch (z) {}
       }, 1000);
     }
-    if (col && col.xs.length > 1) app.appendChild(fila('Más de ' + corto(col.t), mas(sin(col.xs)).map(function (y) { return tarjeta(y); }), dir('l=' + col.id)));
+    if (col && col.xs.length > 1) app.appendChild(fila(x.c.cat === 'trailers' ? 'Más Tráilers' : 'Más de ' + corto(col.t), mas(sin(col.xs)).map(function (y) { return tarjeta(y); }), dir('l=' + col.id)));
     var otros = sin(x.c.largos);
     if (otros.length) app.appendChild(fila('Lo Más Visto de ' + x.c.title, mas(otros).map(function (y) { return tarjeta(y); }), dir('c=' + x.c.k)));
     if (otros.length < 6) {
@@ -560,7 +582,7 @@
     if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     var a = e.target.closest ? e.target.closest('a') : null;
     if (!a || a.target || a.origin !== location.origin || (a.pathname === location.pathname && a.hash)) return;
-    if (!/^\/($|(humor|deportes|musica|infantiles|entradas)\/?$|(canal|humorista|show)\/[a-z0-9-]+\/?$)/.test(a.pathname)) return;
+    if (!/^\/($|(humor|deportes|musica|infantiles|entradas|trailers)\/?$|(canal|humorista|show)\/[a-z0-9-]+\/?$)/.test(a.pathname)) return;
     e.preventDefault(); if (a.pathname + a.hash !== location.pathname + location.hash) history.pushState(null, '', a.pathname + a.hash); ruta();
   });
 

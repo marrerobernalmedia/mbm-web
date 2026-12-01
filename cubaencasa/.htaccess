@@ -10,7 +10,7 @@ ErrorDocument 404 /404.html
   # Un cómico, show o canal que todavía no tiene su página generada abre igual: el sitio lo resuelve al cargar.
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteRule ^(humor|deportes|musica|infantiles|entradas|(canal|humorista|show)/[a-z0-9-]+)/?$ /index.html [L]
+  RewriteRule ^(humor|deportes|musica|infantiles|entradas|trailers|(canal|humorista|show)/[a-z0-9-]+)/?$ /index.html [L]
 </IfModule>
 
 # La app y el navegador siempre piden al servidor la versión vigente de las páginas, el código y los estilos
