@@ -4,23 +4,33 @@ $lead = $latest[0] ?? null; $side = array_slice($latest, 1, 3);
 $shown = [];
 ?>
 <main class="wrap">
-<?php [$eLast, $eNext, $eAfter] = recta_estrenos(); if ($eLast || $eNext): ?>
-<section class="estrenos" aria-label="Estrenos en YouTube">
-<?php if ($eLast): ?>
- <article class="ep">
-  <a class="th" href="https://youtu.be/<?php echo esc_attr($eLast['id']); ?>" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/<?php echo esc_attr($eLast['id']); ?>/maxresdefault.jpg" alt="<?php echo esc_attr($eLast['guest']); ?>" fetchpriority="high"><span class="tag">Último estreno</span><span class="pl" aria-hidden="true">▶</span></a>
-  <div class="tx"><b><?php echo esc_html($eLast['guest']); ?></b><span><?php echo esc_html($eLast['title']); ?></span><small>Estrenado el <?php echo esc_html($eLast['date']); ?></small>
-  <p class="acts"><a class="btn" href="https://youtu.be/<?php echo esc_attr($eLast['id']); ?>" target="_blank" rel="noopener">Ver la entrevista</a></p></div>
- </article>
-<?php endif; if ($eNext): ?>
- <article class="ep prox">
-  <?php if (!empty($eNext['id'])): ?><a class="th" href="https://youtu.be/<?php echo esc_attr($eNext['id']); ?>" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/<?php echo esc_attr($eNext['id']); ?>/maxresdefault.jpg" alt="<?php echo esc_attr($eNext['guest']); ?>" loading="lazy"><span class="tag">Próximo estreno</span></a>
-  <?php else: ?><div class="th vacio"><img src="<?php echo esc_url(get_theme_file_uri('img/og.jpg')); ?>" alt="" loading="lazy"><span class="tag">Próximo estreno</span></div><?php endif; ?>
-  <div class="tx"><b><?php echo esc_html($eNext['guest']); ?></b><?php if (!empty($eNext['title'])): ?><span><?php echo esc_html($eNext['title']); ?></span><?php endif; ?><small>Estreno el <?php echo esc_html($eNext['date']); ?> · 8:00 AM Las Vegas · 11:00 AM Miami · 5:00 PM Madrid</small>
-  <p class="acts"><?php if (!empty($eNext['id'])): ?><a class="btn" href="https://youtu.be/<?php echo esc_attr($eNext['id']); ?>" target="_blank" rel="noopener">🔔 Recordármelo en YouTube</a><?php endif; ?></p></div>
- </article>
-<?php endif; if ($eAfter): ?>
- <a class="despues" href="https://youtu.be/<?php echo esc_attr($eAfter['id']); ?>" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/<?php echo esc_attr($eAfter['id']); ?>/mqdefault.jpg" alt="<?php echo esc_attr($eAfter['guest']); ?>" loading="lazy"><span><small>Después · estreno el <?php echo esc_html($eAfter['date']); ?></small><b><?php echo esc_html($eAfter['guest']); ?></b><?php if (!empty($eAfter['title'])): ?><em><?php echo esc_html($eAfter['title']); ?></em><?php endif; ?><i>🔔 Recordármelo en YouTube →</i></span></a>
+<?php
+// Portada (Eliam, 1-dic-2026): carrusel con los últimos estrenos, como El Home y Cuba en Casa. El más nuevo sale primero;
+// los demás vienen de live.json («ultimos»). No se anuncian estrenos futuros.
+[$eLast] = recta_estrenos(); $car = []; $vistos = [];
+foreach (array_merge($eLast ? [$eLast] : [], $live['ultimos'] ?? []) as $e) {
+  if (empty($e['id']) || isset($vistos[$e['id']])) continue; $vistos[$e['id']] = 1; $car[] = $e; if (count($car) >= 5) break;
+}
+if ($car): $fl = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>'; ?>
+<section class="car" id="car" aria-label="Últimos estrenos en YouTube">
+ <div class="car-h"><h2>Últimos estrenos</h2><?php if (count($car) > 1): ?><div class="car-nav"><button type="button" class="i" aria-label="Anterior"><?php echo $fl; ?></button><button type="button" class="d" aria-label="Siguiente"><?php echo $fl; ?></button></div><?php endif; ?></div>
+ <div class="slides">
+<?php foreach ($car as $k => $e): $u = 'https://youtu.be/' . $e['id']; ?>
+  <article class="cs<?php echo $k ? '' : ' on'; ?>">
+   <a class="th" href="<?php echo esc_url($u); ?>" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/<?php echo esc_attr($e['id']); ?>/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/<?php echo esc_attr($e['id']); ?>/hqdefault.jpg'" alt="<?php echo esc_attr($e['guest'] ?? ''); ?>"<?php echo $k ? ' loading="lazy"' : ' fetchpriority="high"'; ?>><span class="pl">▶</span></a>
+   <div class="tx"><?php if (!$k): ?><span class="kicker">Último estreno</span><?php endif; ?><b><?php echo esc_html($e['guest'] ?? ''); ?></b><span class="t"><?php echo esc_html($e['title'] ?? ''); ?></span>
+   <p class="acts"><a class="btn" href="<?php echo esc_url($u); ?>" target="_blank" rel="noopener">▶ Ver la entrevista</a></p></div>
+  </article>
+<?php endforeach; ?>
+ </div>
+<?php if (count($car) > 1): ?>
+ <div class="dots"><?php foreach ($car as $k => $e): ?><button type="button" data-k="<?php echo (int) $k; ?>" aria-label="Estreno <?php echo (int) $k + 1; ?>"<?php echo $k ? '' : ' class="on"'; ?>></button><?php endforeach; ?></div>
+ <script>(function(){var c=document.getElementById('car');if(!c)return;var s=c.querySelectorAll('.cs'),d=c.querySelectorAll('.dots button'),k=0,x0=null;
+ function ir(n){k=(n+s.length)%s.length;for(var i=0;i<s.length;i++){s[i].classList.toggle('on',i===k);d[i].classList.toggle('on',i===k)}}
+ c.addEventListener('click',function(e){var b=e.target.closest('.dots button'),f=e.target.closest('.car-nav button');if(b)ir(+b.dataset.k);else if(f)ir(k+(f.classList.contains('i')?-1:1))});
+ c.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+ c.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>45)ir(k+(dx<0?1:-1))},{passive:true});
+ setInterval(function(){if(document.hidden||c.matches(':hover'))return;ir(k+1)},7000);})();</script>
 <?php endif; ?>
 </section>
 <?php endif; ?>

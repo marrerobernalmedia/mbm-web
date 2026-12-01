@@ -1,41 +1,73 @@
 {
-  "last": {
-    "id": "2OD0rVQOA2s",
-    "guest": "Charles Díaz",
-    "title": "Puso a Linares en la Serie Nacional con 15 años y hoy nadie lo usa",
-    "date": "jueves 26 de noviembre",
-    "s2d": "charles-diaz"
-  },
-  "mitos": [
-    [
-      "La pelota de los 80 tenía nivel de Grandes Ligas",
-      "Cuba mandaba profesionales disfrazados de amateurs contra universitarios. Contra profesionales de verdad, la cosa cambió.",
-      "eoXBslJ-ecw"
-    ],
-    [
-      "Es el mejor porque yo lo vi",
-      "Tus ojos vieron veinte juegos; el anotador los vio todos, y no le va a nadie.",
-      "qRSWVf9m864"
-    ],
-    [
-      "Linares fue el mejor de la historia",
-      "Bateó .368 con aluminio. En Japón, contra profesionales: .246.",
-      "HAw4DE2KYgk"
-    ],
-    [
-      "Si en Cuba nadie lo menciona, no fue grande",
-      "Tito Fuentes: 13 temporadas en Grandes Ligas, 1,491 hits y el Muro de la Fama de los Gigantes.",
-      "QZamWqu-N5E"
-    ],
-    [
-      "El mejor cubano es uno de Series Nacionales",
-      "En Cooperstown hay seis cubanos y ninguno jugó una Serie Nacional.",
-      "5I7xajTMsVk"
-    ],
-    [
-      "Antes se jugaba por amor a la camiseta",
-      "Lo que no cobraban como profesionales, lo cobraban por el centro de trabajo.",
-      "6vUrT7CeSAs"
-    ]
+ "last": {
+  "id": "2OD0rVQOA2s",
+  "guest": "Charles Díaz",
+  "title": "Puso a Linares en la Serie Nacional con 15 años y hoy nadie lo usa",
+  "date": "jueves 26 de noviembre",
+  "s2d": "charles-diaz"
+ },
+ "mitos": [
+  [
+   "La pelota de los 80 tenía nivel de Grandes Ligas",
+   "Cuba mandaba profesionales disfrazados de amateurs contra universitarios. Contra profesionales de verdad, la cosa cambió.",
+   "eoXBslJ-ecw"
+  ],
+  [
+   "Es el mejor porque yo lo vi",
+   "Tus ojos vieron veinte juegos; el anotador los vio todos, y no le va a nadie.",
+   "qRSWVf9m864"
+  ],
+  [
+   "Linares fue el mejor de la historia",
+   "Bateó .368 con aluminio. En Japón, contra profesionales: .246.",
+   "HAw4DE2KYgk"
+  ],
+  [
+   "Si en Cuba nadie lo menciona, no fue grande",
+   "Tito Fuentes: 13 temporadas en Grandes Ligas, 1,491 hits y el Muro de la Fama de los Gigantes.",
+   "QZamWqu-N5E"
+  ],
+  [
+   "El mejor cubano es uno de Series Nacionales",
+   "En Cooperstown hay seis cubanos y ninguno jugó una Serie Nacional.",
+   "5I7xajTMsVk"
+  ],
+  [
+   "Antes se jugaba por amor a la camiseta",
+   "Lo que no cobraban como profesionales, lo cobraban por el centro de trabajo.",
+   "6vUrT7CeSAs"
   ]
+ ],
+ "ultimos": [
+  {
+   "id": "2OD0rVQOA2s",
+   "guest": "Charles Díaz",
+   "title": "Puso a Linares en la Serie Nacional con 15 años y hoy nadie lo usa"
+  },
+  {
+   "id": "WdAe4Or7dgs",
+   "guest": "Manuel Ramírez \"Mengana\"",
+   "title": "De ingeniero ganaba más que Capiró en el equipo Cuba"
+  },
+  {
+   "id": "Sev0k7B7YT4",
+   "guest": "Erly Casanova",
+   "title": "100 victorias con Pinar del Río y Cuba lo sancionó por ir a Italia"
+  },
+  {
+   "id": "56ieZ9LGdxY",
+   "guest": "Rolando Viera",
+   "title": "De Industriales a los Red Sox sin fugarse y Cuba lo castigó como traidor"
+  },
+  {
+   "id": "E_YTKkq8-Gw",
+   "guest": "Luis Giraldo Casanova",
+   "title": "El régimen cubano le robó la Olimpiada y lo botó a los 33"
+  },
+  {
+   "id": "FNwoULmlz-4",
+   "guest": "Piro Barreiro",
+   "title": "Nadie le hizo carrera con el equipo Cuba y le pagaban un peso diario"
+  }
+ ]
 }
