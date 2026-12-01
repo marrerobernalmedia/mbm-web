@@ -10,6 +10,7 @@
 <meta property="og:description" content="El mejor humor cubano en tu teléfono. Gratis.">
 <meta property="og:image" content="https://www.elhomedelarisa.com/og.jpg">
 <meta property="og:url" content="https://www.elhomedelarisa.com/app/">
+<meta name="apple-itunes-app" content="app-id=6836433003">
 <meta name="theme-color" content="#0c0a0d">
 <link rel="icon" href="../icons/icon-192.png">
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
@@ -69,9 +70,10 @@ footer a{margin:0 8px}
 
   <!-- Android -->
   <section class="caja" id="and" hidden>
-    <h2>Bájala en tu Android</h2>
+    <h2 id="andh">Bájala en tu Android</h2>
     <a class="play" data-play href="https://play.google.com/store/apps/details?id=com.marrerobernalmedia.elhome"><img src="../tiendas/google-play.png" alt="Disponible en Google Play" width="196" height="58"></a>
     <p class="nota">Gratis. Se instala y se actualiza sola.</p>
+    <p class="nota"><a id="altplay" href="#" hidden>¿No abre? Ir a Google Play</a></p>
   </section>
 
   <!-- iPhone en Safari -->
@@ -113,7 +115,6 @@ footer a{margin:0 8px}
     <summary>¿Tienes otro teléfono?</summary>
     <p><b>Android:</b> <a data-play href="https://play.google.com/store/apps/details?id=com.marrerobernalmedia.elhome">bájala en Google Play</a>.</p>
     <p><b>iPhone:</b> <a target="_blank" rel="noopener" href="https://apps.apple.com/app/el-home-de-la-risa/id6836433003">bájala en el App Store</a>.</p>
-    <p><b>Sin instalar nada:</b> <a href="/">úsala en el navegador</a>.</p>
   </details>
 </main>
 
@@ -133,6 +134,11 @@ footer a{margin:0 8px}
   var ios=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1), and=/android/i.test(ua);
   var safari=ios&&/safari/i.test(ua)&&!/crios|fxios|edgios|opios|fban|fbav|instagram|line\/|gsa\/|whatsapp/i.test(ua);
   var cual=and?'and':ios?'ios':'pc';
+  // Android (fuera de Facebook/Instagram): el botón abre la app si ya está instalada y, si no, lleva a Google Play.
+  if(and&&!/FBAN|FBAV|FB_IAB|Instagram/i.test(ua)){var bp=document.querySelector('#and [data-play]'),alt=document.getElementById('altplay');
+    alt.href=bp.href;alt.hidden=false;
+    bp.href='intent://www.elhomedelarisa.com/#Intent;scheme=https;package=com.marrerobernalmedia.elhome;S.browser_fallback_url='+encodeURIComponent(bp.href)+';end';
+    document.getElementById('andh').textContent='Ábrela o bájala en tu Android'}
   document.getElementById(cual).hidden=false;
   document.getElementById('dir').textContent=corta;
   var b=document.getElementById('copiar');
