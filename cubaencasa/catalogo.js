@@ -173,6 +173,8 @@
       porK[c.k] = c;
       // Un estreno programado que todavía no sale no se mezcla con el catálogo: va solo a la fila «Próximos Estrenos».
       c.prox = [];
+      // Los tráilers en formato vertical (Shorts) no se muestran en ninguna parte (Eliam, 30-nov-2026).
+      if (c.cat === 'trailers') Object.keys(c.videos).forEach(function (id) { if (c.videos[id].vt) delete c.videos[id]; });
       Object.keys(c.videos).forEach(function (id) {
         var v = c.videos[id]; if (!v.p) return;
         var t = v.ps ? Date.parse(v.ps) : NaN;

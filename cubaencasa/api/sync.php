@@ -156,6 +156,24 @@ try {
         }
     }
 
+    // Tráilers: se marca cuál es vertical (un Short), para no mostrarlo en Cuba en Casa (Eliam, 30-nov-2026).
+    // YouTube no lo dice en sus datos; su ficha pública del video (oEmbed) sí: alto mayor que ancho = vertical. Se pregunta una sola vez por video.
+    if ($pick['cat'] === 'trailers') {
+        $fv = "$dir/verticales.json";
+        $vert = is_file($fv) ? (json_decode((string)@file_get_contents($fv), true) ?: []) : [];
+        $nuevos = 0;
+        foreach ($videos as $id => $v) {
+            if (!isset($vert[$id]) && $nuevos < 90) {
+                $nuevos++;
+                $r = @file_get_contents('https://www.youtube.com/oembed?format=json&url=' . rawurlencode('https://www.youtube.com/shorts/' . $id), false, stream_context_create(['http' => ['ignore_errors' => true, 'timeout' => 6]]));
+                $o = $r === false ? null : json_decode($r, true);
+                if (is_array($o) && !empty($o['width']) && !empty($o['height'])) $vert[$id] = $o['height'] > $o['width'] ? 1 : 0; // si no respondió, se reintenta en la próxima pasada
+            }
+            if (!empty($vert[$id])) $videos[$id]['vt'] = 1;
+        }
+        if ($nuevos) { @file_put_contents("$fv.tmp", json_encode($vert)); @rename("$fv.tmp", $fv); }
+    }
+
     $data = [
         'k' => $pick['k'], 'id' => $cid, 'cat' => $pick['cat'], 'sub' => $pick['sub'],
         'title' => $ch['snippet']['title'] ?? $pick['sub'],
