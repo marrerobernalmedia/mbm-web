@@ -14,10 +14,17 @@ public class MbmAvisosPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "iniciar", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "estado", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "pedir", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "etiqueta", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "etiqueta", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "pendiente", returnType: CAPPluginReturnPromise)
     ]
     private static let clave = "mbm_onesignal_app_id"
     private static var iniciado = false
+    // Video del aviso que la persona tocó (dato «v» que manda el servidor). La web lo pide con pendiente() al arrancar
+    // y, si la app ya estaba abierta, se le avisa al momento con window.mbmAvisoVideo('ID') (Eliam, 2-dic-2026).
+    // Las apps cuya web no define mbmAvisoVideo ni llama pendiente() siguen igual que antes.
+    fileprivate static var videoPendiente: String? = nil
+    fileprivate static weak var activo: MbmAvisosPlugin?
+    private static let clic = MbmAvisosClic()
 
     // Audio en el idioma de la app: el reproductor de YouTube lleva hl=en cuando la app está en inglés; dentro de su
     // marco se escoge la pista de audio en ese idioma si el video la tiene (igual que en la app de TV; Eliam, 18-nov-2026).
@@ -34,6 +41,7 @@ public class MbmAvisosPlugin: CAPPlugin, CAPBridgedPlugin {
     """#
 
     override public func load() {
+        MbmAvisosPlugin.activo = self
         DispatchQueue.main.async {
             guard let web = self.bridge?.webView else { return }
             web.configuration.userContentController.addUserScript(
@@ -49,6 +57,7 @@ public class MbmAvisosPlugin: CAPPlugin, CAPBridgedPlugin {
         MbmAvisosPlugin.iniciado = true
         DispatchQueue.main.async {
             OneSignal.initialize(id, withLaunchOptions: nil)
+            OneSignal.Notifications.addClickListener(MbmAvisosPlugin.clic)
         }
     }
 
@@ -83,12 +92,40 @@ public class MbmAvisosPlugin: CAPPlugin, CAPBridgedPlugin {
         }
     }
 
+    fileprivate func entrega() {
+        DispatchQueue.main.async {
+            guard let v = MbmAvisosPlugin.videoPendiente, let web = self.bridge?.webView else { return }
+            web.evaluateJavaScript("window.mbmAvisoVideo&&window.mbmAvisoVideo('\(v)')&&1") { r, _ in
+                if let n = r as? NSNumber, n.intValue == 1, MbmAvisosPlugin.videoPendiente == v { MbmAvisosPlugin.videoPendiente = nil }
+            }
+        }
+    }
+
+    @objc func pendiente(_ call: CAPPluginCall) {
+        DispatchQueue.main.async {
+            let v = MbmAvisosPlugin.videoPendiente ?? ""
+            MbmAvisosPlugin.videoPendiente = nil
+            call.resolve(["v": v])
+        }
+    }
+
     // Etiqueta en OneSignal (p. ej. grabacion_cuero_t1 = confirmada) para avisar solo a quienes reservaron
     @objc func etiqueta(_ call: CAPPluginCall) {
         guard let k = call.getString("clave"), let v = call.getString("valor") else { call.reject("Faltan datos"); return }
         DispatchQueue.main.async {
             if MbmAvisosPlugin.iniciado { OneSignal.User.addTag(key: k, value: v) }
             call.resolve()
+        }
+    }
+}
+
+final class MbmAvisosClic: NSObject, OSNotificationClickListener {
+    func onClick(event: OSNotificationClickEvent) {
+        guard let v = event.notification.additionalData?["v"] as? String,
+              v.range(of: "^[A-Za-z0-9_-]{6,20}$", options: .regularExpression) != nil else { return }
+        DispatchQueue.main.async {
+            MbmAvisosPlugin.videoPendiente = v
+            MbmAvisosPlugin.activo?.entrega()
         }
     }
 }

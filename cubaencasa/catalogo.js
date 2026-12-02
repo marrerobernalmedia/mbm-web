@@ -633,6 +633,7 @@
     fetch('/api/catalog.php?t=' + Date.now()).then(function (r) { return r.json(); }).then(function (j) {
       if (!j.channels || !j.channels.length) return;
       canales = j.channels; porK = {}; porLista = {}; porVideo = {}; porProx = {}; prepara();
+      if (pendV && (porVideo[pendV] || porProx[pendV])) { var pv = pendV; pendV = null; irAviso(pv); return; }
       if (window.APPDATA) { cargaComicos(window.APPDATA); cargaTemporadas(window.APPDATA); cargaShows(window.APPDATA); }
       var r = actual(); if (!r || /^cat=/.test(r)) { var y = arriba ? 0 : scrollY; arriba = false; ruta(); scrollTo(0, y); } // no interrumpe a quien está viendo un video
     }).catch(function () {});
@@ -650,9 +651,25 @@
   }
   document.addEventListener('visibilitychange', function () { if (document.hidden) sale(); else vuelve(); });
   document.addEventListener('pause', sale); document.addEventListener('resume', function () { setTimeout(vuelve, 300); });
+  // Tocar un aviso de video nuevo abre ese video (Eliam, 2-dic-2026). La app nativa llama window.mbmAvisoVideo('ID') si ya
+  // estaba abierta y, si arrancó por el aviso, la web le pide el video con MbmAvisos.pendiente() en cuanto tiene el catálogo.
+  // Si el video todavía no está en el catálogo (recién salido), se recarga primero.
+  var pendV = null, cargado = false;
+  function irAviso(v) { if (location.hash !== '#v=' + v) location.hash = 'v=' + v; else ruta(); scrollTo(0, 0); }
+  window.mbmAvisoVideo = function (v) {
+    if (!/^[A-Za-z0-9_-]{6,20}$/.test(v || '')) return false;
+    if (cargado && (porVideo[v] || porProx[v])) irAviso(v); else { pendV = v; if (cargado) recarga(); }
+    return true;
+  };
+  function avisoPendiente() {
+    if (pendV && (porVideo[pendV] || porProx[pendV])) { var v = pendV; pendV = null; irAviso(v); return; }
+    if (pendV) recarga(); // no estaba: se pide el catálogo otra vez (la sincronización de arriba lo pone al día)
+    var Av = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.MbmAvisos;
+    if (Av && Av.pendiente) Av.pendiente().then(function (r) { if (r && r.v) window.mbmAvisoVideo(r.v); }).catch(function () {});
+  }
   try { avisos(); } catch (e) {}
   fetch('/api/catalog.php').then(function (r) { return r.json(); }).then(function (j) {
-    canales = j.channels || []; prepara(); ruta();
+    canales = j.channels || []; prepara(); ruta(); cargado = true; avisoPendiente();
     var sc = document.createElement('script'); sc.src = HOME + 'data.js'; sc.async = true;
     sc.onload = function () { cargaComicos(window.APPDATA); cargaTemporadas(window.APPDATA); cargaShows(window.APPDATA); listo = true; var r = actual(); if (!r || /^(h=|cat=|l=lrecs-|l=show-)/.test(r)) ruta(); };
     sc.onerror = function () { listo = true; ruta(); };
