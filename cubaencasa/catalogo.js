@@ -514,7 +514,8 @@
   // YouTube, así que vender patrocinio en ella no choca con las reglas de YouTube. Para poner una marca, añádela a PATROCINIOS
   // ({ n: nombre, logo: '/img/patrocinios/archivo.png', url: 'https://…' }); sin marcas, el espacio se ofrece a los anunciantes.
   var PATROCINIOS = [
-    { n: 'Marrero Bernal & Asociados', logo: '/img/patrocinios/mba.svg', url: 'https://www.marrerobernal.com/', fondo: '#0f1b2d' } // cuando salga su app, el enlace va a la app (Eliam, 2-dic-2026)
+    { n: 'Marrero Bernal & Asociados', logo: '/img/patrocinios/mba.svg', url: 'https://www.marrerobernal.com/', fondo: '#0f1b2d' }, // cuando salga su app, el enlace va a la app (Eliam, 2-dic-2026)
+    { n: 'Industria 8 Bar-Restaurante', logo: '/img/patrocinios/industria8.png', url: 'https://www.facebook.com/share/1QeqBPeMkH/', fondo: '#ffffff' } // el local de las grabaciones; va a su Facebook
   ];
   // Una marca a la vez, rotando cada 5 segundos (Eliam, 2-dic-2026); tocarla abre su página. Con una sola marca no rota.
   function patrocinio() {
