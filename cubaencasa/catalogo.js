@@ -208,6 +208,17 @@
       if (c.k === 'larisa') c.cols.forEach(function (l) { if (ULTIMO.test(l.t)) l.xs.sort(function (a, b) { return a.v.d < b.v.d ? 1 : a.v.d > b.v.d ? -1 : 0; }); });
     });
   }
+  // Documentales de la Música Cubana (Eliam, 2-dic-2026): fila propia en Música y en el inicio. Toma la lista del canal
+  // cuyo nombre dice «Documental» y, mientras no exista o no esté al día, los videos de Cuba en Casa que lo dicen en el título.
+  var DOCU = /documental/i;
+  function documentales() {
+    var c = porK.cubaencasa; if (!c) return null;
+    var l = c.cols.filter(function (l) { return DOCU.test(l.t); })[0], v = {}, xs = [];
+    (l ? l.xs : []).concat(c.todos.filter(function (x) { return DOCU.test(x.v.t) && largo(x) && !enVivo(x); })).forEach(function (x) { if (!v[x.id]) { v[x.id] = 1; xs.push(x); } });
+    if (!xs.length) return null;
+    xs.sort(function (a, b) { return a.v.d < b.v.d ? 1 : a.v.d > b.v.d ? -1 : 0; }); // del más nuevo al más viejo
+    return fila('Documentales de la Música Cubana', xs.map(function (x) { return tarjeta(x); }), l ? dir('l=' + l.id) : dir('cat=musica'));
+  }
   function esShow(l) { return !/^\s*recta al pecho\s*[—-]/i.test(l.t) && l.xs.length > 1; } // los shows de Recta, sin las listas viejas «RECTA AL PECHO — …"
 
   function diaEstreno(t) {
@@ -405,6 +416,7 @@
       var xs = [].concat.apply([], red.filter(function (c) { return c.cat === p[0]; }).map(function (c) { return c.largos; })).sort(function (a, b) { return (b.v.n || 0) - (a.v.n || 0); });
       if (p[0] === 'chamaquitos') xs.sort(function (a, b) { return a.v.d < b.v.d ? 1 : a.v.d > b.v.d ? -1 : 0; }); // los infantiles, del más nuevo al más viejo
       if (xs.length) app.appendChild(fila(p[1], mas(xs, 20).map(function (x) { return tarjeta(x, { canal: 1 }); }), dir('cat=' + p[0])));
+      if (p[0] === 'musica') { var dm = documentales(); if (dm) app.appendChild(dm); }
     });
     var todos = [].concat.apply([], red.filter(function (c) { return c.cat === 'humor'; }).map(function (c) { return c.largos; }));
     var top = todos.slice().sort(function (a, b) { return (b.v.n || 0) - (a.v.n || 0); });
@@ -425,6 +437,7 @@
     if (top.length) app.appendChild(heroe(mas(top, 4).map(function (x) { return { x: x, eti: 'Lo Más Visto · ' + x.c.title }; })));
     if (cs.length > 1) { var m = el('div', 'marcas g'); cs.forEach(function (c) { m.appendChild(marca(c)); }); app.appendChild(m); }
     var ult = k === 'humor' && filaUltimo(); if (ult) app.appendChild(ult);
+    var dm = k === 'musica' && documentales(); if (dm) app.appendChild(dm);
     if (k === 'humor' && comicos.length) app.appendChild(fila('Los Cómicos', comicos.map(comicoTarjeta)));
     if (k === 'humor' && temporadas.length) app.appendChild(filaTemporadas());
     var comp = k === 'humor' && filaCompilatorios(); if (comp) app.appendChild(comp);
