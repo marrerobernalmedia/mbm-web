@@ -186,9 +186,13 @@ html.tv .nav .tique{display:none}
 .patro{margin:14px 0 18px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
 .patro small{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gris)}
 .patro-marcas{display:grid;width:100%;max-width:560px}
-.patro-marcas a{grid-area:1/1;display:flex;align-items:center;justify-content:center;border-radius:14px;padding:10px 16px;border:1px solid rgba(255,255,255,.12);background:#fff;opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s}
+.patro-marcas a{grid-area:1/1;display:flex;align-items:center;justify-content:space-between;gap:14px;text-decoration:none;border-radius:14px;padding:10px 16px;border:1px solid rgba(255,255,255,.12);background:#fff;opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s}
 .patro-marcas a.on{opacity:1;visibility:visible}
-.patro-marcas img{height:64px;max-width:100%;display:block}
+.patro-marcas img{height:64px;max-width:58%;object-fit:contain;object-position:left center;display:block;flex:0 1 auto;min-width:0}
+.patro-cta{display:flex;flex-direction:column;align-items:flex-end;gap:7px;text-align:right;flex:1 1 0;min-width:0}
+.patro-msg{font-size:13px;line-height:1.3;font-weight:600}
+.patro-bt{display:inline-block;font-size:14px;font-weight:800;padding:7px 14px;border-radius:999px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+@media (max-width:420px){.patro-marcas img{height:48px}.patro-msg{font-size:12px}.patro-bt{font-size:13px;padding:6px 12px}}
 .patro-pts{display:flex;gap:6px;justify-content:center}.patro-pts button{width:7px;height:7px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.3);cursor:pointer}.patro-pts button.on{background:var(--ambar);width:18px;border-radius:4px}
 .entradas .en-rec{display:none}
 body:has(.entradas) .pie{margin-top:28px}

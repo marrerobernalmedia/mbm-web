@@ -514,8 +514,8 @@
   // YouTube, así que vender patrocinio en ella no choca con las reglas de YouTube. Para poner una marca, añádela a PATROCINIOS
   // ({ n: nombre, logo: '/img/patrocinios/archivo.png', url: 'https://…' }); sin marcas, el espacio se ofrece a los anunciantes.
   var PATROCINIOS = [
-    { n: 'Marrero Bernal & Asociados', logo: '/img/patrocinios/mba.svg', url: 'https://www.marrerobernal.com/', fondo: '#0f1b2d' }, // cuando salga su app, el enlace va a la app (Eliam, 2-dic-2026)
-    { n: 'Industria 8 Bar-Restaurante', logo: '/img/patrocinios/industria8.png?v=2', url: 'https://www.facebook.com/share/1QeqBPeMkH/', fondo: '#ffffff' } // el local de las grabaciones; va a su Facebook
+    { n: 'Marrero Bernal & Asociados', logo: '/img/patrocinios/mba.svg', url: 'https://www.marrerobernal.com/', fondo: '#0f1b2d', tx: '#ffffff', msg: 'Seguros, taxes, inmigración y más', cta: 'Conócenos', bt: '#E8AE3C', btx: '#120C09' }, // cuando salga su app, el enlace va a la app (Eliam, 2-dic-2026)
+    { n: 'Industria 8 Bar-Restaurante', logo: '/img/patrocinios/industria8.png?v=2', url: 'https://www.facebook.com/share/1QeqBPeMkH/', fondo: '#ffffff', tx: '#0e224c', msg: '¡Ven donde grabamos el show!', cta: 'Visítalos', bt: '#c8183a', btx: '#ffffff' } // el local de las grabaciones; va a su Facebook
   ];
   // Una marca a la vez, rotando cada 5 segundos (Eliam, 2-dic-2026); tocarla abre su página. Con una sola marca no rota.
   function patrocinio() {
@@ -525,7 +525,14 @@
     var r = el('div', 'patro-marcas'), pts = el('div', 'patro-pts'), as = [], ps = [], k = 0;
     PATROCINIOS.forEach(function (m, n) {
       var a = el('a', n ? null : 'on'); a.href = m.url; a.target = '_blank'; a.rel = 'noopener sponsored'; a.setAttribute('aria-label', m.n); if (m.fondo) a.style.background = m.fondo;
-      var i = new Image(); i.src = m.logo; i.alt = m.n; a.appendChild(i); r.appendChild(a); as.push(a);
+      var i = new Image(); i.src = m.logo; i.alt = m.n; a.appendChild(i);
+      if (m.cta) { // a la derecha, el llamado a tocar (Eliam, 2-dic-2026): que se vea que es un botón que lleva al negocio
+        var dd = el('span', 'patro-cta'); if (m.tx) dd.style.color = m.tx;
+        if (m.msg) dd.appendChild(el('span', 'patro-msg', m.msg));
+        var bt = el('span', 'patro-bt', m.cta + ' ›'); if (m.bt) bt.style.background = m.bt; if (m.btx) bt.style.color = m.btx; dd.appendChild(bt);
+        a.appendChild(dd);
+      }
+      r.appendChild(a); as.push(a);
       var d = el('button', n ? null : 'on'); d.type = 'button'; d.setAttribute('aria-label', m.n); d.addEventListener('click', function () { ve(n); }); pts.appendChild(d); ps.push(d);
     });
     function ve(n) { as[k].classList.remove('on'); ps[k].classList.remove('on'); k = n; as[k].classList.add('on'); ps[k].classList.add('on'); }
