@@ -13,6 +13,19 @@
     fuera = 0;
   });
 })();
+// Aviso tocado → el capítulo se abre dentro de la app (Eliam, 2-dic-2026). En Android y en el navegador el aviso trae
+// ?v=ID en la dirección; en el iPhone el plugin MbmAvisos lo entrega con window.mbmAvisoVideo o con pendiente().
+(() => {
+  const ok = v => /^[\w-]{11}$/.test(v || "");
+  const abre = v => { let n = 0; const t = setInterval(() => { if (window.MBP && window.MBP.open) { clearInterval(t); window.MBP.open(v); } else if (++n > 50) clearInterval(t); }, 200); };
+  window.mbmAvisoVideo = v => { if (!ok(v)) return false; abre(v); return true; };
+  try {
+    const q = new URLSearchParams(location.search), v = q.get("v");
+    if (ok(v)) { q.delete("v"); history.replaceState(history.state, "", location.pathname + (q.toString() ? "?" + q : "") + location.hash); window.addEventListener("load", () => abre(v)); }
+  } catch (e) {}
+  const C = window.Capacitor, Av = C && C.Plugins && C.Plugins.MbmAvisos;
+  if (Av && Av.pendiente) window.addEventListener("load", () => Av.pendiente().then(r => { if (r && ok(r.v)) abre(r.v); }).catch(() => {}));
+})();
 (() => {
   const C = window.Capacitor;
   if (!C || !C.isNativePlatform || !C.isNativePlatform()) return;

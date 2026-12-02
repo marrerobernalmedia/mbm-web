@@ -40,8 +40,16 @@ function mandar($appId, $key, $titulo, $texto, $url, $imagen, $tituloEn = '', $t
     'included_segments' => ['Total Subscriptions'],
     'headings' => ['en' => ($tituloEn ?: $titulo), 'es' => $titulo],
     'contents' => ['en' => ($textoEn ?: $texto), 'es' => $texto],   // el idioma lo elige cada suscriptor en la app (ES/EN)
-    'url' => $url,
   ];
+  // Aviso de un video de YouTube: abre el capítulo DENTRO de la app (Eliam, 2-dic-2026). En el iPhone la app recibe el
+  // video en «data» (plugin MbmAvisos); en Android y en el navegador el aviso abre la página con ?v=ID y el reproductor
+  // propio lo arranca. Cualquier otro enlace se abre como antes.
+  if (preg_match('~^https?://(?:www\.|m\.)?(?:youtu\.be/|youtube\.com/(?:watch\?(?:[^#]*&)?v=|shorts/|live/))([\w-]{11})~', $url, $m)) {
+    $cuerpo['data'] = ['v' => $m[1]];
+    $cuerpo['web_url'] = 'https://marrerobernalmedia.com/recta/?v=' . $m[1];
+  } elseif ($url !== '') {
+    $cuerpo['url'] = $url;
+  }
   if ($imagen) $cuerpo['chrome_web_image'] = $imagen;
   $ch = curl_init('https://api.onesignal.com/notifications?c=push');
   curl_setopt_array($ch, [
