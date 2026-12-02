@@ -185,8 +185,10 @@ html.tv .nav .tique{display:none}
 
 .patro{margin:14px 0 18px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
 .patro small{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gris)}
-.patro-marcas{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;width:100%}
-.patro-marcas a{display:flex;align-items:center;justify-content:center;flex:1 1 280px;max-width:560px;border-radius:14px;padding:10px 16px;border:1px solid rgba(255,255,255,.12)}
+.patro-marcas{display:grid;width:100%;max-width:560px}
+.patro-marcas a{grid-area:1/1;display:flex;align-items:center;justify-content:center;border-radius:14px;padding:10px 16px;border:1px solid rgba(255,255,255,.12);background:#fff;opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s}
+.patro-marcas a.on{opacity:1;visibility:visible}
 .patro-marcas img{height:64px;max-width:100%;display:block}
+.patro-pts{display:flex;gap:6px;justify-content:center}.patro-pts button{width:7px;height:7px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.3);cursor:pointer}.patro-pts button.on{background:var(--ambar);width:18px;border-radius:4px}
 .entradas .en-rec{display:none}
 body:has(.entradas) .pie{margin-top:28px}

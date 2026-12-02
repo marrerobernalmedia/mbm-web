@@ -516,16 +516,23 @@
   var PATROCINIOS = [
     { n: 'Marrero Bernal & Asociados', logo: '/img/patrocinios/mba.svg', url: 'https://www.marrerobernal.com/', fondo: '#0f1b2d' } // cuando salga su app, el enlace va a la app (Eliam, 2-dic-2026)
   ];
+  // Una marca a la vez, rotando cada 5 segundos (Eliam, 2-dic-2026); tocarla abre su página. Con una sola marca no rota.
   function patrocinio() {
     var g = el('div', 'g');
     if (!PATROCINIOS.length) return g;
     var b = el('div', 'patro'); g.appendChild(b); b.appendChild(el('small', null, 'Patrocinado por'));
-    var r = el('div', 'patro-marcas');
-    PATROCINIOS.forEach(function (m) {
-      var a = el('a'); a.href = m.url; a.target = '_blank'; a.rel = 'noopener sponsored'; a.setAttribute('aria-label', m.n); if (m.fondo) a.style.background = m.fondo;
-      var i = new Image(); i.src = m.logo; i.alt = m.n; a.appendChild(i); r.appendChild(a);
+    var r = el('div', 'patro-marcas'), pts = el('div', 'patro-pts'), as = [], ps = [], k = 0;
+    PATROCINIOS.forEach(function (m, n) {
+      var a = el('a', n ? null : 'on'); a.href = m.url; a.target = '_blank'; a.rel = 'noopener sponsored'; a.setAttribute('aria-label', m.n); if (m.fondo) a.style.background = m.fondo;
+      var i = new Image(); i.src = m.logo; i.alt = m.n; a.appendChild(i); r.appendChild(a); as.push(a);
+      var d = el('button', n ? null : 'on'); d.type = 'button'; d.setAttribute('aria-label', m.n); d.addEventListener('click', function () { ve(n); }); pts.appendChild(d); ps.push(d);
     });
+    function ve(n) { as[k].classList.remove('on'); ps[k].classList.remove('on'); k = n; as[k].classList.add('on'); ps[k].classList.add('on'); }
     b.appendChild(r);
+    if (as.length > 1) {
+      b.appendChild(pts);
+      var t = setInterval(function () { if (!document.contains(b)) return clearInterval(t); if (!document.hidden) ve((k + 1) % as.length); }, 5000);
+    }
     return g;
   }
   // Entradas gratis a las grabaciones: la misma pieza y la misma lista de reservas de El Home (elhome/entradas.js); se reservan solo dentro de la app.
