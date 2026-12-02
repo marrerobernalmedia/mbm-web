@@ -52,6 +52,16 @@ public class MbmAvisosPlugin: CAPPlugin, CAPBridgedPlugin {
         }
     }
 
+    // Arranque temprano desde el AppDelegate (didFinishLaunching): si OneSignal arranca recién al cargar la web, el toque
+    // que abrió la app desde cerrada se pierde y la app queda en el inicio (prueba de Eliam, 2-dic-2026).
+    static func temprano(_ opciones: [UIApplication.LaunchOptionsKey: Any]?) {
+        if iniciado { return }
+        guard let id = UserDefaults.standard.string(forKey: clave), !id.isEmpty else { return }
+        iniciado = true
+        OneSignal.initialize(id, withLaunchOptions: opciones)
+        OneSignal.Notifications.addClickListener(clic)
+    }
+
     private func arrancar(_ id: String) {
         if MbmAvisosPlugin.iniciado { return }
         MbmAvisosPlugin.iniciado = true
@@ -127,5 +137,13 @@ final class MbmAvisosClic: NSObject, OSNotificationClickListener {
             MbmAvisosPlugin.videoPendiente = v
             MbmAvisosPlugin.activo?.entrega()
         }
+    }
+}
+
+// El AppDelegate la llama por su nombre (sin importar el módulo): MbmAvisosArranque.arrancar(launchOptions).
+@objc(MbmAvisosArranque)
+public final class MbmAvisosArranque: NSObject {
+    @objc public static func arrancar(_ opciones: NSDictionary?) {
+        MbmAvisosPlugin.temprano(opciones as? [UIApplication.LaunchOptionsKey: Any])
     }
 }

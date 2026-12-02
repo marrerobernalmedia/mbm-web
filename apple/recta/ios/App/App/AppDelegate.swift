@@ -7,7 +7,10 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     var window: UIWindow?
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        // Override point for customization after application launch.
+        // Avisos: OneSignal arranca aquí para no perder el toque que abre la app desde cerrada (plugin MbmAvisos).
+        if let c = NSClassFromString("MbmAvisosArranque") as? NSObject.Type {
+            _ = (c as AnyObject).perform(NSSelectorFromString("arrancar:"), with: launchOptions as NSDictionary?)
+        }
         return true
     }
 
