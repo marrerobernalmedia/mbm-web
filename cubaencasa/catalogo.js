@@ -515,7 +515,7 @@
   // ({ n: nombre, logo: '/img/patrocinios/archivo.png', url: 'https://…' }); sin marcas, el espacio se ofrece a los anunciantes.
   var PATROCINIOS = [
     { n: 'Marrero Bernal & Asociados', logo: '/img/patrocinios/mba.svg', url: 'https://www.marrerobernal.com/', fondo: '#0f1b2d', tx: '#ffffff', msg: 'Seguros, taxes, inmigración y más', cta: 'Conócenos', bt: '#E8AE3C', btx: '#120C09' }, // cuando salga su app, el enlace va a la app (Eliam, 2-dic-2026)
-    { n: 'Industria 8 Bar-Restaurante', logo: '/img/patrocinios/industria8.png?v=2', url: 'https://www.facebook.com/share/1QeqBPeMkH/', fondo: '#ffffff', tx: '#0e224c', msg: '¡Ven donde grabamos el show!', cta: 'Visítalos', bt: '#c8183a', btx: '#ffffff' } // el local de las grabaciones; va a su Facebook
+    { n: 'Industria 8 Bar-Restaurante', logo: '/img/patrocinios/industria8.png?v=2', url: 'https://www.facebook.com/share/1QeqBPeMkH/', fondo: '#ffffff', tx: '#0e224c', msg: '¡Ven donde grabamos el show!', cta: 'Visítanos', bt: '#c8183a', btx: '#ffffff' } // el local de las grabaciones; va a su Facebook
   ];
   // Una marca a la vez, rotando cada 5 segundos (Eliam, 2-dic-2026); tocarla abre su página. Con una sola marca no rota.
   function patrocinio() {
