@@ -1,5 +1,18 @@
 // Puente con la app de iPhone/iPad (Capacitor). En el navegador y en la app de Android no hace nada.
 // Mismo archivo en elhome/nativo.js y recta/nativo.js: si cambias uno, copia el otro.
+// Al volver a la app después de un rato (por ejemplo, tocando un aviso), la página se recarga para traer lo nuevo:
+// antes se quedaba con lo que tenía y no se veía el estreno (Eliam, 2-dic-2026). Solo en la app instalada (iPhone o
+// Android) y nunca si hay un video abierto.
+(() => {
+  const C = window.Capacitor, app = (C && C.isNativePlatform && C.isNativePlatform()) || window.matchMedia("(display-mode: standalone)").matches;
+  if (!app) return;
+  let fuera = 0;
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) { fuera = Date.now(); return; }
+    if (fuera && Date.now() - fuera > 10 * 60 * 1000 && !document.querySelector(".mbp-vid iframe, iframe[src*='youtube']")) location.reload();
+    fuera = 0;
+  });
+})();
 (() => {
   const C = window.Capacitor;
   if (!C || !C.isNativePlatform || !C.isNativePlatform()) return;
