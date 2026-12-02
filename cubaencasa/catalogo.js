@@ -516,7 +516,7 @@
   var PATROCINIOS = [
     { n: 'Marrero Bernal & Asociados', logo: '/img/patrocinios/mba.svg', url: 'https://www.marrerobernal.com/', fondo: '#0f1b2d', tx: '#ffffff', msg: 'Seguros, taxes, inmigración y más', cta: 'Conócenos', bt: '#E8AE3C', btx: '#120C09' }, // cuando salga su app, el enlace va a la app (Eliam, 2-dic-2026)
     { n: 'Industria 8 Bar-Restaurante', logo: '/img/patrocinios/industria8.png?v=2', url: 'https://www.facebook.com/share/1QeqBPeMkH/', fondo: '#ffffff', tx: '#0e224c', msg: '¡Ven donde grabamos el show!', cta: 'Visítanos', bt: '#c8183a', btx: '#ffffff' },
-    { n: 'La Ventana Indiscreta', logo: '/img/patrocinios/ventana.png', url: 'https://wa.me/5350970118?text=Hola%2C%20los%20vi%20en%20Cuba%20en%20Casa', fondo: '#ffffff', tx: '#141414', msg: 'Toldos, pladur, cerámica y más', cta: 'Escríbenos', bt: '#25D366', btx: '#ffffff' }, // sin página: el botón abre su WhatsApp (Eliam, 2-dic-2026)
+    { n: 'La Ventana Indiscreta', logo: '/img/patrocinios/ventana.png?v=2', url: 'https://wa.me/5350970118?text=Hola%2C%20los%20vi%20en%20Cuba%20en%20Casa', fondo: '#ffffff', tx: '#141414', msg: '¡Para toda Cuba!', cta: 'Escríbenos', bt: '#25D366', btx: '#ffffff' }, // sin página: el botón abre su WhatsApp (Eliam, 2-dic-2026)
     { n: 'Seba Envíos', logo: '/img/patrocinios/seba.png?v=2', url: 'https://wa.me/17862222999?text=Hola%2C%20los%20vi%20en%20Cuba%20en%20Casa', fondo: '#ffffff', tx: '#163084', msg: 'Mensajería Express a Cuba: De un día para otro.', cta: 'Escríbenos', bt: '#25D366', btx: '#ffffff' } // se anuncia la mensajería, no las remesas (Eliam, 2-dic-2026) // el local de las grabaciones; va a su Facebook
   ];
   // Una marca a la vez, rotando cada 5 segundos (Eliam, 2-dic-2026); tocarla abre su página. Con una sola marca no rota.
@@ -541,7 +541,17 @@
     b.appendChild(r);
     if (as.length > 1) {
       b.appendChild(pts);
-      var t = setInterval(function () { if (!document.contains(b)) return clearInterval(t); if (!document.hidden) ve((k + 1) % as.length); }, 5000);
+      var t, gira = function () { clearInterval(t); t = setInterval(function () { if (!document.contains(b)) return clearInterval(t); if (!document.hidden) ve((k + 1) % as.length); }, 5000); };
+      gira();
+      // deslizar con el dedo para pasar de marca (Eliam, 2-dic-2026); un deslizamiento no cuenta como toque al enlace
+      var x0 = null, y0 = 0, movio = false;
+      r.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; movio = false; }, { passive: true });
+      r.addEventListener('touchend', function (e) {
+        if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+        if (Math.abs(dx) > 35 && Math.abs(dx) > Math.abs(dy)) { movio = true; ve((k + (dx < 0 ? 1 : as.length - 1)) % as.length); gira(); }
+      });
+      r.addEventListener('click', function (e) { if (movio) { e.preventDefault(); movio = false; } }, true);
+      pts.addEventListener('click', gira);
     }
     return g;
   }
