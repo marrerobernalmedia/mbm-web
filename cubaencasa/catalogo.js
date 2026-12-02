@@ -202,6 +202,12 @@
       }).filter(function (l) { var k = l.t + '|' + l.xs.length; if (!l.xs.length || visto[k]) return false; visto[k] = 1; return true; })
         .sort(function (a, b) { return b.n - a.n; });
       c.cols.forEach(function (l) { porLista[l.id] = l; });
+      // Los documentales van solo en su fila «Documentales de la Música Cubana», no entre las canciones (Eliam, 2-dic-2026).
+      if (c.cat === 'musica') {
+        var dz = {}; c.cols.forEach(function (l) { if (/documental/i.test(l.t)) l.xs.forEach(function (x) { dz[x.id] = 1; }); });
+        c.largos = c.largos.filter(function (x) { return !dz[x.id] && !/documental/i.test(x.v.t); });
+        c.cols.forEach(function (l) { if (!/documental/i.test(l.t)) l.xs = l.xs.filter(function (x) { return !dz[x.id] && !/documental/i.test(x.v.t); }); });
+      }
       if (c.cat === 'deportes') c.cols.forEach(function (l) { if (esShow(l)) pagina(l, slug(titulo(corto(l.t)))); });
       if (c.k === 'larisa') c.cols.forEach(function (l) { if (/^\s*lo mejor del humor/i.test(l.t)) pagina(l, 'lo-mejor-del-humor-hecho-en-cuba'); });
       // «Lo Último en Comedia Cubana» va del más nuevo al más viejo, no por vistas (Eliam, 1-dic-2026).
