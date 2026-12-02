@@ -628,14 +628,28 @@
       if (hubo || (j && j.ok && j.k)) recarga();
     }).catch(function () { if (hubo) recarga(); });
   }
+  var arriba = false;
   function recarga() {
     fetch('/api/catalog.php?t=' + Date.now()).then(function (r) { return r.json(); }).then(function (j) {
       if (!j.channels || !j.channels.length) return;
       canales = j.channels; porK = {}; porLista = {}; porVideo = {}; porProx = {}; prepara();
       if (window.APPDATA) { cargaComicos(window.APPDATA); cargaTemporadas(window.APPDATA); cargaShows(window.APPDATA); }
-      var r = actual(); if (!r || /^cat=/.test(r)) { var y = scrollY; ruta(); scrollTo(0, y); } // no interrumpe a quien está viendo un video
+      var r = actual(); if (!r || /^cat=/.test(r)) { var y = arriba ? 0 : scrollY; arriba = false; ruta(); scrollTo(0, y); } // no interrumpe a quien está viendo un video
     }).catch(function () {});
   }
+  // Al volver a la app (por ejemplo, tocando un aviso de video nuevo) el catálogo se pone al día solo: antes había que cerrar
+  // la app y abrirla otra vez para ver el estreno (Eliam, 2-dic-2026). Si estuvo fuera un rato y está en el inicio o en una
+  // sección, sube arriba para que el estreno sea lo primero que se ve. Capacitor avisa con «pause»/«resume»; el navegador, con visibilitychange.
+  var fuera = 0, volvio = 0;
+  function sale() { if (!fuera) fuera = Date.now(); }
+  function vuelve() {
+    if (!fuera || Date.now() - volvio < 2000) return;
+    var t = Date.now() - fuera; fuera = 0; volvio = Date.now();
+    if (t < 30000) return;
+    arriba = t >= 120000; recarga(); refresca(0, false);
+  }
+  document.addEventListener('visibilitychange', function () { if (document.hidden) sale(); else vuelve(); });
+  document.addEventListener('pause', sale); document.addEventListener('resume', function () { setTimeout(vuelve, 300); });
   try { avisos(); } catch (e) {}
   fetch('/api/catalog.php').then(function (r) { return r.json(); }).then(function (j) {
     canales = j.channels || []; prepara(); ruta();
