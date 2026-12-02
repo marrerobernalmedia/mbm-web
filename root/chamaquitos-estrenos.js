@@ -20,6 +20,7 @@ window.APPDATA = {
     "UVACM0Uur9A": { f: "2026-11-26", t: "Hormiguita retozona" },
     "N2i_NkOuYQw": { f: "2026-11-27", t: "Vinagrito" },
     "5OqtfQ7pt_0": { f: "2026-11-27", t: "Di por qué" },
-    "Bszw9-MqSDY": { f: "2026-11-28", t: "La marcha de las letras" }
+    "Bszw9-MqSDY": { f: "2026-11-28", t: "La marcha de las letras" },
+    "NwcD0HOcQs8": { f: "2026-12-01", t: "La protesta infantil" }
   }
 };
