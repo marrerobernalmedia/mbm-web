@@ -139,7 +139,7 @@ html.tv .franja{display:none}
 
 /* Entradas a las grabaciones: la pieza es la de El Home (entradas.js); aquí van sus colores y su hoja con la piel de Cuba en Casa */
 .entradas,#enRoot,.en-aviso{--bg2:var(--panel);--card:#241913;--line:rgba(255,255,255,.14);--fg:var(--crema);--mute:var(--gris);--lime:var(--ambar);--bulb:var(--ambar);--door:var(--vino)}
-.entradas{padding-bottom:40px}.entradas a{color:var(--ambar)}
+.entradas{padding-bottom:0}.entradas a{color:var(--ambar)}
 #enRoot .scrim{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:80}
 #enRoot .sheet{position:fixed;left:0;right:0;bottom:0;z-index:81;background:var(--panel);color:var(--crema);border-top:1px solid var(--line);border-radius:20px 20px 0 0;max-width:600px;margin:0 auto;padding:18px max(16px,env(safe-area-inset-left,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-right,0px));max-height:92vh;overflow:auto}
 #enRoot .sheet h3{font-size:20px;font-weight:700;margin:0 0 6px}
@@ -183,9 +183,10 @@ html.tv .nav .tique{display:none}
 @media(max-width:380px){.nav{column-gap:9px}.nav .camp{width:32px;height:32px}.nav .camp svg{width:19px;height:19px}.nav .sig{gap:6px}.nav .tique{padding:0 11px;font-size:11.5px;letter-spacing:.04em}}
 @media(max-width:340px){.nav{column-gap:7px}.nav .camp{width:27px;height:27px}.nav .camp svg{width:16px;height:16px}.nav .logo img{height:28px}.nav .tique{padding:0 10px;font-size:10.5px;letter-spacing:.02em;height:28px}.nav .sig{gap:4px}.nav .sig a{width:24px;height:24px}.nav .sig a svg{width:14px;height:14px}}
 
-.patro{margin:4px 0 18px;border:1px solid rgba(232,174,60,.45);border-radius:16px;background:linear-gradient(135deg,#241913,#1E1510);padding:16px 18px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.patro{margin:14px 0 18px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
 .patro small{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gris)}
-.patro b{font-size:20px;color:var(--ambar)}
-.patro span{font-size:14px;color:var(--crema);line-height:1.45;max-width:520px}
-.patro .patro-mail{font-size:13px;color:var(--gris)}.patro .patro-mail a{color:var(--ambar);font-weight:600;text-decoration:none;user-select:all;-webkit-user-select:all}
-.patro-marcas{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;align-items:center}.patro-marcas img{max-height:56px;max-width:160px;display:block}
+.patro-marcas{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;width:100%}
+.patro-marcas a{display:flex;align-items:center;justify-content:center;flex:1 1 280px;max-width:560px;border-radius:14px;padding:10px 16px;border:1px solid rgba(255,255,255,.12)}
+.patro-marcas img{height:64px;max-width:100%;display:block}
+.entradas .en-rec{display:none}
+body:has(.entradas) .pie{margin-top:28px}
