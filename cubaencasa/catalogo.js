@@ -545,7 +545,7 @@
   }
   // Entradas gratis a las grabaciones: la misma pieza y la misma lista de reservas de El Home (elhome/entradas.js); se reservan solo dentro de la app.
   function entradas() {
-    var cab = el('div', 'cab g'), d = el('div'); d.appendChild(el('small', null, 'Grabaciones con público · La Habana')); d.appendChild(el('h1', null, 'Entradas Gratis')); cab.appendChild(d); app.appendChild(cab);
+    var cab = el('div', 'cab g'), d = el('div'); d.appendChild(el('small', null, 'Grabaciones')); d.appendChild(el('h1', null, 'Entradas Gratis')); cab.appendChild(d); app.appendChild(cab);
     app.appendChild(patrocinio());
     var w = el('div', 'g entradas'); app.appendChild(w);
     function pon() { if (!document.contains(w)) return; w.innerHTML = window.ENTRADAS.seccion(); window.ENTRADAS.pintar(); }
