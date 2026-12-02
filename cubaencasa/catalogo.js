@@ -510,9 +510,28 @@
   }
 
   // Reproductor en la misma página: sin ventana emergente y con reproducción automática.
+  // Banner «Patrocinado por» de la página de entradas (Eliam, 2-dic-2026). Solo aquí: es la única página sin contenido de
+  // YouTube, así que vender patrocinio en ella no choca con las reglas de YouTube. Para poner una marca, añádela a PATROCINIOS
+  // ({ n: nombre, logo: '/img/patrocinios/archivo.png', url: 'https://…' }); sin marcas, el espacio se ofrece a los anunciantes.
+  var PATROCINIOS = [];
+  function patrocinio() {
+    var g = el('div', 'g'), b = el('div', 'patro'), t = el('small', null, 'Patrocinado por'); g.appendChild(b); b.appendChild(t);
+    if (PATROCINIOS.length) {
+      var r = el('div', 'patro-marcas');
+      PATROCINIOS.forEach(function (m) { var a = el('a'); a.href = m.url || '#'; a.target = '_blank'; a.rel = 'noopener sponsored'; var i = new Image(); i.src = m.logo; i.alt = m.n; a.appendChild(i); r.appendChild(a); });
+      b.appendChild(r);
+    } else {
+      b.classList.add('libre');
+      b.appendChild(el('b', null, 'Tu marca aquí'));
+      b.appendChild(el('span', null, 'Patrocina las grabaciones de humor cubano con público en La Habana y llega a toda la comunidad de Cuba en Casa.'));
+      var c = el('span', 'patro-mail'); c.appendChild(document.createTextNode('Escríbenos: ')); var a = el('a', null, 'info@marrerobernalmedia.com'); a.href = 'mailto:info@marrerobernalmedia.com?subject=Patrocinio%20Cuba%20en%20Casa'; c.appendChild(a); b.appendChild(c);
+    }
+    return g;
+  }
   // Entradas gratis a las grabaciones: la misma pieza y la misma lista de reservas de El Home (elhome/entradas.js); se reservan solo dentro de la app.
   function entradas() {
     var cab = el('div', 'cab g'), d = el('div'); d.appendChild(el('small', null, 'Grabaciones con público · La Habana')); d.appendChild(el('h1', null, 'Entradas Gratis')); cab.appendChild(d); app.appendChild(cab);
+    app.appendChild(patrocinio());
     var w = el('div', 'g entradas'); app.appendChild(w);
     function pon() { if (!document.contains(w)) return; w.innerHTML = window.ENTRADAS.seccion(); window.ENTRADAS.pintar(); }
     if (window.ENTRADAS) return pon();
