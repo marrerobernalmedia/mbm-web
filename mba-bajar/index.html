@@ -28,7 +28,7 @@ h1{font:700 clamp(30px,8.5vw,42px)/1.08 Fraunces,Georgia,serif;margin:26px 0 8px
 .lead{color:var(--mut);font-size:17px;margin:0 0 20px}
 .caja{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:14px}
 .caja h2{font:700 19px/1.2 Fraunces,Georgia,serif;margin:0 0 12px}
-.play{display:block;text-align:center}
+.play{display:block;text-align:center}.play+.play{margin-top:10px}
 .play img{height:64px;width:auto;max-width:100%}
 .nota{font-size:13.5px;color:var(--mut);margin:10px 0 0;text-align:center}
 ol{margin:0;padding:0;list-style:none;counter-reset:p}
@@ -55,26 +55,19 @@ footer{border-top:1px solid var(--line);margin-top:8px;padding-block:18px calc(2
   </section>
 
   <section class="caja" id="ios" hidden>
-    <h2 data-es="Ponla en tu iPhone" data-en="Put it on your iPhone">Ponla en tu iPhone</h2>
-    <ol>
-      <li><div data-es="Toca el botón de abajo para abrir la app." data-en="Tap the button below to open the app.">Toca el botón de abajo para abrir la app.</div></li>
-      <li><div data-es="Arriba a la derecha, toca «Instalar» y sigue los tres pasos." data-en="At the top right, tap “Install” and follow the three steps.">Arriba a la derecha, toca «Instalar» y sigue los tres pasos.</div></li>
-    </ol>
-    <a class="btn" href="/app/" data-es="Abrir la app" data-en="Open the app">Abrir la app</a>
-    <p class="nota" data-es="Próximamente en la tienda de Apple." data-en="Coming soon to the App Store.">Próximamente en la tienda de Apple.</p>
+    <h2 data-es="Bájala en tu iPhone" data-en="Get it on your iPhone">Bájala en tu iPhone</h2>
+    <a class="play" data-as target="_blank" rel="noopener" href="https://apps.apple.com/app/marrero-bernal/id6836433486"><img data-asb src="app-store.svg" alt="Descárgala en el App Store" width="196" height="58"></a>
   </section>
 
   <section class="caja" id="iosapp" hidden>
-    <h2 data-es="Ábrela en Safari" data-en="Open it in Safari">Ábrela en Safari</h2>
-    <p style="margin:0 0 4px;font-size:15.5px" data-es="Estás viendo esto dentro de otra app. Para ponerla en tu iPhone, copia la dirección y ábrela en Safari." data-en="You are viewing this inside another app. To put it on your iPhone, copy the address and open it in Safari.">Estás viendo esto dentro de otra app. Para ponerla en tu iPhone, copia la dirección y ábrela en Safari.</p>
-    <button class="btn" id="copiar" type="button" data-es="Copiar la dirección" data-en="Copy the address">Copiar la dirección</button>
-    <p class="nota" style="user-select:all;-webkit-user-select:all">marrerobernal.com/download</p>
+    <h2 data-es="Bájala en tu iPhone" data-en="Get it on your iPhone">Bájala en tu iPhone</h2>
+    <a class="play" data-as target="_blank" rel="noopener" href="https://apps.apple.com/app/marrero-bernal/id6836433486"><img data-asb src="app-store.svg" alt="Descárgala en el App Store" width="196" height="58"></a>
   </section>
 
   <section class="caja" id="pc" hidden>
-    <h2 data-es="Bájala en tu Android" data-en="Get it on your Android">Bájala en tu Android</h2>
+    <h2 data-es="Bájala en tu teléfono" data-en="Get it on your phone">Bájala en tu teléfono</h2>
+    <a class="play" data-as target="_blank" rel="noopener" href="https://apps.apple.com/app/marrero-bernal/id6836433486"><img data-asb src="app-store.svg" alt="Descárgala en el App Store" width="196" height="58"></a>
     <a class="play" data-play target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.marrerobernal.app"><img data-badge src="/app/google-play.png" alt="Disponible en Google Play" width="216" height="64"></a>
-    <p class="nota" data-es="¿Tienes iPhone? Abre marrerobernal.com/download en Safari desde tu teléfono. Próximamente en la tienda de Apple." data-en="On iPhone? Open marrerobernal.com/download in Safari on your phone. Coming soon to the App Store.">¿Tienes iPhone? Abre marrerobernal.com/download en Safari desde tu teléfono. Próximamente en la tienda de Apple.</p>
   </section>
 
   <ul class="por">
@@ -94,16 +87,14 @@ footer{border-top:1px solid var(--line);margin-top:8px;padding-block:18px calc(2
   var en=q.get('lang')?q.get('lang')==='en':!/^es/i.test(navigator.language||'es');
   if(en){document.documentElement.lang='en';document.title='Get the Marrero Bernal app';
     [].forEach.call(document.querySelectorAll('[data-en]'),function(e){e.innerHTML=e.getAttribute('data-en')});
-    [].forEach.call(document.querySelectorAll('[data-badge]'),function(i){i.src='/app/google-play-en.png';i.alt='Get it on Google Play'})}
+    [].forEach.call(document.querySelectorAll('[data-badge]'),function(i){i.src='/app/google-play-en.png';i.alt='Get it on Google Play'});
+    [].forEach.call(document.querySelectorAll('[data-asb]'),function(i){i.src='app-store-en.svg';i.alt='Download on the App Store'})}
   // De dónde vino la visita (?de=whatsapp, ?de=facebook…): Google Play lo muestra en sus informes de adquisición.
   var de=(q.get('de')||q.get('utm_source')||'').replace(/[^a-z0-9_-]/gi,'').slice(0,40)||'bajar';
   [].forEach.call(document.querySelectorAll('[data-play]'),function(a){a.href+='&referrer='+encodeURIComponent('utm_source='+de+'&utm_medium=marrerobernal.com')});
   var ios=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1), and=/android/i.test(ua);
   var safari=ios&&/safari/i.test(ua)&&!/crios|fxios|edgios|opios|fban|fbav|instagram|line\/|gsa\/|whatsapp/i.test(ua);
   document.getElementById(and?'and':ios?(safari?'ios':'iosapp'):'pc').hidden=false;
-  var b=document.getElementById('copiar');
-  b.onclick=function(){var ok=function(){b.textContent=en?'Copied: paste it in Safari':'Copiada: pégala en Safari'};
-    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText('https://marrerobernal.com/download/').then(ok,function(){b.textContent='marrerobernal.com/download'});else b.textContent='marrerobernal.com/download'};
 })();
 </script>
 </body>
