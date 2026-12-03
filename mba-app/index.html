@@ -70,6 +70,13 @@ h2{font-size:21px;margin:26px 0 10px}
 .inst{background:#fff7e6;border:1px solid #f0d9a6;border-radius:14px;padding:12px 14px;margin:0 0 16px;font-size:14px;display:flex;gap:10px;align-items:flex-start}
 .inst button{margin-left:auto;background:none;border:0;font-size:18px;color:var(--mut);padding:0 4px}
 .pie{font-size:12.5px;color:var(--mut);margin:26px 2px 6px;line-height:1.5}.pie a{text-decoration:underline}
+.cec{display:flex;align-items:center;gap:14px;margin-top:18px;background:#2a1d15;color:#fbf3e4;border-radius:18px;padding:14px 16px;text-decoration:none}
+.cec img{flex:none;width:58px;height:58px;border-radius:14px;display:block;background:#fbf3e4}
+.cec div{min-width:0;flex:1}.cec small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#e6b64a}
+.cec b{display:block;font-size:15.5px;line-height:1.3;margin-top:2px}
+.cec span.cb{flex:none;background:#e6b64a;color:#2a1d15;border-radius:999px;font-weight:700;font-size:14px;line-height:1;padding:10px 14px}
+.cec:active{transform:scale(.985)}
+@media(max-width:380px){.cec{flex-wrap:wrap}.cec span.cb{width:100%;text-align:center}}
 [hidden]{display:none!important}
 @media(min-width:560px) and (max-width:639.98px){.grid{grid-template-columns:repeat(3,1fr)}}
 /* Libro abierto (iPhone plegable abierto, iPad): Inicio a la izquierda, la sección elegida a la derecha */
@@ -117,6 +124,7 @@ h2{font-size:21px;margin:26px 0 10px}
     <a class="tile" data-href="wa" target="_blank" rel="noopener"><div class="ic">💬</div><div><b>WhatsApp</b><span data-t="t_wa2"></span></div></a>
     <a class="tile" href="tel:+18888772583"><div class="ic">📞</div><div><b data-t="t_tel"></b><span>888-877-2583</span></div></a>
   </div>
+  <a class="cec" id="cec" target="_blank" rel="noopener"><img src="icons/cubaencasa-192.png" alt="Cuba en Casa" width="58" height="58"><div><small data-t="cec_t"></small><b data-t="cec_p"></b></div><span class="cb" data-t="cec_b"></span></a>
   <p class="pie"><span data-t="pie"></span> <a data-href="priv" data-t="priv"></a></p>
 </section>
 
@@ -198,6 +206,9 @@ const T={
  t_pago2:['Pago seguro en línea.','Secure online payment.'],
  t_wa2:['Escríbenos ahora.','Message us now.'],
  t_tel:['Llamar','Call'],
+ cec_t:['Patrocinador oficial de Cuba en Casa','Official sponsor of Cuba en Casa'],
+ cec_p:['Descarga YA y ten lo mejor de Cuba en tu bolsillo.','Download it NOW and have the best of Cuba in your pocket.'],
+ cec_b:['Instalar','Install'],
  pie:['Marrero Bernal & Associates · agencia de seguros independiente · NV, CA y AZ.','Marrero Bernal & Associates · independent insurance agency · NV, CA and AZ.'],
  priv:['Privacidad','Privacy'],
  d_h:['Escanea tus documentos','Scan your documents'],
@@ -271,6 +282,8 @@ function pinta(){
  const lg=$('.top img'); if(lg){const es=L==='es', src=es?'logo-es.svg':'logo.svg'; if(lg.getAttribute('src')!==src)lg.setAttribute('src',src); lg.alt=es?'Marrero Bernal & Asociados':'Marrero Bernal & Associates';}
  $('#servs').innerHTML=SERV.map(s=>`<a class="row" href="${SITE+(L==='es'?s[3]:s[4])}?app=1"><span class="ic">${s[0]}</span><b>${L==='es'?s[1]:s[2]}</b><span class="go">›</span></a>`).join('');
  pintaPags(); pintaInst(); pintaHoja();
+ // Patrocinio de Cuba en Casa (Eliam, 3-dic-2026): iPhone → App Store, Android → Google Play, computadora → cubaencasa.com
+ { const ua=navigator.userAgent, c=$('#cec'); if(c){ c.href=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'https://apps.apple.com/us/app/cuba-en-casa/id6840876891':/android/i.test(ua)?'https://play.google.com/store/apps/details?id=com.marrerobernalmedia.cubaencasa&referrer='+encodeURIComponent('utm_source=app_marrerobernal&utm_medium=patrocinio'):'https://www.cubaencasa.com/?utm_source=app_marrerobernal&utm_medium=patrocinio'; } }
 }
 $$('.lang button').forEach(b=>b.onclick=()=>{L=b.dataset.l;guarda.set('mba_lang',L);pinta()});
 
