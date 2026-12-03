@@ -104,6 +104,12 @@ function cec_avisar($dir, $pick, $titulo, $videos) {
             'big_picture' => "https://i.ytimg.com/vi/$id/hqdefault.jpg", 'ios_attachments' => ['foto' => "https://i.ytimg.com/vi/$id/hqdefault.jpg"],
             'data' => ['v' => $id],
         ];
+        // Karaoke de Chamaquitos: sección nueva para los más pequeños, con su propio aviso (Eliam, 2-dic-2026).
+        if (preg_match('/karaoke/i', $v['t'])) {
+            $cuerpo['headings'] = ['en' => '🎤 Nuevo: Karaoke de Chamaquitos', 'es' => '🎤 Nuevo: Karaoke de Chamaquitos'];
+            $can = trim(preg_split('/[🎤|]/u', $v['t'])[0]);
+            $cuerpo['contents'] = ['en' => "Canta con tus hijos las canciones que cantaste cuando eras niño. Hoy: $can", 'es' => "Canta con tus hijos las canciones que cantaste cuando eras niño. Hoy: $can"];
+        }
         $ctx = stream_context_create(['http' => ['method' => 'POST', 'ignore_errors' => true, 'timeout' => 20,
             'header' => "Content-Type: application/json; charset=utf-8\r\nAuthorization: Key " . ONESIGNAL_REST_KEY . "\r\n",
             'content' => json_encode($cuerpo, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)]]);

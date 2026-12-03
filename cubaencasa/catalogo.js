@@ -202,6 +202,11 @@
       }).filter(function (l) { var k = l.t + '|' + l.xs.length; if (!l.xs.length || visto[k]) return false; visto[k] = 1; return true; })
         .sort(function (a, b) { return b.n - a.n; });
       c.cols.forEach(function (l) { porLista[l.id] = l; });
+      // Los karaokes de Chamaquitos van solo en su fila «Karaoke», no entre los videoclips (Eliam, 2-dic-2026).
+      if (c.cat === 'chamaquitos') {
+        c.largos = c.largos.filter(function (x) { return !KARA.test(x.v.t); });
+        c.cols.forEach(function (l) { if (!KARA.test(l.t)) l.xs = l.xs.filter(function (x) { return !KARA.test(x.v.t); }); });
+      }
       // Los documentales van solo en su fila «Documentales de la Música Cubana», no entre las canciones (Eliam, 2-dic-2026).
       if (c.cat === 'musica') {
         var dz = {}; c.cols.forEach(function (l) { if (/documental/i.test(l.t)) l.xs.forEach(function (x) { dz[x.id] = 1; }); });
@@ -217,6 +222,16 @@
   // Documentales de la Música Cubana (Eliam, 2-dic-2026): fila propia en Música y en el inicio. Toma la lista del canal
   // cuyo nombre dice «Documental» y, mientras no exista o no esté al día, los videos de Cuba en Casa que lo dicen en el título.
   var DOCU = /documental/i;
+  // Karaoke de Chamaquitos (Eliam, 2-dic-2026): sección nueva para los más pequeños, en Infantiles y en el inicio.
+  var KARA = /karaoke/i;
+  function karaokes() {
+    var c = porK.chamaquitos; if (!c) return null;
+    var l = c.cols.filter(function (l) { return KARA.test(l.t); })[0], v = {}, xs = [];
+    (l ? l.xs : []).concat(c.todos.filter(function (x) { return KARA.test(x.v.t) && largo(x) && !enVivo(x); })).forEach(function (x) { if (!v[x.id]) { v[x.id] = 1; xs.push(x); } });
+    if (!xs.length) return null;
+    xs.sort(function (a, b) { return a.v.d < b.v.d ? 1 : a.v.d > b.v.d ? -1 : 0; });
+    return fila('🎤 Karaoke: Canta con tus Hijos', xs.map(function (x) { return tarjeta(x); }), l ? dir('l=' + l.id) : dir('cat=chamaquitos'));
+  }
   function documentales() {
     var c = porK.cubaencasa; if (!c) return null;
     var l = c.cols.filter(function (l) { return DOCU.test(l.t); })[0], v = {}, xs = [];
@@ -423,6 +438,7 @@
       if (p[0] === 'chamaquitos') xs.sort(function (a, b) { return a.v.d < b.v.d ? 1 : a.v.d > b.v.d ? -1 : 0; }); // los infantiles, del más nuevo al más viejo
       if (xs.length) app.appendChild(fila(p[1], mas(xs, 20).map(function (x) { return tarjeta(x, { canal: 1 }); }), dir('cat=' + p[0])));
       if (p[0] === 'musica') { var dm = documentales(); if (dm) app.appendChild(dm); }
+      if (p[0] === 'chamaquitos') { var ka = karaokes(); if (ka) app.appendChild(ka); }
     });
     var todos = [].concat.apply([], red.filter(function (c) { return c.cat === 'humor'; }).map(function (c) { return c.largos; }));
     var top = todos.slice().sort(function (a, b) { return (b.v.n || 0) - (a.v.n || 0); });
@@ -444,6 +460,7 @@
     if (cs.length > 1) { var m = el('div', 'marcas g'); cs.forEach(function (c) { m.appendChild(marca(c)); }); app.appendChild(m); }
     var ult = k === 'humor' && filaUltimo(); if (ult) app.appendChild(ult);
     var dm = k === 'musica' && documentales(); if (dm) app.appendChild(dm);
+    var ka = k === 'chamaquitos' && karaokes(); if (ka) app.appendChild(ka);
     if (k === 'humor' && comicos.length) app.appendChild(fila('Los Cómicos', comicos.map(comicoTarjeta)));
     if (k === 'humor' && temporadas.length) app.appendChild(filaTemporadas());
     var comp = k === 'humor' && filaCompilatorios(); if (comp) app.appendChild(comp);
