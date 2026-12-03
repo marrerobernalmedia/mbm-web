@@ -8,6 +8,12 @@
 </head>
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
+<div class="appb" id="appb" hidden><img src="/app/icons/icon-192.png" alt="" width="44" height="44"><div class="t"><b>Marrero Bernal app</b><span>Insurance, taxes and paperwork. Free.</span></div><a class="go" id="appgo" href="https://www.marrerobernal.com/download/?de=sitio">Open the app</a><button class="x" type="button" id="appx" aria-label="Close">×</button></div>
+<script>(function(){var b=document.getElementById('appb'),u=navigator.userAgent;try{if(Date.now()-(+localStorage.getItem('mba_appb_x')||0)<7*864e5)return}catch(e){}
+if(/MarreroBernalApp|wv\)/.test(u))return;
+if(/iPhone|iPad|iPod/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))document.getElementById('appgo').href='https://apps.apple.com/app/marrero-bernal/id6836433486';
+else if(/Android/.test(u))document.getElementById('appgo').href='https://play.google.com/store/apps/details?id=com.marrerobernal.app&referrer='+encodeURIComponent('utm_source=sitio&utm_medium=barra');
+b.hidden=false;document.getElementById('appx').onclick=function(){try{localStorage.setItem('mba_appb_x',Date.now())}catch(e){}b.remove()};})();</script>
 
 
 <div class="topbar">
