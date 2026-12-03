@@ -3,6 +3,7 @@
 <head>
 <meta charset="<?php bloginfo('charset'); ?>">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-itunes-app" content="app-id=6836433486">
 <?php wp_head(); ?>
 <?php if (is_front_page() || preg_match('#^/en/?$#', (string) parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH))) : ?><script src="https://s3.amazonaws.com/vonageclick2callme/click2callme.js?version=v1" c2cmKey="dmq10aFDG29Db9WC57GhgWY7EedaWz5f7or%2BNiWHlFtFD4%2FFgdPktS9wcP6CJ2AXDkJLUkTIkmImrRVuwjxoEQ%3D%3D" c2cmCompanyName="Marrero%20Bernal%20and%20Associates" c2cmLinkType="click-to-call-orange"></script><?php endif; ?>
 </head>
@@ -11,8 +12,8 @@
 <div class="appb" id="appb" hidden><img src="/app/icons/icon-192.png" alt="" width="44" height="44"><div class="t"><b>App de Marrero Bernal</b><span>Seguros, taxes y trámites. Gratis.</span></div><a class="go" id="appgo" href="https://www.marrerobernal.com/download/?de=sitio">Abrir la app</a><button class="x" type="button" id="appx" aria-label="Cerrar">×</button></div>
 <script>(function(){var b=document.getElementById('appb'),u=navigator.userAgent;try{if(Date.now()-(+localStorage.getItem('mba_appb_x')||0)<7*864e5)return}catch(e){}
 if(/MarreroBernalApp|wv\)/.test(u))return;
-if(/iPhone|iPad|iPod/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))document.getElementById('appgo').href='https://apps.apple.com/app/marrero-bernal/id6836433486';
-else if(/Android/.test(u))document.getElementById('appgo').href='https://play.google.com/store/apps/details?id=com.marrerobernal.app&referrer='+encodeURIComponent('utm_source=sitio&utm_medium=barra');
+if(/iPhone|iPad|iPod/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))return;
+if(/Android/.test(u))document.getElementById('appgo').href='https://play.google.com/store/apps/details?id=com.marrerobernal.app&referrer='+encodeURIComponent('utm_source=sitio&utm_medium=barra');
 b.hidden=false;document.getElementById('appx').onclick=function(){try{localStorage.setItem('mba_appb_x',Date.now())}catch(e){}b.remove()};})();</script>
 
 
