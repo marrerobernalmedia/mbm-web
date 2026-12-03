@@ -22,6 +22,7 @@ window.APPDATA = {
     "5OqtfQ7pt_0": { f: "2026-11-27", t: "Di por qué" },
     "Bszw9-MqSDY": { f: "2026-11-28", t: "La marcha de las letras" },
     "ldDHrArSrNA": { f: "2026-12-01", t: "La protesta infantil" },
-    "MqajTs-exqw": { f: "2026-12-02", t: "Vinagrito (karaoke)" }
+    "MqajTs-exqw": { f: "2026-12-02", t: "Vinagrito (karaoke)" },
+    "yGRJYsm84GM": { f: "2026-12-03", t: "¿Dónde está mi cutara? (karaoke)" }
   }
 };
