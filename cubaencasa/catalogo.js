@@ -218,6 +218,11 @@
       // «Lo Último en Comedia Cubana» va del más nuevo al más viejo, no por vistas (Eliam, 1-dic-2026).
       if (c.k === 'larisa') c.cols.forEach(function (l) { if (ULTIMO.test(l.t)) l.xs.sort(function (a, b) { return a.v.d < b.v.d ? 1 : a.v.d > b.v.d ? -1 : 0; }); });
     });
+    // Videos de otros canales que también van en Música Cubana en 4K (Eliam, 3-dic-2026): «Chiquilín en Concierto» es música cubana.
+    var mu = porK.cubaencasa;
+    if (mu) ['8AKx48StLtY'].forEach(function (id) {
+      var x = porVideo[id]; if (x && x.c !== mu && mu.largos.indexOf(x) < 0) mu.largos.push(x);
+    });
   }
   // Documentales de la Música Cubana (Eliam, 2-dic-2026): fila propia en Música y en el inicio. Toma la lista del canal
   // cuyo nombre dice «Documental» y, mientras no exista o no esté al día, los videos de Cuba en Casa que lo dicen en el título.
