@@ -271,3 +271,8 @@ add_action('wp_head', function () {
 add_action('wp_head', function () {
   echo '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1881437690199180" crossorigin="anonymous"></script>' . "\n";
 }, 1);
+
+/** AdSense «Low value content» (4-dic-2026): las páginas de escritores que aún no publican (bio sin artículos) no se indexan ni van al sitemap. */
+const RECTA_PAGINAS_SIN_ARTICULOS = [463, 454, 446, 438];
+add_filter('wpseo_robots', fn($r) => (is_page(RECTA_PAGINAS_SIN_ARTICULOS) || (is_author() && !have_posts())) ? 'noindex, follow' : $r);
+add_filter('wpseo_exclude_from_sitemap_by_post_ids', fn($ids) => array_merge((array) $ids, RECTA_PAGINAS_SIN_ARTICULOS));
