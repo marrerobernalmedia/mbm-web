@@ -24,6 +24,7 @@ window.APPDATA = {
     "ldDHrArSrNA": { f: "2026-12-01", t: "La protesta infantil" },
     "MqajTs-exqw": { f: "2026-12-02", t: "Vinagrito (karaoke)" },
     "yGRJYsm84GM": { f: "2026-12-03", t: "¿Dónde está mi cutara? (karaoke)" },
-    "fc_hY-Bn8Po": { f: "2026-12-03", t: "Abuela, ¿qué pasaría?" }
+    "fc_hY-Bn8Po": { f: "2026-12-03", t: "Abuela, ¿qué pasaría?" },
+    "us5SQmHGu28": { f: "2026-12-04", t: "Nana de las mariposas" }
   }
 };
