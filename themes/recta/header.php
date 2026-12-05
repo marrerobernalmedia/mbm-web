@@ -29,7 +29,7 @@
   <a href="<?php echo esc_url(home_url('/quienes-somos/')); ?>">Quiénes somos</a>
   <a href="<?php echo esc_url(home_url('/nuestros-autores/')); ?>">Nuestros autores</a>
   <a href="<?php echo esc_url(home_url('/contacto/')); ?>">Contacto</a>
-  <a href="<?php echo esc_url(home_url('/#app')); ?>"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>App · móvil y Google TV</a>
+  <a href="<?php echo esc_url(home_url('/#app')); ?>"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Descargar la app</a>
   <a href="https://www.youtube.com/@RectaAlPecho" target="_blank" rel="noopener">▶ Entrevistas en YouTube</a>
 </div>
 </header>
