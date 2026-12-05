@@ -25,6 +25,7 @@ window.APPDATA = {
     "MqajTs-exqw": { f: "2026-12-02", t: "Vinagrito (karaoke)" },
     "yGRJYsm84GM": { f: "2026-12-03", t: "¿Dónde está mi cutara? (karaoke)" },
     "fc_hY-Bn8Po": { f: "2026-12-03", t: "Abuela, ¿qué pasaría?" },
-    "t-CLLmHu_CE": { f: "2026-12-04", t: "Nana de las mariposas" }
+    "t-CLLmHu_CE": { f: "2026-12-04", t: "Nana de las mariposas" },
+    "GOuo_fKzlyg": { f: "2026-12-05", t: "El niño de la bicicleta (karaoke)" }
   }
 };
