@@ -61,13 +61,14 @@ if ($car): $fl = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" st
 <section class="app-band" id="app">
  <img src="<?php echo esc_url(get_theme_file_uri('img/app-icon.png')); ?>" alt="App Recta al Pecho" width="120" height="120" loading="lazy">
  <div>
-  <small>App gratis</small><h2>Lleva Recta al Pecho en tu teléfono</h2>
-  <p>Cada entrevista, cada estreno y los avisos, sin buscar en YouTube.</p>
+  <small>App gratis · ahora también en Google TV</small><h2>Lleva Recta al Pecho en tu teléfono y en tu televisor</h2>
+  <p>Cada entrevista, cada estreno y los avisos, sin buscar en YouTube. Y ahora, en la pantalla grande de la sala.</p>
   <div class="app-btns">
    <a class="b1" href="https://play.google.com/store/apps/details?id=com.marrerobernalmedia.recta" target="_blank" rel="noopener">Android · Bájala en Google Play</a>
    <a class="b2" href="https://marrerobernalmedia.com/recta/" target="_blank" rel="noopener">Abrir la app en el navegador</a>
   </div>
-  <p class="nota">iPhone: abre <a href="https://marrerobernalmedia.com/recta/" target="_blank" rel="noopener">marrerobernalmedia.com/recta</a> en Safari, toca Compartir y luego "Agregar a inicio". Muy pronto en Google Play y App Store.</p>
+  <div class="tv-box"><strong>📺 Nuevo: en tu Google TV y Android TV</strong><span>En el televisor, entra a <b>Apps</b> o <b>Google Play</b>, busca <b>«Recta Al Pecho»</b> e instálala. Funciona con Google TV, Chromecast con Google TV y televisores Android TV (Sony, TCL, Hisense, Philips y otros).</span></div>
+  <p class="nota">iPhone: abre <a href="https://marrerobernalmedia.com/recta/" target="_blank" rel="noopener">marrerobernalmedia.com/recta</a> en Safari, toca Compartir y luego "Agregar a inicio". Muy pronto en App Store.</p>
  </div>
 </section>
 <section class="sec autores-strip"><div class="sec-h"><h2>Nuestros autores</h2><p>Periodistas y narradores que escriben en Recta al Pecho.</p><a href="<?php echo esc_url(home_url('/nuestros-autores/')); ?>">Conócelos →</a></div>
