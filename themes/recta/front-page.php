@@ -65,9 +65,10 @@ if ($car): $fl = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" st
   <p>Cada entrevista, cada estreno y los avisos, sin buscar en YouTube.</p>
   <div class="app-btns">
    <a class="b1" href="https://play.google.com/store/apps/details?id=com.marrerobernalmedia.recta" target="_blank" rel="noopener">Android · Bájala en Google Play</a>
+   <a class="b1" href="https://apps.apple.com/app/recta-al-pecho/id6836433496" target="_blank" rel="noopener">iPhone · Bájala en el App Store</a>
    <a class="b2" href="https://marrerobernalmedia.com/recta/" target="_blank" rel="noopener">Abrir la app en el navegador</a>
   </div>
-  <p class="nota">iPhone: abre <a href="https://marrerobernalmedia.com/recta/" target="_blank" rel="noopener">marrerobernalmedia.com/recta</a> en Safari, toca Compartir y luego "Agregar a inicio". Muy pronto en App Store.</p>
+  <p class="nota">Gratis en Android y en iPhone.</p>
  </div>
 </section>
 <section class="sec autores-strip"><div class="sec-h"><h2>Nuestros autores</h2><p>Periodistas y narradores que escriben en Recta al Pecho.</p><a href="<?php echo esc_url(home_url('/nuestros-autores/')); ?>">Conócelos →</a></div>
