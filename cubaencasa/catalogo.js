@@ -433,7 +433,8 @@
 
   function inicio() {
     var red = canales.filter(function (c) { return c.cat !== 'trailers'; });
-    var lam = ['cubaencasa', 'larisa', 'recta', 'lacosa', 'elhome', 'welcome', 'chamaquitos'].map(function (k) { var c = porK[k], u = c && ultimo(c)[0]; return u && { x: u, eti: 'Estreno · ' + c.title }; }).filter(Boolean);
+    var lam = ['cubaencasa', 'larisa', 'recta', 'lacosa', 'elhome', 'welcome', 'chamaquitos'].map(function (k) { var c = porK[k], u = c && ultimo(c)[0]; return u && { x: u, eti: 'Estreno · ' + c.title }; }).filter(Boolean)
+      .sort(function (a, b) { return a.x.v.d < b.x.v.d ? 1 : a.x.v.d > b.x.v.d ? -1 : 0; }); // en orden de estreno, el más nuevo primero, no por canal (Eliam, 6-dic-2026)
     if (lam.length) app.appendChild(heroe(lam));
     var m = el('div', 'marcas g'); red.forEach(function (c) { m.appendChild(marca(c)); }); if (red.length !== canales.length) m.appendChild(marcaTrailers()); app.appendChild(m);
     // Sin fila de «Próximos Estrenos» (Eliam, 30-nov-2026): solo se suben 3 días antes; la gente se entera por el aviso y por la portada.
