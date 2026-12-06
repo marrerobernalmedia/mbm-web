@@ -76,7 +76,7 @@ function yt_items($playlistId) {
 // Aviso al teléfono (OneSignal) por cada video nuevo de la red. La clave REST vive en cubaencasa-config.php
 // (define('ONESIGNAL_REST_KEY', '...')); sin ella no se manda nada. Un video se avisa una sola vez: los ya vistos
 // quedan anotados en avisos.json. La primera vez de cada canal solo se anota lo que hay, sin avisar.
-const CEC_FUERA = ['QMOQSeB9fxw'];
+const CEC_FUERA = ['QMOQSeB9fxw', 'PyKSABWuxoY']; // spots promocionales del canal: públicos en YouTube, fuera del sitio y de las apps (Eliam, 30-nov y 6-dic-2026)
 const CEC_ONESIGNAL_APP = 'e8d128a3-bb05-4595-9c6e-f6cbce8c2985';
 function cec_avisar($dir, $pick, $titulo, $videos) {
     if ($pick['cat'] === 'trailers') return 0;

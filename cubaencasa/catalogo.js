@@ -182,7 +182,7 @@
       c.prox = [];
       // Los tráilers en formato vertical (Shorts) no se muestran en ninguna parte (Eliam, 30-nov-2026).
       // Públicos en YouTube, pero no se muestran aquí (Eliam, 30-nov-2026): el spot de presentación del canal.
-      ['QMOQSeB9fxw'].forEach(function (id) { delete c.videos[id]; });
+      ['QMOQSeB9fxw', 'PyKSABWuxoY'].forEach(function (id) { delete c.videos[id]; }); // + promo «Todo el humor cubano en una app» (Eliam, 6-dic-2026)
       if (c.cat === 'trailers') Object.keys(c.videos).forEach(function (id) { if (c.videos[id].vt) delete c.videos[id]; });
       Object.keys(c.videos).forEach(function (id) {
         var v = c.videos[id]; if (!v.p) return;
