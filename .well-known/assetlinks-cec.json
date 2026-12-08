@@ -1,0 +1,16 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.marrerobernalmedia.cubaencasa",
+      "sha256_cert_fingerprints": [
+        "4E:5A:F9:95:CC:D9:37:68:A1:07:D2:F0:6A:FC:59:34:11:18:B2:43:F8:64:71:4B:51:CA:70:A7:06:2C:B8:92",
+        "B3:56:1B:41:2E:40:E5:84:5F:39:7D:A1:14:EB:42:6A:DE:BF:3F:B6:71:3A:05:D9:66:D7:07:C6:AF:AE:F3:EE",
+        "19:9E:E9:B7:76:B5:C5:0A:D5:6E:D2:79:CE:80:57:4A:06:73:4D:DE:DB:55:DA:EF:8D:6F:C9:BD:2D:E2:D8:26"
+      ]
+    }
+  }
+]

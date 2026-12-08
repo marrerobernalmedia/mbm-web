@@ -1,10 +1,18 @@
 # www.cubaencasa.com — sitio estático; las páginas de /humor/, /humorista/…, /show/… y /canal/… las genera tools/build_cubaencasa_seo.js
 ErrorDocument 404 /404.html
+<Files "assetlinks.json">
+  ForceType application/json
+  <IfModule mod_headers.c>
+    Header set Access-Control-Allow-Origin "*"
+  </IfModule>
+</Files>
 <IfModule mod_rewrite.c>
   RewriteEngine On
   # La vista previa vieja (marrerobernalmedia.com/cubaencasa/) y el dominio sin www mandan al sitio.
   RewriteCond %{HTTP_HOST} marrerobernalmedia\.com$ [NC]
   RewriteRule ^(.*)$ https://www.cubaencasa.com/$1 [R=301,L]
+  # El archivo de enlace con la app (assetlinks.json) se sirve sin redirigir en los dos dominios: Google no acepta redirecciones.
+  RewriteRule ^\.well-known/ - [L]
   RewriteCond %{HTTP_HOST} ^cubaencasa\.com$ [NC]
   RewriteRule ^(.*)$ https://www.cubaencasa.com/$1 [R=301,L]
   # Teléfonos Android (Eliam, 30-nov-2026): quien entra al sitio desde el navegador va a la página para bajar la app,

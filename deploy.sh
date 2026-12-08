@@ -51,6 +51,8 @@ done
 [ -d cubaencasa ] && rsync -a --delete $EXC cubaencasa/ "$DEST/cubaencasa/"
 for D in "$HOME/public_html/cubaencasa.com" "$HOME/cubaencasa.com"; do
   [ -d cubaencasa ] && [ -d "$D" ] && rsync -a --delete --exclude=.well-known --exclude=cgi-bin $EXC cubaencasa/ "$D/"
+  # Enlace del sitio con la app de Android de Cuba en Casa (Play Console → Vínculos directos, 7-dic-2026)
+  [ -d "$D" ] && [ -f .well-known/assetlinks-cec.json ] && mkdir -p "$D/.well-known" && cp .well-known/assetlinks-cec.json "$D/.well-known/assetlinks.json"
 done
 # Avisos de estreno (OneSignal): se mandan desde aquí cada 5 minutos, así no dependen de otro cron.
 # avisos.php no repite un aviso ya enviado (lo anota en opiniones/avisos_enviados.json) y no manda nada antes de las 8:00 AM LV.
