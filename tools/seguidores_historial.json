@@ -5147,6 +5147,13 @@
 {
 "fecha": "2026-12-07",
 "red": "Facebook",
+"cuenta": "eliam",
+"seguidores": 11930,
+"fuente": "Eliam (lectura en Facebook)"
+},
+{
+"fecha": "2026-12-07",
+"red": "Facebook",
 "cuenta": "lacosa",
 "seguidores": 177264,
 "fuente": "Pepe (API de Meta)"
