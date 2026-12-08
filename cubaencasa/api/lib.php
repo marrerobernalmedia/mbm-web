@@ -25,7 +25,6 @@ function cec_channels() {
         ['k' => 'cubaencasa', 'handle' => '@CubaenCasa', 'cat' => 'musica', 'sub' => 'Cuba en Casa'],
         ['k' => 'larisa', 'id' => 'UC5kBXpuyCjoLKV8MhJlG2Gw', 'cat' => 'humor', 'sub' => 'La Risa es Cosa Seria'],
         ['k' => 'lacosa', 'id' => 'UCsLPvvD_UDgwo91eeUOZUSQ', 'cat' => 'humor', 'sub' => 'La Cosa Es De Risa'],
-        ['k' => 'welcome', 'id' => 'UCtf5fq1TdwirbFswJfZSWCA', 'cat' => 'humor', 'sub' => 'Welcome to Apagonia'],
         ['k' => 'recta', 'id' => 'UC0qVV5AwJR2L8vPlQjhatJw', 'cat' => 'deportes', 'sub' => 'Béisbol · Recta Al Pecho'],
         ['k' => 'chamaquitos', 'handle' => '@chamaquitotv', 'cat' => 'chamaquitos', 'sub' => 'Chamaquitos'],
         ['k' => 'mbm', 'id' => 'UCzryrrYbJ1H8BrXWBkD_GwQ', 'cat' => 'trailers', 'sub' => 'Marrero Bernal Media'],
