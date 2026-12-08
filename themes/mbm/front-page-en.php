@@ -94,8 +94,9 @@
             <a class="btn btn-acc" href="https://www.cubaencasa.com/" target="_blank" rel="noopener">Open the site</a>
             <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=com.marrerobernalmedia.cubaencasa" target="_blank" rel="noopener">Get it on Google Play</a>
             <a class="btn btn-ghost" href="https://apps.apple.com/us/app/cuba-en-casa/id6840876891" target="_blank" rel="noopener">Get it on the App Store</a>
+            <a class="amz" href="https://www.amazon.com/gp/mas/dl/android?p=com.marrerobernalmedia.cubaencasa" target="_blank" rel="noopener" style="display:inline-block;line-height:0;margin-left:6px"><img src="<?php echo esc_url(get_theme_file_uri('img/amazon-appstore.png')); ?>" alt="Available at Amazon Appstore" style="height:44px;width:auto;padding:0;background:none;border-radius:0;object-fit:contain"></a>
           </div>
-          <p style="color:var(--mut);font-size:13px;margin-top:12px">Coming soon to Google TV.</p>
+          <p style="color:var(--mut);font-size:13px;margin-top:12px">Now on <b>Amazon Fire TV</b>: search «Cuba» in your TV's app store. Coming soon to Google TV.</p>
         </div>
       </div>
     </div>

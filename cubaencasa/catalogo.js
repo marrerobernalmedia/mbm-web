@@ -87,6 +87,8 @@
       };
       if (!android) pon(APPLE, ios ? 'Descarga la app de Cuba en Casa' : 'App de Cuba en Casa para iPhone', 'Gratis en el App Store, para iPhone y iPad', 'App para iPhone en el App Store');
       if (!ios) pon(PLAY, android ? 'Descarga la app de Cuba en Casa' : 'App de Cuba en Casa para Android', 'Gratis en Google Play, para teléfonos y tabletas Android', 'App para Android en Google Play');
+      // Amazon Fire TV (Live desde el 7-dic-2026): solo en computadora, donde se busca qué poner en el televisor.
+      if (!ios && !android) pon('https://www.amazon.com/gp/mas/dl/android?p=com.marrerobernalmedia.cubaencasa', 'Cuba en Casa en tu Fire TV', 'Gratis en Amazon Appstore: busca «Cuba» en la tienda de tu Fire TV', 'App para Fire TV en Amazon');
     }
     if (!enLaApp && android) {
       var fr = enl('franja', PLAY, '<b>Cuba en Casa ya tiene app</b><span>Descárgala gratis en Google Play</span>');
