@@ -77,7 +77,7 @@ h2 small{font-family:var(--body);font-size:12.5px;color:var(--mute)}
 
 .next{display:flex;gap:12px;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:10px;text-decoration:none;color:inherit}.next img{width:112px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;flex:none}.next em{display:block;font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--bulb)}.next b{display:block;font-size:13.5px;line-height:1.25;margin:3px 0}.next span{font-size:11px;color:var(--mute)}
 .week{display:grid;grid-template-columns:repeat(5,minmax(78px,1fr));gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.week::-webkit-scrollbar{display:none}
-.day{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:8px 3px;text-align:center;min-width:0}
+.day{text-decoration:none;color:inherit;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:8px 3px;text-align:center;min-width:0}
 .day b{display:block;font-family:var(--display);font-weight:400;font-size:14px;color:var(--bulb)}
 .day span{display:block;font-size:11px;line-height:1.2;margin-top:3px;overflow-wrap:anywhere}
 .day em{display:block;font-style:normal;font-size:9px;font-weight:700;letter-spacing:0;text-transform:uppercase;color:var(--bulb);margin-top:3px}
@@ -537,7 +537,7 @@ function inicioTV(){
   const nuevos = all.filter(i => V[i].f).sort(byDate).slice(0, 10);
   const latest = nuevos[0];
   const yday = (() => { try { const d = new Date((window.MBM_TODAY || "") + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() - 1); return d.toISOString().slice(0, 10); } catch (e) { return ""; } })();
-  const week = D.week.map(([d, s, note, label]) => `<button class="day" data-show="${s}"><b>${d}</b>${note?`<em>${esc(note)}</em>`:""}<span>${esc(label || (s === "compilatorios" ? "La Risa es Cosa Seria" : sname(SH[s])))}</span></button>`).join("");
+  const week = D.week.map(([d, s, note, label]) => { const inner = `<b>${d}</b>${note?`<em>${esc(note)}</em>`:""}<span>${esc(label || (s === "compilatorios" ? "La Risa es Cosa Seria" : sname(SH[s])))}</span>`; return /^https?:/.test(s) ? `<a class="day" href="${s}" target="_blank" rel="noopener">${inner}</a>` : `<button class="day" data-show="${s}">${inner}</button>`; }).join("");
   const shelves = D.shows.filter(s => !s.soon).map(s => {
     const l = (s.asc ? s.v.filter(live) : s.v.filter(live).sort(byDate)).slice(0, 8); // series por lecciones: en su orden (Eliam, 5-nov-2026)
     return `<section>${H(esc(sname(s)), "", `<button class="more" data-show="${s.id}">Ver todo →</button>`)}<div class="row">${l.map(tile).join("")}</div></section>`;
@@ -589,7 +589,7 @@ function inicio(){
     <a class="pic" href="${YTU(id)}" target="_blank" rel="noopener"><img src="${v.img ? v.img : window.THUMB_REMOTE ? "https://i.ytimg.com/vi/" + id + "/maxresdefault.jpg" : img(id)}" onerror="this.onerror=null;this.src='${img(id)}'" alt="${esc(v.t)}"${k ? ' loading="lazy"' : ""}>${esHoy ? `<span class="tag">● Estreno del día</span>` : ""}</a>
     <div class="body"><span class="show" style="--sc:${sh.col}">${esc(sname(sh))}${v.n ? " " + esc(v.n) : ""}</span><h3>${esc(tt(id))}</h3>${who(id)}
     <div class="cbtns"><a class="cbtn" href="${YTU(id)}" target="_blank" rel="noopener">▶ Reproducir</a><button class="cbtn alt" data-show="${sh.id}">Ver el show</button></div></div></div>`; };
-  const week = D.week.map(([d, s, note, label]) => `<button class="day" data-show="${s}"><b>${d}</b>${note?`<em>${esc(note)}</em>`:""}<span>${esc(label || (s === "compilatorios" ? "La Risa es Cosa Seria" : sname(SH[s])))}</span></button>`).join("");
+  const week = D.week.map(([d, s, note, label]) => { const inner = `<b>${d}</b>${note?`<em>${esc(note)}</em>`:""}<span>${esc(label || (s === "compilatorios" ? "La Risa es Cosa Seria" : sname(SH[s])))}</span>`; return /^https?:/.test(s) ? `<a class="day" href="${s}" target="_blank" rel="noopener">${inner}</a>` : `<button class="day" data-show="${s}">${inner}</button>`; }).join("");
   const shelves = D.shows.filter(s => !s.soon).map(s => {
     const l = (s.asc ? s.v.filter(live) : s.v.filter(live).sort(byDate)).slice(0, 8);
     return `<section>${H(esc(sname(s)), "", `<button class="more" data-show="${s.id}">Ver todo →</button>`)}<div class="row">${l.map(tile).join("")}</div></section>`;
