@@ -24,7 +24,6 @@ function cec_channels() {
     return [
         ['k' => 'cubaencasa', 'handle' => '@CubaenCasa', 'cat' => 'musica', 'sub' => 'Cuba en Casa'],
         ['k' => 'larisa', 'id' => 'UC5kBXpuyCjoLKV8MhJlG2Gw', 'cat' => 'humor', 'sub' => 'La Risa es Cosa Seria'],
-        ['k' => 'elhome', 'id' => 'UCItBxtE_Ky-C7Q3IfvC5ZMg', 'cat' => 'humor', 'sub' => 'El Home de la Risa'],
         ['k' => 'lacosa', 'id' => 'UCsLPvvD_UDgwo91eeUOZUSQ', 'cat' => 'humor', 'sub' => 'La Cosa Es De Risa'],
         ['k' => 'welcome', 'id' => 'UCtf5fq1TdwirbFswJfZSWCA', 'cat' => 'humor', 'sub' => 'Welcome to Apagonia'],
         ['k' => 'recta', 'id' => 'UC0qVV5AwJR2L8vPlQjhatJw', 'cat' => 'deportes', 'sub' => 'Béisbol · Recta Al Pecho'],
