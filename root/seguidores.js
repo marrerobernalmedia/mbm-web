@@ -4,7 +4,7 @@
    editar este archivo y hacer push. */
 window.SEGUIDORES = {
   "actualizado": "2026-12-07",
-  "fb": {"larisa":593241,"lacosa":177264,"recta":74032,"elhome":22584,"mba":5207,"cuero":2595,"welcome":5947,"mbm":2403,"eliam":11930,"nadie":11968,"chamaquitos":146,"cubaencasa":101},
+  "fb": {"larisa":593241,"lacosa":177264,"recta":74032,"elhome":22584,"mba":5207,"cuero":2595,"welcome":5947,"mbm":2403,"eliam":11930,"nadie":11968,"chamaquitos":146,"cubaencasa":129},
   "ig": {"larisa":50494,"lacosa":31277,"mbm":10473,"recta":9545,"welcome":3739,"elhome":4366,"nadie":122,"cuero":23,"mba":222,"eliam":7136,"chamaquitos":10,"cubaencasa":15},
   "yt": {"larisa":92867,"recta":19268,"lacosa":14716,"elhome":3871,"welcome":3202,"mbm":83,"chamaquitos":51,"cubaencasa":59}
 };
