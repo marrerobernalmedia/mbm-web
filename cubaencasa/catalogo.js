@@ -465,7 +465,8 @@
     if (!cs.length) { app.appendChild(el('p', 'vacio g', 'Estamos cargando esta sección. Vuelve en unos minutos.')); return; }
     var top = [].concat.apply([], cs.map(function (c) { return c.largos; })).sort(function (a, b) { return (b.v.n || 0) - (a.v.n || 0); });
     if (top.length) app.appendChild(heroe(mas(top, 4).map(function (x) { return { x: x, eti: 'Lo Más Visto · ' + x.c.title }; })));
-    if (cs.length > 1) { var m = el('div', 'marcas g'); cs.forEach(function (c) { m.appendChild(marca(c)); }); app.appendChild(m); }
+    if (cs.length > 1 && k !== 'humor') { var m = el('div', 'marcas g'); // en Humor no van los botones grandes de cada canal: se navega por cómicos, shows y listas (Eliam, 8-dic-2026)
+      cs.forEach(function (c) { m.appendChild(marca(c)); }); app.appendChild(m); }
     var ult = k === 'humor' && filaUltimo(); if (ult) app.appendChild(ult);
     var dm = k === 'musica' && documentales(); if (dm) app.appendChild(dm);
     var ka = k === 'chamaquitos' && karaokes(); if (ka) app.appendChild(ka);
