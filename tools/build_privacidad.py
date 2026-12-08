@@ -14,8 +14,8 @@ DIRECCION_EN = "3455 W Craig Rd, Ste D, North Las Vegas, Nevada, USA"
 APPS = {
     "elhome": dict(nombre="El Home de la Risa", bg="#0c0a0d", card="#17141a", line="#2a2530", fg="#f4efe6",
                    mute="#a59fae", acc="#9be22d", accfg="#111", ico="../icons/icon-192.png",
-                   que_es="la app de El Home de la Risa: los shows de humor cubano de la red Marrero Bernal Media (La Risa es Cosa Seria, Welcome to Apagonia, La Cosa es de Risa y más), con los capítulos, los humoristas y los próximos estrenos",
-                   what_is="the El Home de la Risa app: the Cuban comedy shows of the Marrero Bernal Media network (La Risa es Cosa Seria, Welcome to Apagonia, La Cosa es de Risa and more), with episodes, comedians and upcoming premieres",
+                   que_es="la app de El Home de la Risa: los shows de humor cubano de la red Marrero Bernal Media (La Risa es Cosa Seria, La Cosa es de Risa y más), con los capítulos, los humoristas y los próximos estrenos",
+                   what_is="the El Home de la Risa app: the Cuban comedy shows of the Marrero Bernal Media network (La Risa es Cosa Seria, La Cosa es de Risa and more), with episodes, comedians and upcoming premieres",
                    local_es="", local_en=""),
     "recta": dict(nombre="Recta Al Pecho", bg="#0a1424", card="#14243d", line="#233654", fg="#f3efe6",
                   mute="#9aa8bd", acc="#d22630", accfg="#fff", ico="../icons/icon-192.png",
