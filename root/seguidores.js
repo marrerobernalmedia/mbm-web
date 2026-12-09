@@ -3,10 +3,10 @@
    (Facebook e Instagram) y con vidIQ (YouTube). No editar a mano los sitios:
    editar este archivo y hacer push. */
 window.SEGUIDORES = {
-  "actualizado": "2026-12-08",
-  "fb": {"larisa":594106,"lacosa":177487,"recta":74074,"elhome":22922,"mba":5207,"cuero":4341,"welcome":5948,"mbm":2404,"eliam":11930,"nadie":12150,"chamaquitos":171,"cubaencasa":129},
-  "ig": {"larisa":50482,"lacosa":31277,"mbm":10476,"recta":9546,"welcome":3752,"elhome":4385,"nadie":200,"cuero":24,"mba":222,"eliam":7136,"chamaquitos":15,"cubaencasa":16},
-  "yt": {"larisa":92885,"recta":19270,"lacosa":14731,"elhome":0,"cuero":3212,"mbm":88,"chamaquitos":53,"cubaencasa":66}
+  "actualizado": "2026-12-09",
+  "fb": {"larisa":594696,"lacosa":177820,"recta":74124,"elhome":23082,"mba":5207,"cuero":6746,"welcome":5951,"mbm":2404,"eliam":11930,"nadie":12480,"chamaquitos":171,"cubaencasa":129},
+  "ig": {"larisa":50481,"lacosa":31271,"mbm":10479,"recta":9547,"welcome":3753,"elhome":4399,"nadie":207,"cuero":24,"mba":222,"eliam":7135,"chamaquitos":15,"cubaencasa":16},
+  "yt": {"larisa":92901,"recta":19277,"lacosa":14742,"elhome":0,"cuero":3218,"mbm":94,"chamaquitos":52,"cubaencasa":70}
 };
 (function(){
   var S=window.SEGUIDORES, RED=["larisa","lacosa","recta","elhome","welcome","mbm","cuero","nadie","chamaquitos","cubaencasa","eliam","mba"]; /* cubaencasa desde el 29-nov-2026 */ /* chamaquitos desde el 22-nov-2026 */ /* eliam y mba suman a la red desde el 16-nov-2026 (pedido de Eliam) */
