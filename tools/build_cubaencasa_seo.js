@@ -37,6 +37,7 @@ for (const c of canales) {
   c.todos = Object.keys(c.videos).map(id => ({ c, id, v: c.videos[id] }));
   c.todos.forEach(x => { if (!porVideo[x.id]) porVideo[x.id] = x; });
   c.largos = c.todos.filter(largo).filter(x => !enVivo(x)).sort(porVistas);
+  c.largos.sort((a, b) => (TRAILER_EXTRA.has(b.id) ? 1 : 0) - (TRAILER_EXTRA.has(a.id) ? 1 : 0)); // tráiler de Si de Cuero primero
   const visto = {};
   c.cols = c.lists.map(l => ({ c, id: l.id, t: l.t, i: l.i || "", xs: l.v.filter(id => c.videos[id]).map(id => ({ c, id, v: c.videos[id] })).sort(porVistas) }))
     .filter(l => { const k = l.t + "|" + l.xs.length; if (!l.xs.length || visto[k]) return false; visto[k] = 1; return true; });

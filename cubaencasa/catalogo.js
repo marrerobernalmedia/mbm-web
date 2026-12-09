@@ -198,6 +198,7 @@
       c.todos = Object.keys(c.videos).map(function (id) { return { c: c, id: id, v: c.videos[id] }; });
       c.todos.forEach(function (x) { if (!porVideo[x.id]) porVideo[x.id] = x; });
       c.largos = c.todos.filter(largo).filter(function (x) { return !enVivo(x); }).sort(function (a, b) { return (b.v.n || 0) - (a.v.n || 0); });
+      c.largos.sort(function (a, b) { return (TRAILER_EXTRA[b.id] ? 1 : 0) - (TRAILER_EXTRA[a.id] ? 1 : 0); }); // el tráiler de Si de Cuero va primero que la canción (Eliam, 9-dic-2026)
       var visto = {};
       c.cols = c.lists.map(function (l) {
         var xs = l.v.filter(function (id) { return c.videos[id]; }).map(function (id) { return { c: c, id: id, v: c.videos[id] }; })
