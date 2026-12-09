@@ -175,7 +175,9 @@
   }
   function mini(id, alta) { return 'https://i.ytimg.com/vi/' + id + '/' + (alta ? 'maxresdefault' : 'mqdefault') + '.jpg'; }
   function sub(c) { return 'https://www.youtube.com/channel/' + c.id + '?sub_confirmation=1'; }
-  function largo(x) { return !x.v.s || x.v.s > (x.c.cat === 'chamaquitos' || x.c.cat === 'musica' ? 60 : x.c.k === 'cuero' ? 120 : 180); } // una canción de 2-3 minutos no es un corto
+  // Tráilers de otros canales que sí se muestran (Eliam, 9-dic-2026): el de Si de Cuero va en su canal y en la sección Tráilers.
+  var TRAILER_EXTRA = { 'qjE3k0aGVBE': 'Humor' };
+  function largo(x) { return !!TRAILER_EXTRA[x.id] || !x.v.s || x.v.s > (x.c.cat === 'chamaquitos' || x.c.cat === 'musica' ? 60 : x.c.k === 'cuero' ? 120 : 180); } // una canción de 2-3 minutos no es un corto
 
   function prepara() {
     canales.forEach(function (c) {
@@ -378,7 +380,9 @@
       c.cols.filter(function (l) { return re.test(l.t); }).forEach(function (l) { l.xs.forEach(function (x) { if (!v[x.id]) { v[x.id] = 1; xs.push(x); } }); });
       return xs.sort(function (a, b) { return a.v.d < b.v.d ? 1 : a.v.d > b.v.d ? -1 : 0; });
     }
-    var g = [['Tráilers de Humor', junta(/risa|humor|apagonia|cuero/i), 'Humor'], ['Tráilers de Deportes', junta(/recta|b[eé]isbol|pelota|deporte/i), 'Deportes']].filter(function (p) { return p[1].length; });
+    function extra(cat) { return Object.keys(TRAILER_EXTRA).filter(function (id) { return TRAILER_EXTRA[id] === cat && porVideo[id]; }).map(function (id) { return porVideo[id]; }); }
+    function une(a, b) { var v = {}; return a.concat(b).filter(function (x) { if (v[x.id]) return false; v[x.id] = 1; return true; }).sort(function (a, b) { return a.v.d < b.v.d ? 1 : a.v.d > b.v.d ? -1 : 0; }); }
+    var g = [['Tráilers de Humor', une(junta(/risa|humor|apagonia|cuero/i), extra('Humor')), 'Humor'], ['Tráilers de Deportes', junta(/recta|b[eé]isbol|pelota|deporte/i), 'Deportes']].filter(function (p) { return p[1].length; });
     var lam = g.map(function (p) { return { x: p[1][0], eti: 'Tráiler · ' + p[2] }; });
     if (lam.length) { var h = heroe(lam); [].forEach.call(h.querySelectorAll('h1,h2,h3,.tit'), function (e) { e.textContent = e.textContent.split('👉')[0].trim(); }); app.appendChild(h); }
     g.forEach(function (p) { app.appendChild(fila(p[0], mas(p[1], 60).map(function (x) { return tarjeta(x); }))); });

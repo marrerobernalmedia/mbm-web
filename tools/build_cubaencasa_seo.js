@@ -25,7 +25,8 @@ const corto = t => t.split("|")[0].split("—")[0].trim();
 const titulo = t => t !== t.toUpperCase() ? t : t.toLowerCase().replace(/(^|\s)([a-záéíóúñü])/g, (m, a, b) => a + b.toUpperCase()).replace(/\s(De|Del|La|Las|El|Los|Y|En|Que)(?=\s)/g, m => m.toLowerCase());
 const n = x => x.v.n || 0, porVistas = (a, b) => n(b) - n(a), porFecha = (a, b) => a.v.d < b.v.d ? 1 : a.v.d > b.v.d ? -1 : 0;
 const enVivo = x => x.c.cat === "deportes" && !!x.v.e && (/juego completo|en vivo|🔴|\bpartido/i.test(x.v.t) || x.v.s > 12000);
-const largo = x => !x.v.s || x.v.s > (x.c.cat === "chamaquitos" || x.c.cat === "musica" ? 60 : x.c.k === "cuero" ? 120 : 180);
+const TRAILER_EXTRA = new Set(["qjE3k0aGVBE"]); // tráiler de Si de Cuero: sí va en su canal (Eliam, 9-dic-2026)
+const largo = x => TRAILER_EXTRA.has(x.id) || !x.v.s || x.v.s > (x.c.cat === "chamaquitos" || x.c.cat === "musica" ? 60 : x.c.k === "cuero" ? 120 : 180);
 const thumb = id => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 
 // Catálogo, igual que prepara() en catalogo.js
