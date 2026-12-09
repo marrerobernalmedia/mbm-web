@@ -4,7 +4,7 @@
   <div class="wrap">
     <div class="kicker">Productora audiovisual · Las Vegas</div>
     <h1>Historias que llegan al corazón de <em>nuestra gente</em>.</h1>
-    <p class="lead">Marrero Bernal Media es una productora con experiencia en el mercado latino: producimos, editamos y distribuimos contenido. Con seis canales de YouTube y más de <span data-seg="tot.todo" data-fmt="mil">1,133,000</span> seguidores entre Facebook, Instagram y YouTube, no solo hacemos tu video: sabemos hacerlo llegar.</p>
+    <p class="lead">Marrero Bernal Media es una productora con experiencia en el mercado latino: producimos, editamos y distribuimos contenido. Con siete canales de YouTube y más de <span data-seg="tot.todo" data-fmt="mil">1,133,000</span> seguidores entre Facebook, Instagram y YouTube, no solo hacemos tu video: sabemos hacerlo llegar.</p>
     <div class="ctas">
       <a class="btn btn-acc" href="#contacto">Cuéntanos tu proyecto</a>
       <a class="btn btn-ghost" href="#red">Conoce la red ↓</a>
@@ -27,7 +27,7 @@
   <div class="wrap">
     <div class="kicker">La red</div>
     <h2>Una audiencia propia, construida semana a semana.</h2>
-    <p class="lead">Seis canales de YouTube, cinco con estreno fijo cada semana, y páginas de Facebook e Instagram que suman más de <span data-seg="tot.metaRed" data-fmt="mil">1,000,000</span> seguidores. Todo producido por nosotros.</p>
+    <p class="lead">Siete canales de YouTube con estrenos todas las semanas, y páginas de Facebook e Instagram que suman más de <span data-seg="tot.metaRed" data-fmt="mil">1,000,000</span> seguidores. Todo producido por nosotros.</p>
     <div class="red-grid">
       <a class="ch" href="https://www.youtube.com/@LaRisaEsCosaSeria?sub_confirmation=1" target="_blank" rel="noopener">
         <div class="cover" style="background-image:url(<?php echo esc_url(get_theme_file_uri('img/risa.jpg')); ?>)"></div>
@@ -40,6 +40,10 @@
       <a class="ch" href="https://www.lcedr.com" target="_blank" rel="noopener">
         <div class="cover" style="background-image:url(<?php echo esc_url(get_theme_file_uri('img/cosa.jpg')); ?>)"></div>
         <div class="body"><img class="av" src="<?php echo esc_url(get_theme_file_uri('img/av_cosa.jpg')); ?>" alt="La Cosa Es De Risa"><div><h3>La Cosa Es De Risa</h3><p>El noticiero oficial de Apagonia. Domingos.</p><span class="n"><span data-seg="yt.lacosa">14K</span> en YouTube · <span data-seg="fb.lacosa">175K</span> en Facebook · <span data-seg="ig.lacosa">31K</span> en Instagram</span></div></div>
+      </a>
+      <a class="ch" href="https://www.youtube.com/@SiDeCueroSeTrata?sub_confirmation=1" target="_blank" rel="noopener">
+        <div class="cover" style="background-image:url(<?php echo esc_url(get_theme_file_uri('img/cuero.jpg')); ?>)"></div>
+        <div class="body"><img class="av" src="<?php echo esc_url(get_theme_file_uri('img/av_cuero.jpg')); ?>" alt="Si de Cuero se Trata"><div><h3>Si de Cuero se Trata</h3><p>El roast cubano. Estreno del piloto: viernes 18 de diciembre.</p><span class="n"><span data-seg="yt.cuero">3.2K</span> en YouTube · <span data-seg="fb.cuero">4.3K</span> en Facebook</span></div></div>
       </a>
       <a class="ch" href="https://www.elhomedelarisa.com" target="_blank" rel="noopener">
         <div class="cover" style="background-image:url(<?php echo esc_url(get_theme_file_uri('img/home.jpg')); ?>)"></div>
@@ -195,7 +199,7 @@
       <a class="wk" style="background-image:url(<?php echo esc_url(get_theme_file_uri('img/recta.jpg')); ?>)" href="https://www.youtube.com/@RectaAlPecho?sub_confirmation=1" target="_blank" rel="noopener"><div><b>Recta Al Pecho</b><span>Programa de entrevistas · set, grabación y distribución</span></div></a>
       <a class="wk" style="background-image:url(<?php echo esc_url(get_theme_file_uri('img/cosa.jpg')); ?>)" href="https://www.lcedr.com" target="_blank" rel="noopener"><div><b>La Cosa Es De Risa</b><span>Apagonia Hoy, el noticiero, y los segmentos de Bacallao Sin Pan, el Despingovery y más · formato propio</span></div></a>
       <a class="wk" style="background-image:url(<?php echo esc_url(get_theme_file_uri('img/home.jpg')); ?>)" href="https://www.elhomedelarisa.com" target="_blank" rel="noopener"><div><b>El Home de la Risa</b><span>La marca que agrupa todas nuestras producciones de humor</span></div></a>
-      <a class="wk" style="background-image:url(<?php echo esc_url(get_theme_file_uri('img/cuero.jpg')); ?>)" href="https://www.lcedr.com" target="_blank" rel="noopener"><div><b>Si de Cuero se Trata · Estreno 18 de diciembre</b><span>El roast cubano · formato propio</span></div></a>
+      <a class="wk" style="background-image:url(<?php echo esc_url(get_theme_file_uri('img/cuero.jpg')); ?>)" href="https://www.youtube.com/@SiDeCueroSeTrata?sub_confirmation=1" target="_blank" rel="noopener"><div><b>Si de Cuero se Trata · Estreno 18 de diciembre</b><span>El roast cubano · formato propio</span></div></a>
       <a class="wk" style="background-image:url(<?php echo esc_url(get_theme_file_uri('img/ansn.jpg') . '?v=2'); ?>)" href="https://www.facebook.com/aquinoserienadie/" target="_blank" rel="noopener"><div><b>Aquí No Se Ríe Nadie · Primavera 2027</b><span>El duelo cubano: el que se ríe, toma · formato propio</span></div></a>
       <a class="wk" style="background-image:url(<?php echo esc_url(get_theme_file_uri('img/chamaquitos.jpg')); ?>)" href="https://www.chamaquitos.com/" target="_blank" rel="noopener"><div><b>Chamaquitos</b><span>Canciones infantiles animadas · producción con IA, música y animación</span></div></a>
       <a class="wk" style="background-image:url(<?php echo esc_url(get_theme_file_uri('img/cubaencasa.jpg')); ?>)" href="https://www.cubaencasa.com/" target="_blank" rel="noopener"><div><b>Cuba en Casa</b><span>El portal del entretenimiento cubano · diseño, catálogo y desarrollo web propios</span></div></a>
@@ -206,12 +210,12 @@
 <section id="nosotros" class="about" style="background:var(--bg2);border-block:1px solid var(--line)">
   <div class="wrap">
     <div class="marcas">
-      <a href="https://www.youtube.com/@LaRisaEsCosaSeria?sub_confirmation=1" target="_blank" rel="noopener"><img src="<?php echo esc_url(get_theme_file_uri('img/marcas/larisa.png')); ?>" alt="La Risa es Cosa Seria"></a><a href="https://www.youtube.com/@RectaAlPecho?sub_confirmation=1" target="_blank" rel="noopener"><img src="<?php echo esc_url(get_theme_file_uri('img/marcas/recta.png')); ?>" alt="Recta Al Pecho"></a><a href="https://www.youtube.com/channel/UCsLPvvD_UDgwo91eeUOZUSQ?sub_confirmation=1" target="_blank" rel="noopener"><img src="<?php echo esc_url(get_theme_file_uri('img/marcas/lacosa.png')); ?>" alt="La Cosa Es De Risa"></a><a href="https://www.youtube.com/@marrerobernalmedia?sub_confirmation=1" target="_blank" rel="noopener"><img src="<?php echo esc_url(get_theme_file_uri('img/marcas/mbentv.png')); ?>" alt="MB en TV · tráileres de Marrero Bernal Media"></a><a href="https://www.facebook.com/sidecuerosetrata" target="_blank" rel="noopener"><img src="<?php echo esc_url(get_theme_file_uri('img/marcas/cuero.png')); ?>" alt="Si de Cuero se Trata"></a><a href="https://www.chamaquitos.com/" target="_blank" rel="noopener"><img src="<?php echo esc_url(get_theme_file_uri('img/marcas/chamaquitos.png')); ?>" alt="Chamaquitos"></a>
+      <a href="https://www.youtube.com/@LaRisaEsCosaSeria?sub_confirmation=1" target="_blank" rel="noopener"><img src="<?php echo esc_url(get_theme_file_uri('img/marcas/larisa.png')); ?>" alt="La Risa es Cosa Seria"></a><a href="https://www.youtube.com/@RectaAlPecho?sub_confirmation=1" target="_blank" rel="noopener"><img src="<?php echo esc_url(get_theme_file_uri('img/marcas/recta.png')); ?>" alt="Recta Al Pecho"></a><a href="https://www.youtube.com/channel/UCsLPvvD_UDgwo91eeUOZUSQ?sub_confirmation=1" target="_blank" rel="noopener"><img src="<?php echo esc_url(get_theme_file_uri('img/marcas/lacosa.png')); ?>" alt="La Cosa Es De Risa"></a><a href="https://www.youtube.com/@marrerobernalmedia?sub_confirmation=1" target="_blank" rel="noopener"><img src="<?php echo esc_url(get_theme_file_uri('img/marcas/mbentv.png')); ?>" alt="MB en TV · tráileres de Marrero Bernal Media"></a><a href="https://www.youtube.com/@SiDeCueroSeTrata?sub_confirmation=1" target="_blank" rel="noopener"><img src="<?php echo esc_url(get_theme_file_uri('img/marcas/cuero.png')); ?>" alt="Si de Cuero se Trata"></a><a href="https://www.chamaquitos.com/" target="_blank" rel="noopener"><img src="<?php echo esc_url(get_theme_file_uri('img/marcas/chamaquitos.png')); ?>" alt="Chamaquitos"></a>
     </div>
     <div>
       <div class="kicker">Nosotros</div>
       <h2>Una productora con la mirada de un director.</h2>
-      <p class="lead">Marrero Bernal Media LLC nace en Las Vegas con <a href="https://www.imdb.com/name/nm3952887/" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px">Eliam Marrero Bernal</a> como productor: director y director de fotografía con créditos en cine y televisión. Lo que empezó como un canal de humor cubano es hoy una red de seis canales, siete páginas en Meta y un equipo de producción que estrena contenido todas las semanas del año.</p>
+      <p class="lead">Marrero Bernal Media LLC nace en Las Vegas con <a href="https://www.imdb.com/name/nm3952887/" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px">Eliam Marrero Bernal</a> como productor: director y director de fotografía con créditos en cine y televisión. Lo que empezó como un canal de humor cubano es hoy una red de siete canales, siete páginas en Meta y un equipo de producción que estrena contenido todas las semanas del año.</p>
       <p class="lead" style="margin-top:14px">Trabajamos con el mismo rigor para un capítulo de nuestra serie que para el comercial de un cliente: guion, luz, sonido, ritmo y, sobre todo, saber a quién le hablamos.</p>
       <div class="creds">
         <span>Dirección y fotografía</span><a href="https://www.imdb.com/name/nm3952887/" target="_blank" rel="noopener"><span>Créditos en IMDb ↗</span></a><span>Piloto FAA Part 107</span><span>Las Vegas · Miami</span><span>Español e inglés</span>

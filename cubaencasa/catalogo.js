@@ -4,7 +4,7 @@
   var CATS = [['', 'Inicio'], ['humor', 'Humor'], ['deportes', 'Deportes'], ['musica', 'Música'], ['chamaquitos', 'Infantiles'], ['trailers', 'Tráilers']];
   var TV = document.documentElement.classList.contains('tv') || /CECTV/.test(navigator.userAgent);
   // Las entradas gratis a las grabaciones (las mismas de El Home) no van en el menú: tienen su boleto dorado arriba, junto a las redes. En el televisor no van.
-  var COLOR = { cubaencasa: ['#1F4E9C', '#8E1F2F'], larisa: ['#8E1F2F', '#2A1D15'], elhome: ['#2A1D15', '#0E0A08'], lacosa: ['#8FD19E', '#2E7D4F'], welcome: ['#5B3A8E', '#1B1230'], recta: ['#1F4E9C', '#0E1E3D'], chamaquitos: ['#E8AE3C', '#C2541D'], mbm: ['#444', '#111'] };
+  var COLOR = { cubaencasa: ['#1F4E9C', '#8E1F2F'], larisa: ['#8E1F2F', '#2A1D15'], elhome: ['#2A1D15', '#0E0A08'], lacosa: ['#8FD19E', '#2E7D4F'], welcome: ['#5B3A8E', '#1B1230'], cuero: ['#8A4B22', '#141110'], recta: ['#1F4E9C', '#0E1E3D'], chamaquitos: ['#E8AE3C', '#C2541D'], mbm: ['#444', '#111'] };
   var canales = [], porK = {}, porLista = {}, porVideo = {}, porProx = {}, vistos = {}, reloj, arrastro = false;
   // Direcciones propias (indexables) de cada vista: /humor/, /humorista/<nombre>/, /show/<nombre>/, /canal/<nombre>/.
   // tools/build_cubaencasa_seo.js genera la página de cada una con las mismas reglas; si cambian aquí, cambian allá.
@@ -435,7 +435,7 @@
 
   function inicio() {
     var red = canales.filter(function (c) { return c.cat !== 'trailers'; });
-    var lam = ['cubaencasa', 'larisa', 'recta', 'lacosa', 'elhome', 'welcome', 'chamaquitos'].map(function (k) { var c = porK[k], u = c && ultimo(c)[0]; return u && { x: u, eti: 'Estreno · ' + c.title }; }).filter(Boolean)
+    var lam = ['cubaencasa', 'larisa', 'recta', 'lacosa', 'cuero', 'elhome', 'welcome', 'chamaquitos'].map(function (k) { var c = porK[k], u = c && ultimo(c)[0]; return u && { x: u, eti: 'Estreno · ' + c.title }; }).filter(Boolean)
       .sort(function (a, b) { return a.x.v.d < b.x.v.d ? 1 : a.x.v.d > b.x.v.d ? -1 : 0; }); // en orden de estreno, el más nuevo primero, no por canal (Eliam, 6-dic-2026)
     if (lam.length) app.appendChild(heroe(lam));
     var m = el('div', 'marcas g'); red.forEach(function (c) { m.appendChild(marca(c)); }); if (red.length !== canales.length) m.appendChild(marcaTrailers()); app.appendChild(m);
