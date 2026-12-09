@@ -175,7 +175,7 @@
   }
   function mini(id, alta) { return 'https://i.ytimg.com/vi/' + id + '/' + (alta ? 'maxresdefault' : 'mqdefault') + '.jpg'; }
   function sub(c) { return 'https://www.youtube.com/channel/' + c.id + '?sub_confirmation=1'; }
-  function largo(x) { return !x.v.s || x.v.s > (x.c.cat === 'chamaquitos' || x.c.cat === 'musica' ? 60 : 180); } // una canción de 2-3 minutos no es un corto
+  function largo(x) { return !x.v.s || x.v.s > (x.c.cat === 'chamaquitos' || x.c.cat === 'musica' ? 60 : x.c.k === 'cuero' ? 120 : 180); } // una canción de 2-3 minutos no es un corto
 
   function prepara() {
     canales.forEach(function (c) {
