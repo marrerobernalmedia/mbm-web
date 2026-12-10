@@ -68,6 +68,15 @@ h2 span{color:var(--rojo)}
 .historia{max-width:65ch;margin:0 auto;font-size:19px}
 .historia p{margin:0 0 14px}
 .padres{background:#fff;border:3px dashed var(--turquesa);border-radius:20px;padding:18px 22px;max-width:65ch;margin:26px auto 0;font-size:17px}
+.app{background:var(--marino);color:#fff}
+.app .caja{display:flex;align-items:center;gap:28px;max-width:900px;margin:0 auto}
+.app .icono{width:150px;height:150px;border-radius:32px;flex:none;box-shadow:0 6px 0 rgba(0,0,0,.3)}
+.app h2{color:#fff;text-align:left}
+.app h2 span{color:var(--amarillo)}
+.app p{margin:6px 0 18px;font-size:19px}
+.app ul{margin:0 0 20px;padding-left:22px;font-size:18px}
+.btn.app-btn{background:var(--amarillo);color:var(--marino)}
+@media (max-width:640px){.app .caja{flex-direction:column;text-align:center}.app h2{text-align:center}.app ul{text-align:left;display:inline-block}}
 footer{background:var(--marino);color:#fff;text-align:center;padding-block:28px}
 footer a{color:var(--amarillo)}
 footer small{display:block;opacity:.8;margin-top:8px;font-size:14px}
@@ -80,6 +89,7 @@ footer small{display:block;opacity:.8;margin-top:8px;font-size:14px}
     <p class="lema">Canciones infantiles animadas con los niños del barrio</p>
     <div class="botones">
       <a class="btn yt" href="#videoclips">▶ Ver los videoclips</a>
+      <a class="btn app-btn" href="https://www.cubaencasa.com">📲 Descarga la app Cuba en Casa</a>
       <a class="btn fb" href="https://www.youtube.com/@chamaquitotv?sub_confirmation=1">Suscríbete en YouTube</a>
       <a class="btn fb" href="https://www.facebook.com/ChamaquitoTV/">Síguenos en Facebook</a>
     </div>
@@ -87,7 +97,7 @@ footer small{display:block;opacity:.8;margin-top:8px;font-size:14px}
 </header>
 
 <nav class="menu"><div class="wrap">
-  <a href="#personajes">Personajes</a><a href="#videoclips">Videoclips</a><a href="#historia">Nuestra historia</a>
+  <a href="#personajes">Personajes</a><a href="#videoclips">Videoclips</a><a href="#historia">Nuestra historia</a><a href="#app">📲 La app</a>
 </div></nav>
 
 <main>
@@ -105,6 +115,20 @@ footer small{display:block;opacity:.8;margin-top:8px;font-size:14px}
   <div class="vgrid" id="videos"></div>
 </div></section>
 
+<section id="app" class="app"><div class="wrap"><div class="caja">
+  <img class="icono" src="https://www.cubaencasa.com/img/icono-512.png" alt="Cuba en Casa" width="150" height="150" loading="lazy">
+  <div>
+    <h2>Todos los Chamaquitos en <span>Cuba en Casa</span></h2>
+    <p>Descarga gratis la app Cuba en Casa y ten todos los videoclips y los karaokes de Chamaquitos juntos en un solo lugar, en el teléfono, la tableta o el televisor.</p>
+    <ul>
+      <li>Los videoclips y karaokes para cantar con tus hijos</li>
+      <li>Humor, música, deportes y mucha más programación hecha para los latinos, y sobre todo para los cubanos</li>
+      <li>Gratis</li>
+    </ul>
+    <a class="btn app-btn" href="https://www.cubaencasa.com">📲 Descárgala gratis</a>
+  </div>
+</div></div></section>
+
 <section id="historia"><div class="wrap">
   <h2>Nuestra <span>historia</span></h2>
   <div class="historia">
@@ -117,7 +141,7 @@ footer small{display:block;opacity:.8;margin-top:8px;font-size:14px}
 </main>
 
 <footer><div class="wrap">
-  <a href="https://www.youtube.com/@chamaquitotv?sub_confirmation=1">YouTube</a> · <a href="https://www.facebook.com/ChamaquitoTV/">Facebook</a> · <a href="https://www.instagram.com/chamaquito.tv/">Instagram</a>
+  <a href="https://www.youtube.com/@chamaquitotv?sub_confirmation=1">YouTube</a> · <a href="https://www.facebook.com/ChamaquitoTV/">Facebook</a> · <a href="https://www.instagram.com/chamaquito.tv/">Instagram</a> · <a href="https://www.cubaencasa.com">App Cuba en Casa</a>
   <small>© 2026 Chamaquitos · Una producción de <a href="https://www.marrerobernalmedia.com">Marrero Bernal Media</a></small>
 </div></footer>
 
