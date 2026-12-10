@@ -261,12 +261,13 @@
   function filaProgramasRecta() {
     var ls = PROG_RECTA.map(function (id) { return porLista[id]; }).filter(function (l) { return l && l.xs.length; });
     if (!ls.length) return null;
-    return fila('Colección Recta Al Pecho', ls.map(function (l) {
-      var a = el('a', 'v prog'); a.href = dir('l=' + l.id); a.title = corto(l.t);
-      var m = el('div', 'mini'), im = el('img'); im.loading = 'lazy'; im.decoding = 'async'; im.alt = ''; im.src = '/img/recta-programas/' + l.id + '.jpg'; m.appendChild(im); a.appendChild(m);
-      a.appendChild(el('div', 'tit', corto(l.t))); a.appendChild(el('div', 'meta', l.xs.length + ' videos'));
-      return a;
-    }));
+    return fila('Colección Recta Al Pecho', ls.map(programa));
+  }
+  function programa(l) { // tarjeta cuadrada con la portada del programa (la misma del inicio)
+    var a = el('a', 'v prog'); a.href = dir('l=' + l.id); a.title = corto(l.t);
+    var m = el('div', 'mini'), im = el('img'); im.loading = 'lazy'; im.decoding = 'async'; im.alt = ''; im.src = '/img/recta-programas/' + l.id + '.jpg'; m.appendChild(im); a.appendChild(m);
+    a.appendChild(el('div', 'tit', corto(l.t))); a.appendChild(el('div', 'meta', l.xs.length + ' videos'));
+    return a;
   }
   function esShow(l) { return !/^\s*recta al pecho\s*[—-]/i.test(l.t) && l.xs.length > 1; } // los shows de Recta, sin las listas viejas «RECTA AL PECHO — …"
 
@@ -523,8 +524,13 @@
     if (c.largos.length) app.appendChild(fila('Lo Más Visto', mas(c.largos).map(function (x, n) { return tarjeta(x, { num: n < 10 ? n + 1 : 0 }); })));
     var u = ultimo(c); if (u.length > 6) app.appendChild(fila('Lo Último', mas(u, 16).map(function (x) { return tarjeta(x); })));
     if (c.cols.length) {
-      var f = el('section', 'fila g'); f.appendChild(el('h2', null, 'Colecciones'));
-      var r = el('div', 'rejilla'); c.cols.forEach(function (l) { r.appendChild(coleccion(l)); }); f.appendChild(r); app.appendChild(f);
+      var f = el('section', 'fila g'); f.appendChild(el('h2', null, c.k === 'recta' ? 'Colección Recta Al Pecho' : 'Colecciones'));
+      var r = el('div', 'rejilla'), cl = c.cols;
+      if (c.k === 'recta') { // Recta: las portadas de los programas, en el orden de YouTube
+        cl = cl.slice().sort(function (a, b) { var i = PROG_RECTA.indexOf(a.id), j = PROG_RECTA.indexOf(b.id); return (i < 0 ? 99 : i) - (j < 0 ? 99 : j); });
+        r.className = 'rejilla progs';
+      }
+      cl.forEach(function (l) { r.appendChild(c.k === 'recta' && PROG_RECTA.indexOf(l.id) >= 0 ? programa(l) : coleccion(l)); }); f.appendChild(r); app.appendChild(f);
     }
   }
   function lista(l) {
