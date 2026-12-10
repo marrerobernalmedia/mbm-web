@@ -253,6 +253,19 @@
     xs.sort(function (a, b) { return a.v.d < b.v.d ? 1 : a.v.d > b.v.d ? -1 : 0; }); // del más nuevo al más viejo
     return fila('Documentales de la Música Cubana', xs.map(function (x) { return tarjeta(x); }), l ? dir('l=' + l.id) : dir('cat=musica'));
   }
+  // Los programas de Recta Al Pecho (sus «Pódcasts» de YouTube) con su portada cuadrada y en el mismo orden que en YouTube (Eliam, 9-dic-2026).
+  // Las portadas se copiaron a /img/recta-programas/; un programa nuevo se añade aquí en su lugar con su portada.
+  var PROG_RECTA = ["PLOjbIbSNSkpaffFuDT5aqRHWZn1SfHxx0", "PLXRpxyvduDww", "PLSvwimT9ar0Q", "PLL6ju6LwgKpE", "PLOjbIbSNSkpaklK2qZ1AN2jpyLQl60gx1", "PLOjbIbSNSkpYdErSWL2VKBtveR8vi0n4A", "PLOjbIbSNSkpZLZbyzlR7vcP3GvUI6nniX", "PLN7erGBXX5QE", "PLOjbIbSNSkpZYsSbf2bfvWmy9djxQx5OI", "PLegbDRwbXv3I", "PLP2OLNyjRaqo", "PLOjbIbSNSkpbdSugKXqGoIBOyHv8MfGYd", "PLOjbIbSNSkpZIKaW0Z3b34T_Cms5hGO__"];
+  function filaProgramasRecta() {
+    var ls = PROG_RECTA.map(function (id) { return porLista[id]; }).filter(function (l) { return l && l.xs.length; });
+    if (!ls.length) return null;
+    return fila('Los Programas de Recta Al Pecho', ls.map(function (l) {
+      var a = el('a', 'v prog'); a.href = dir('l=' + l.id); a.title = corto(l.t);
+      var m = el('div', 'mini'), im = el('img'); im.loading = 'lazy'; im.decoding = 'async'; im.alt = ''; im.src = '/img/recta-programas/' + l.id + '.jpg'; m.appendChild(im); a.appendChild(m);
+      a.appendChild(el('div', 'tit', corto(l.t))); a.appendChild(el('div', 'meta', l.xs.length + ' videos'));
+      return a;
+    }));
+  }
   function esShow(l) { return !/^\s*recta al pecho\s*[—-]/i.test(l.t) && l.xs.length > 1; } // los shows de Recta, sin las listas viejas «RECTA AL PECHO — …"
 
   function diaEstreno(t) {
@@ -453,6 +466,7 @@
       var xs = [].concat.apply([], red.filter(function (c) { return c.cat === p[0]; }).map(function (c) { return c.largos; })).sort(function (a, b) { return (b.v.n || 0) - (a.v.n || 0); });
       xs.sort(porFecha); // infantiles, pelota y música: del más nuevo al más viejo (Eliam, 9-dic-2026)
       if (xs.length) app.appendChild(fila(p[1], mas(xs, 20).map(function (x) { return tarjeta(x, { canal: 1 }); }), dir('cat=' + p[0])));
+      if (p[0] === 'deportes') { var pr = filaProgramasRecta(); if (pr) app.appendChild(pr); }
       if (p[0] === 'musica') { var dm = documentales(); if (dm) app.appendChild(dm); }
       if (p[0] === 'chamaquitos') { var ka = karaokes(); if (ka) app.appendChild(ka); }
     });
@@ -482,6 +496,7 @@
     if (k === 'humor' && temporadas.length) app.appendChild(filaTemporadas());
     var comp = k === 'humor' && filaCompilatorios(); if (comp) app.appendChild(comp);
     if (k === 'deportes') { // en Deportes, cada show de Recta en su propia fila (lo más visto ya está en el inicio)
+      var pr = filaProgramasRecta(); if (pr) app.appendChild(pr);
       cs.forEach(function (c) {
         c.cols.filter(esShow).sort(function (a, b) { return total(b) - total(a); }).forEach(function (l) { // de mayor a menor por vistas totales del show
           app.appendChild(fila(titulo(corto(l.t)), mas(l.xs, 40).map(function (x) { return tarjeta(x); }), dir('l=' + l.id)));
