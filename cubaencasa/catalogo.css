@@ -189,11 +189,11 @@ html.tv .nav .tique{display:none}
 .patro-marcas a{grid-area:1/1;display:flex;align-items:center;justify-content:space-between;gap:14px;text-decoration:none;border-radius:14px;padding:10px 16px;border:1px solid rgba(255,255,255,.12);background:#fff;opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s}
 .patro-marcas a.on{opacity:1;visibility:visible}
 .patro-marcas img{height:84px;max-width:64%;object-fit:contain;object-position:left center;display:block;flex:1 1 auto;min-width:0}
-.patro-marcas a.grande img{height:112px;max-width:70%}
+.patro-marcas a.grande img{height:124px;max-width:72%}
 .patro-cta{display:flex;flex-direction:column;align-items:flex-end;gap:5px;text-align:right;flex:0 0 auto;max-width:36%}
 .patro-msg{font-size:12.5px;line-height:1.15;font-weight:700}
 .patro-bt{display:inline-block;font-size:14px;font-weight:800;padding:6px 13px;border-radius:999px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.25)}
-@media (max-width:420px){.patro-marcas a{padding:8px 12px;gap:10px}.patro-marcas img{height:66px}.patro-msg{font-size:11px}.patro-bt{font-size:12.5px;padding:5px 11px}.patro-marcas a.grande img{height:92px;max-width:68%}}
+@media (max-width:420px){.patro-marcas a{padding:8px 12px;gap:10px}.patro-marcas img{height:66px}.patro-msg{font-size:11px}.patro-bt{font-size:12.5px;padding:5px 11px}.patro-marcas a.grande img{height:104px;max-width:70%}}
 .patro-pts{display:flex;gap:6px;justify-content:center}.patro-pts button{width:7px;height:7px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.3);cursor:pointer}.patro-pts button.on{background:var(--ambar);width:18px;border-radius:4px}
 .entradas .en-rec{display:none}
 body:has(.entradas) .pie{margin-top:28px}
