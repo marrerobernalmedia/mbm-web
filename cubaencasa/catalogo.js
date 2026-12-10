@@ -259,7 +259,7 @@
   function filaProgramasRecta() {
     var ls = PROG_RECTA.map(function (id) { return porLista[id]; }).filter(function (l) { return l && l.xs.length; });
     if (!ls.length) return null;
-    return fila('Los Programas de Recta Al Pecho', ls.map(function (l) {
+    return fila('Colección Recta Al Pecho', ls.map(function (l) {
       var a = el('a', 'v prog'); a.href = dir('l=' + l.id); a.title = corto(l.t);
       var m = el('div', 'mini'), im = el('img'); im.loading = 'lazy'; im.decoding = 'async'; im.alt = ''; im.src = '/img/recta-programas/' + l.id + '.jpg'; m.appendChild(im); a.appendChild(m);
       a.appendChild(el('div', 'tit', corto(l.t))); a.appendChild(el('div', 'meta', l.xs.length + ' videos'));
