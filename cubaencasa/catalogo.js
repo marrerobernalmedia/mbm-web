@@ -206,6 +206,8 @@
         return { c: c, id: l.id, t: l.t, i: l.i || '', comico: c.k === 'larisa' && !NO_COMICO.test(l.t), xs: xs, n: xs.length ? xs.reduce(function (a, x) { return a + (x.v.n || 0); }, 0) / xs.length : 0 };
       }).filter(function (l) { var k = l.t + '|' + l.xs.length; if (!l.xs.length || visto[k]) return false; visto[k] = 1; return true; })
         .sort(function (a, b) { return b.n - a.n; });
+      // En Recta solo van sus programas (las playlists de YouTube); las listas viejas «RECTA AL PECHO — …» salían todas como «Recta Al Pecho» y confundían (Eliam, 9-dic-2026).
+      if (c.k === 'recta') c.cols = c.cols.filter(esShow);
       c.cols.forEach(function (l) { porLista[l.id] = l; });
       // Los karaokes de Chamaquitos van solo en su fila «Karaoke», no entre los videoclips (Eliam, 2-dic-2026).
       if (c.cat === 'chamaquitos') {
