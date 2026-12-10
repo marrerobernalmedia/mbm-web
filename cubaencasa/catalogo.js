@@ -221,6 +221,8 @@
       if (c.cat === 'deportes') c.cols.forEach(function (l) { if (esShow(l)) pagina(l, slug(titulo(corto(l.t)))); });
       if (c.k === 'larisa') c.cols.forEach(function (l) { if (/^\s*lo mejor del humor/i.test(l.t)) pagina(l, 'lo-mejor-del-humor-hecho-en-cuba'); });
       // «Lo Último en Comedia Cubana» va del más nuevo al más viejo, no por vistas (Eliam, 1-dic-2026).
+      // Música y pelota: las listas van por orden de publicación, el más nuevo primero, no por vistas (Eliam, 9-dic-2026).
+      if (c.cat === 'musica' || c.cat === 'deportes') c.cols.forEach(function (l) { l.xs.sort(porFecha); });
       if (c.k === 'larisa') c.cols.forEach(function (l) { if (ULTIMO.test(l.t)) l.xs.sort(function (a, b) { return a.v.d < b.v.d ? 1 : a.v.d > b.v.d ? -1 : 0; }); });
     });
     // Videos de otros canales que también van en Música Cubana en 4K (Eliam, 3-dic-2026): «Chiquilín en Concierto» es música cubana.
@@ -232,6 +234,7 @@
   // Documentales de la Música Cubana (Eliam, 2-dic-2026): fila propia en Música y en el inicio. Toma la lista del canal
   // cuyo nombre dice «Documental» y, mientras no exista o no esté al día, los videos de Cuba en Casa que lo dicen en el título.
   var DOCU = /documental/i;
+  function porFecha(a, b) { return a.v.d < b.v.d ? 1 : a.v.d > b.v.d ? -1 : 0; } // el más nuevo primero
   // Karaoke de Chamaquitos (Eliam, 2-dic-2026): sección nueva para los más pequeños, en Infantiles y en el inicio.
   var KARA = /karaoke/i;
   function karaokes() {
@@ -448,7 +451,7 @@
     // Orden del inicio: música, infantiles y pelota primero; el humor, que es lo que todo el mundo viene a buscar, al final.
     [['chamaquitos', 'Para los Más Pequeños'], ['deportes', 'La Pelota, La Pasión de los Cubanos'], ['musica', 'Música Cubana en 4K']].forEach(function (p) {
       var xs = [].concat.apply([], red.filter(function (c) { return c.cat === p[0]; }).map(function (c) { return c.largos; })).sort(function (a, b) { return (b.v.n || 0) - (a.v.n || 0); });
-      if (p[0] === 'chamaquitos') xs.sort(function (a, b) { return a.v.d < b.v.d ? 1 : a.v.d > b.v.d ? -1 : 0; }); // los infantiles, del más nuevo al más viejo
+      xs.sort(porFecha); // infantiles, pelota y música: del más nuevo al más viejo (Eliam, 9-dic-2026)
       if (xs.length) app.appendChild(fila(p[1], mas(xs, 20).map(function (x) { return tarjeta(x, { canal: 1 }); }), dir('cat=' + p[0])));
       if (p[0] === 'musica') { var dm = documentales(); if (dm) app.appendChild(dm); }
       if (p[0] === 'chamaquitos') { var ka = karaokes(); if (ka) app.appendChild(ka); }
@@ -491,7 +494,8 @@
       return;
     }
     cs.forEach(function (c) {
-      if (c.largos.length) app.appendChild(fila(c.title + ': Lo Más Visto', mas(c.largos).map(function (x) { return tarjeta(x); }), dir('c=' + c.k)));
+      if (c.largos.length && (k === 'musica' || k === 'deportes')) app.appendChild(fila(c.title, mas(c.largos.slice().sort(porFecha)).map(function (x) { return tarjeta(x); }), dir('c=' + c.k)));
+      else if (c.largos.length) app.appendChild(fila(c.title + ': Lo Más Visto', mas(c.largos).map(function (x) { return tarjeta(x); }), dir('c=' + c.k)));
       if (c.cols.length > 1) app.appendChild(fila(c.title + ': Colecciones', mas(c.cols, 16).map(function (l) { return coleccion(l); }), dir('c=' + c.k)));
     });
   }

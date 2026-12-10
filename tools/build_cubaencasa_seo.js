@@ -41,6 +41,7 @@ for (const c of canales) {
   const visto = {};
   c.cols = c.lists.map(l => ({ c, id: l.id, t: l.t, i: l.i || "", xs: l.v.filter(id => c.videos[id]).map(id => ({ c, id, v: c.videos[id] })).sort(porVistas) }))
     .filter(l => { const k = l.t + "|" + l.xs.length; if (!l.xs.length || visto[k]) return false; visto[k] = 1; return true; });
+  if (c.cat === "musica" || c.cat === "deportes") c.cols.forEach(l => l.xs.sort(porFecha)); // música y pelota por fecha de publicación (Eliam, 9-dic-2026)
 }
 const ve = ids => (ids || []).map(id => porVideo[id]).filter(Boolean);
 
@@ -143,7 +144,7 @@ const CATS = { humor: ["humor", "Humor Cubano", "Humor cubano: los cómicos, los
 for (const k of Object.keys(CATS)) {
   const [rel, h1, title, desc] = CATS[k], cs = canales.filter(c => c.cat === k);
   if (!cs.length) continue;
-  const xs = [].concat(...cs.map(c => c.largos)).sort(porVistas);
+  const xs = [].concat(...cs.map(c => c.largos)).sort(k === "musica" || k === "deportes" || k === "chamaquitos" ? porFecha : porVistas);
   pagina(rel, { title, desc, h1, xs, migas: [], image: xs[0] && thumb(xs[0].id),
     enlaces: k === "humor" ? [...enlComicos, ...enlShows] : k === "deportes" ? enlRecta : cs.map(c => [c.title, `/canal/${slug(c.title)}/`]) });
 }
