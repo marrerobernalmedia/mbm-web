@@ -1,7 +1,10 @@
 /* Seguidores de la red MBM. Fuente única para todos los sitios.
    Se actualiza cada semana (lunes) con los totales que Pepe le da a Eliam
    (Facebook e Instagram) y con vidIQ (YouTube). No editar a mano los sitios:
-   editar este archivo y hacer push. */
+   editar este archivo y hacer push.
+   9-dic-2026 (Eliam: "Olvídate de los números del home"): El Home de la Risa ya NO va en el bloque yt
+   (canal eliminado por YouTube el 8-dic); no volver a añadir yt.elhome. Facebook e Instagram de El Home siguen.
+   El canal de YouTube que era Welcome (UCtf5fq1TdwirbFswJfZSWCA) ahora es Si de Cuero: va en yt.cuero. */
 window.SEGUIDORES = {
   "actualizado": "2026-12-09",
   "fb": {"larisa":594696,"lacosa":177820,"recta":74124,"elhome":23082,"mba":5207,"cuero":6746,"welcome":5951,"mbm":2404,"eliam":11930,"nadie":12480,"chamaquitos":171,"cubaencasa":129},
