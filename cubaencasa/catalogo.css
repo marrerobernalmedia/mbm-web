@@ -194,7 +194,7 @@ html.tv .nav .tique{display:none}
 .patro-msg{font-size:12.5px;line-height:1.15;font-weight:700}
 .patro-bt{display:inline-block;font-size:14px;font-weight:800;padding:6px 13px;border-radius:999px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.25)}
 @media (max-width:420px){.patro-marcas a{padding:8px 12px;gap:10px}.patro-marcas img{height:66px}.patro-msg{font-size:11px}.patro-bt{font-size:12.5px;padding:5px 11px}}
-@media (min-width:421px){.patro-msg{white-space:nowrap}.patro-cta{max-width:none}} /* en la web el texto de cada banner va en una sola línea; en el celular puede ir en dos (Eliam, 9-dic-2026) */
+@media (min-width:768px){.patro-msg{white-space:nowrap}.patro-cta{max-width:none}} /* en la web el texto de cada banner va en una sola línea; en el celular puede ir en dos (Eliam, 9-dic-2026) */
 .patro-pts{display:flex;gap:6px;justify-content:center}.patro-pts button{width:7px;height:7px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.3);cursor:pointer}.patro-pts button.on{background:var(--ambar);width:18px;border-radius:4px}
 .entradas .en-rec{display:none}
 body:has(.entradas) .pie{margin-top:28px}
