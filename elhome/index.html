@@ -490,7 +490,7 @@ const soonV = id => V[id] && (V[id].k === "proximo" || V[id].k === "futuro");
 const byFecha = (a,b) => (V[a].f||"9").localeCompare(V[b].f||"9");
 const fEst = (f, corto) => { if (!f) return "Muy pronto"; const d = new Date(f + "T12:00:00"); return corto ? d.getDate() + " " + ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"][d.getMonth()] : d.toLocaleDateString("es", { weekday: "long", day: "numeric", month: "long" }); };
 const byViews = (a,b) => (V[b].v||0) - (V[a].v||0);
-const byDate = (a,b) => (V[b].f||"").localeCompare(V[a].f||"") || byViews(a,b);
+const byDate = (a,b) => (V[b].f||"").localeCompare(V[a].f||"") || (V[a].h||"").localeCompare(V[b].h||"") || byViews(a,b); // mismo día: el de las 8:00 AM antes que uno de las 8:18 (11-dic-2026)
 const view = document.getElementById("view");
 let tab = "inicio", openShow = null, openComic = null, sub = 0, sort = "show";
 const H = (t, s, more) => `<h2>${t}${s?` <small>${s}</small>`:""}${more||""}</h2><div class="bulbs"></div>`;
