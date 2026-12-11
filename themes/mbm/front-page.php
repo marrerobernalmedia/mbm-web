@@ -1,3 +1,4 @@
+<?php $mbm_cap0 = time() >= (new DateTime('2026-12-11 08:18', new DateTimeZone('America/Los_Angeles')))->getTimestamp(); $mbm_cuero_url = $mbm_cap0 ? 'https://youtu.be/oNCkWVfbmEA' : 'https://www.youtube.com/@SiDeCueroSeTrata?sub_confirmation=1'; /* capítulo 0 desde el vie 11-dic 8:18 AM LV (Eliam, 10-dic-2026) */ ?>
 <?php get_header(); ?>
 <section class="hero">
   <div class="bg"></div>
@@ -41,9 +42,9 @@
         <div class="cover" style="background-image:url(<?php echo esc_url(get_theme_file_uri('img/cosa.jpg')); ?>)"></div>
         <div class="body"><img class="av" src="<?php echo esc_url(get_theme_file_uri('img/av_cosa.jpg')); ?>" alt="La Cosa Es De Risa"><div><h3>La Cosa Es De Risa</h3><p>El noticiero oficial de Apagonia. Domingos.</p><span class="n"><span data-seg="yt.lacosa">14K</span> en YouTube · <span data-seg="fb.lacosa">175K</span> en Facebook · <span data-seg="ig.lacosa">31K</span> en Instagram</span></div></div>
       </a>
-      <a class="ch" href="https://www.youtube.com/@SiDeCueroSeTrata?sub_confirmation=1" target="_blank" rel="noopener">
+      <a class="ch" href="<?php echo esc_url($mbm_cuero_url); ?>" target="_blank" rel="noopener">
         <div class="cover" style="background-image:url(<?php echo esc_url(get_theme_file_uri('img/cuero.jpg')); ?>)"></div>
-        <div class="body"><img class="av" src="<?php echo esc_url(get_theme_file_uri('img/av_cuero.jpg')); ?>" alt="Si de Cuero se Trata"><div><h3>Si de Cuero se Trata</h3><p>El roast cubano. Estreno del piloto: viernes 18 de diciembre.</p><span class="n"><span data-seg="yt.cuero">3.2K</span> en YouTube · <span data-seg="fb.cuero">4.3K</span> en Facebook</span></div></div>
+        <div class="body"><img class="av" src="<?php echo esc_url(get_theme_file_uri('img/av_cuero.jpg')); ?>" alt="Si de Cuero se Trata"><div><h3>Si de Cuero se Trata</h3><p><?php echo $mbm_cap0 ? 'El roast cubano. Ya salió el capítulo 0; el piloto, viernes 18 de diciembre.' : 'El roast cubano. Estreno del piloto: viernes 18 de diciembre.'; ?></p><span class="n"><span data-seg="yt.cuero">3.2K</span> en YouTube · <span data-seg="fb.cuero">4.3K</span> en Facebook</span></div></div>
       </a>
       <a class="ch" href="https://www.elhomedelarisa.com" target="_blank" rel="noopener">
         <div class="cover" style="background-image:url(<?php echo esc_url(get_theme_file_uri('img/home.jpg')); ?>)"></div>
@@ -199,7 +200,7 @@
       <a class="wk" style="background-image:url(<?php echo esc_url(get_theme_file_uri('img/recta.jpg')); ?>)" href="https://www.youtube.com/@RectaAlPecho?sub_confirmation=1" target="_blank" rel="noopener"><div><b>Recta Al Pecho</b><span>Programa de entrevistas · set, grabación y distribución</span></div></a>
       <a class="wk" style="background-image:url(<?php echo esc_url(get_theme_file_uri('img/cosa.jpg')); ?>)" href="https://www.lcedr.com" target="_blank" rel="noopener"><div><b>La Cosa Es De Risa</b><span>Apagonia Hoy, el noticiero, y los segmentos de Bacallao Sin Pan, el Despingovery y más · formato propio</span></div></a>
       <a class="wk" style="background-image:url(<?php echo esc_url(get_theme_file_uri('img/home.jpg')); ?>)" href="https://www.elhomedelarisa.com" target="_blank" rel="noopener"><div><b>El Home de la Risa</b><span>La marca que agrupa todas nuestras producciones de humor</span></div></a>
-      <a class="wk" style="background-image:url(<?php echo esc_url(get_theme_file_uri('img/cuero.jpg')); ?>)" href="https://www.youtube.com/@SiDeCueroSeTrata?sub_confirmation=1" target="_blank" rel="noopener"><div><b>Si de Cuero se Trata · Estreno 18 de diciembre</b><span>El roast cubano · formato propio</span></div></a>
+      <a class="wk" style="background-image:url(<?php echo esc_url(get_theme_file_uri('img/cuero.jpg')); ?>)" href="<?php echo esc_url($mbm_cuero_url); ?>" target="_blank" rel="noopener"><div><b><?php echo $mbm_cap0 ? 'Si de Cuero se Trata · Ya salió el capítulo 0' : 'Si de Cuero se Trata · Estreno 18 de diciembre'; ?></b><span>El roast cubano · formato propio</span></div></a>
       <a class="wk" style="background-image:url(<?php echo esc_url(get_theme_file_uri('img/ansn.jpg') . '?v=2'); ?>)" href="https://www.facebook.com/aquinoserienadie/" target="_blank" rel="noopener"><div><b>Aquí No Se Ríe Nadie · Primavera 2027</b><span>El duelo cubano: el que se ríe, toma · formato propio</span></div></a>
       <a class="wk" style="background-image:url(<?php echo esc_url(get_theme_file_uri('img/chamaquitos.jpg')); ?>)" href="https://www.chamaquitos.com/" target="_blank" rel="noopener"><div><b>Chamaquitos</b><span>Canciones infantiles animadas · producción con IA, música y animación</span></div></a>
       <a class="wk" style="background-image:url(<?php echo esc_url(get_theme_file_uri('img/cubaencasa.jpg')); ?>)" href="https://www.cubaencasa.com/" target="_blank" rel="noopener"><div><b>Cuba en Casa</b><span>El portal del entretenimiento cubano · diseño, catálogo y desarrollo web propios</span></div></a>

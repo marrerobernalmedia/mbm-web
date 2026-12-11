@@ -73,6 +73,7 @@ if (date('H:i') < '08:00') exit("Todavía no son las 8:00 AM en Las Vegas\n");
 $hechos = 0;
 foreach ($avisos as $a) {
   if (($a['fecha'] ?? '') !== $hoy) continue;
+  if (date('H:i') < ($a['hora'] ?? '08:00')) continue; // estreno a otra hora (p. ej. 08:18, Si de Cuero 11-dic-2026)
   $id = $a['fecha'] . '|' . ($a['url'] ?? '') . '|' . ($a['titulo'] ?? '');
   if (isset($enviados[$id])) continue;
   [$code, $res] = mandar($ONESIGNAL_APP_ID, $ONESIGNAL_REST_KEY, $a['titulo'] ?? '', $a['texto'] ?? '', $a['url'] ?? '', $a['imagen'] ?? '');
