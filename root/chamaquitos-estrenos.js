@@ -29,6 +29,7 @@ window.APPDATA = {
     "GOuo_fKzlyg": { f: "2026-12-05", t: "El niño de la bicicleta (karaoke)" },
     "iYh7nmYlm-M": { f: "2026-12-07", t: "Reyes del Son" },
     "DkZEv0UVhYo": { f: "2026-12-08", t: "El show del perro salchicha" },
-    "cDyIyPINkfg": { f: "2026-12-09", t: "Hormiguita retozona (karaoke)" }
+    "cDyIyPINkfg": { f: "2026-12-09", t: "Hormiguita retozona (karaoke)" },
+    "gIkTNC6FHn0": { f: "2026-12-12", t: "Juan me tiene sin cuidado (karaoke)" }
   }
 };
