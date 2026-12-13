@@ -429,7 +429,7 @@
       var d = el('div', 'lam g' + (n ? '' : ' on')), im = el('img'); im.alt = ''; im.src = mini(L.x.id, true);
       im.onload = function () { if (im.naturalWidth < 400 && !im.dataset.b) { im.dataset.b = 1; im.src = 'https://i.ytimg.com/vi/' + L.x.id + '/hqdefault.jpg'; } };
       if (n) im.loading = 'lazy';
-      var t = el('div', 'txt'); t.appendChild(el('span', 'eti', L.eti)); t.appendChild(el('h1', null, L.x.v.t));
+      var t = el('div', 'txt'); t.appendChild(el('span', 'eti', L.eti)); t.appendChild(el('h1', null, L.t || L.x.v.t));
       t.style.cursor = 'pointer'; t.addEventListener('click', function () { if (!arrastro) abrir(L.x); });
       im.draggable = false; im.addEventListener('click', function () { if (!arrastro) abrir(L.x); }); d.appendChild(im); d.appendChild(t); h.appendChild(d); els.push(d);
       var b = el('button'); b.type = 'button'; b.setAttribute('aria-label', 'Destacado ' + (n + 1)); b.setAttribute('aria-pressed', n ? 'false' : 'true'); b.appendChild(el('i'));
@@ -464,6 +464,12 @@
     var red = canales.filter(function (c) { return c.cat !== 'trailers'; });
     var lam = ['cubaencasa', 'larisa', 'recta', 'lacosa', 'cuero', 'elhome', 'welcome', 'chamaquitos'].map(function (k) { var c = porK[k], u = c && ultimo(c)[0]; return u && { x: u, eti: 'Estreno · ' + c.title }; }).filter(Boolean)
       .sort(function (a, b) { return a.x.v.d < b.x.v.d ? 1 : a.x.v.d > b.x.v.d ? -1 : 0; }); // en orden de estreno, el más nuevo primero, no por canal (Eliam, 6-dic-2026)
+    // EN MEMORIA (Eliam, 12-dic-2026): falleció Tony González, El Maestro. Su última entrevista (Recta) va primera en la portada hasta el 26-dic.
+    var MEMO = porVideo['6vUrT7CeSAs'];
+    if (MEMO && Date.now() < Date.parse('2026-12-27T08:00:00Z')) {
+      lam = lam.filter(function (L) { return L.x.id !== MEMO.id; });
+      lam.unshift({ x: MEMO, eti: 'En memoria · Tony González (1938–2026)', t: 'Su última entrevista: «Yo soy el rey del mundo»' });
+    }
     if (lam.length) app.appendChild(heroe(lam));
     var m = el('div', 'marcas g'); red.forEach(function (c) { m.appendChild(marca(c)); }); if (red.length !== canales.length) m.appendChild(marcaTrailers()); app.appendChild(m);
     // Sin fila de «Próximos Estrenos» (Eliam, 30-nov-2026): solo se suben 3 días antes; la gente se entera por el aviso y por la portada.
