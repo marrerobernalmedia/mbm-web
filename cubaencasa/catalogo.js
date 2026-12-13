@@ -195,6 +195,8 @@
         var x = { c: c, id: id, v: v, cuando: isNaN(t) ? null : t }; delete c.videos[id];
         if (c.cat !== 'trailers' && x.cuando && largo(x)) { /* se anuncia en cuanto el video está programado en YouTube (Eliam, 30-nov-2026: se sube unos 3 días antes); sin hora programada (una transmisión de reserva), nunca */ c.prox.push(x); porProx[id] = x; }
       });
+      // Videos bloqueados que no salen en NINGUNA fila ni búsqueda de la app (Eliam, 12-dic-2026): «Chiquilín en Concierto», Sony lo bloquea en todo el mundo.
+      ['8AKx48StLtY'].forEach(function (id) { delete c.videos[id]; });
       c.todos = Object.keys(c.videos).map(function (id) { return { c: c, id: id, v: c.videos[id] }; });
       c.todos.forEach(function (x) { if (!porVideo[x.id]) porVideo[x.id] = x; });
       c.largos = c.todos.filter(largo).filter(function (x) { return !enVivo(x); }).sort(function (a, b) { return (b.v.n || 0) - (a.v.n || 0); });
