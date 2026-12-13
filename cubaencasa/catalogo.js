@@ -227,9 +227,10 @@
       if (c.cat === 'musica' || c.cat === 'deportes') c.cols.forEach(function (l) { l.xs.sort(porFecha); });
       if (c.k === 'larisa') c.cols.forEach(function (l) { if (ULTIMO.test(l.t)) l.xs.sort(function (a, b) { return a.v.d < b.v.d ? 1 : a.v.d > b.v.d ? -1 : 0; }); });
     });
-    // Videos de otros canales que también van en Música Cubana en 4K (Eliam, 3-dic-2026): «Chiquilín en Concierto» es música cubana.
+    // Videos de otros canales que también van en Música Cubana en 4K (Eliam, 3-dic-2026).
+    // «Chiquilín en Concierto» (8AKx48StLtY) SALE de la lista el 12-dic-2026: Sony lo bloquea en todo el mundo; vuelve cuando se resuelva.
     var mu = porK.cubaencasa;
-    if (mu) ['8AKx48StLtY'].forEach(function (id) {
+    if (mu) [].forEach(function (id) {
       var x = porVideo[id]; if (x && x.c !== mu && mu.largos.indexOf(x) < 0) mu.largos.push(x);
     });
   }
