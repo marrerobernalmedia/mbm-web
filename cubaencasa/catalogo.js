@@ -484,6 +484,8 @@
     if (lam.length) app.appendChild(heroe(lam));
     var m = el('div', 'marcas g'); red.forEach(function (c) { m.appendChild(marca(c)); }); if (red.length !== canales.length) m.appendChild(marcaTrailers()); app.appendChild(m);
     // Sin fila de «Próximos Estrenos» (Eliam, 30-nov-2026): solo se suben 3 días antes; la gente se entera por el aviso y por la portada.
+    // La Colección Cubita la Bella va primera, encima de la de los infantiles (Eliam, 13-dic-2026).
+    var tr = filaTemasRisa(); if (tr) app.appendChild(tr);
     // Orden del inicio: música, infantiles y pelota primero; el humor, que es lo que todo el mundo viene a buscar, al final.
     [['chamaquitos', 'Para los Más Pequeños'], ['deportes', 'La Pelota, La Pasión de los Cubanos'], ['musica', 'Música Cubana en 4K']].forEach(function (p) {
       var xs = [].concat.apply([], red.filter(function (c) { return c.cat === p[0]; }).map(function (c) { return c.largos; })).sort(function (a, b) { return (b.v.n || 0) - (a.v.n || 0); });
@@ -498,7 +500,6 @@
     app.appendChild(fila('Los 10 Más Vistos del Humor Cubano', mas(top, 10).map(function (x, n) { return tarjeta(x, { canal: 1, num: n + 1 }); })));
     var cols = [].concat.apply([], red.filter(function (c) { return c.cat === 'humor'; }).map(function (c) { return c.cols; })).filter(function (l) { return l.comico; }).sort(function (a, b) { return b.n - a.n; });
     var ult = filaUltimo(); if (ult) app.appendChild(ult);
-    var tr = filaTemasRisa(); if (tr) app.appendChild(tr);
     if (comicos.length) app.appendChild(fila('Los Cómicos', comicos.map(comicoTarjeta)));
     if (temporadas.length) app.appendChild(filaTemporadas());
     var comp = filaCompilatorios(); if (comp) app.appendChild(comp);
