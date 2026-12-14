@@ -408,6 +408,8 @@ const D = window.APPDATA;
   const n = Object.keys(D.vid).filter(i => D.vid[i].nuevo).sort((a, b) => D.vid[b].f.localeCompare(D.vid[a].f))[0];
   if (n && (!D.vid[D.last] || D.vid[n].f >= (D.vid[D.last].f || ""))) D.last = n;
 } catch (e) {} })();
+// «Estreno del día» solo el mismo día del estreno; los demás días, «Último estreno» (14-dic-2026)
+const TAGE = id => (D.vid[id] && D.vid[id].f && D.vid[id].f === window.MBM_TODAY) ? "● Estreno del día" : "● Último estreno";
 let PROX_F = "";
 // Cola de próximas entrevistas (D.cola = [{p, f:"AAAA-MM-DD"}]): el jueves a las 8 AM de Las Vegas la tarjeta pasa sola al siguiente
 let DESPUES = [];
@@ -479,7 +481,7 @@ function inicioTV(){
   const proxBloque = ANUNCIA_PROX ? `<div><section>${H(L("Próximo jueves","Next Thursday"))}<${proxId?`a href="${YTU(proxId)}" target="_blank" rel="noopener"`:"div"} class="board${proxId?" pb":""}">${proxId?`<div class="pth"><img src="${TH_EN.has(proxId) ? img(proxId) : window.THUMB_REMOTE ? "https://i.ytimg.com/vi/" + proxId + "/maxresdefault.jpg" : img(proxId)}" onerror="this.onerror=null;this.src=img('${proxId}')" alt="" loading="lazy"><span class="tag">${L("● Próximo estreno","● Next premiere")}</span></div>`:""}<div class="day"><small>${esc(d[0].toUpperCase())}</small><b>${esc(d[1])}</b><small>${esc((d[3]||"").slice(0,3).toUpperCase())}</small></div>
     <div><div class="name">${esc(p[0])}</div>${proxId&&V[proxId]?`<div class="pt">${esc(V[proxId].t)}</div>`:""}${proxId ? "" : `<p>${L("Nueva entrevista en Recta Al Pecho. Suscríbete y toca la campanita para que YouTube te avise.","New interview on Recta Al Pecho, recorded in Spanish. The English audio track usually follows on YouTube.")}</p>`}${proxId?`<span class="trl">${L("🔔 Avísame del estreno","🔔 Remind me on YouTube")}</span>`:""}</div></${proxId?"a":"div"}>${DESPUES.length?`<div class="next">${DESPUES.map(c => { const [y,m,dd] = c.f.split("-").map(Number); const MS = EN ? ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"] : ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"]; const fid = Object.keys(D.vid).find(i => (D.vid[i].k==="proximo"||D.vid[i].k==="futuro") && D.vid[i].f===c.f); const lab = `<small>${L("Después","Up next")} · ${EN ? "Thu " + MS[m-1] + " " + dd : "jue " + dd + " " + MS[m-1]}</small><b>${esc(c.p)}</b>`; return fid ? `<a class="nx" href="${YTU(fid)}" target="_blank" rel="noopener"><img src="${img(fid)}" alt="" loading="lazy"><span>${lab}<em>${L("🔔 Avísame en YouTube","🔔 Remind me on YouTube")}</em></span></a>` : `<div>${lab}</div>`; }).join("")}</div>`:""}</section></div>` : "";
   return `<div class="libro${ANUNCIA_PROX ? "" : " solo"}"><div>
-  <section><div class="hero" data-auto="${last}"><a class="pic" href="${YTU(last)}" target="_blank" rel="noopener"><img src="${TH_EN.has(last) ? img(last) : window.THUMB_REMOTE ? "https://i.ytimg.com/vi/" + last + "/maxresdefault.jpg" : img(last)}" onerror="this.onerror=null;this.src='${img(last)}'" alt=""><span class="tag">${L("● Estreno del día","● Latest episode")}</span></a>
+  <section><div class="hero" data-auto="${last}"><a class="pic" href="${YTU(last)}" target="_blank" rel="noopener"><img src="${TH_EN.has(last) ? img(last) : window.THUMB_REMOTE ? "https://i.ytimg.com/vi/" + last + "/maxresdefault.jpg" : img(last)}" onerror="this.onerror=null;this.src='${img(last)}'" alt=""><span class="tag">${L(TAGE(last),"● Latest episode")}</span></a>
     <div class="body"><div class="who">${esc(V[last].p)}</div><h3>${esc(V[last].t)}</h3><div class="meta">${V[last].d}</div>
     ${EN?`<p class="meta" style="margin-top:10px">🎧 English audio: ⚙ Settings → Audio track → English</p>`:""}</div></div></section>
   </div>${proxBloque}</div>
@@ -509,7 +511,7 @@ function inicio(){
   const ult = [last].concat(Object.keys(V).filter(i => i !== last && vivo(i) && V[i].f && !EVENTO(i)).sort((a, b) => V[b].f.localeCompare(V[a].f))).filter(i => V[i]).slice(0, 5);
   const slide = (id, k) => { const v = V[id], se = D.series.find(x => x.v.includes(id));
     return `<div class="hero cs${k ? "" : " on"}"${k ? "" : ` data-auto="${id}"`}>
-    <a class="pic" href="${YTU(id)}" target="_blank" rel="noopener"><img src="${TH_EN.has(id) ? img(id) : window.THUMB_REMOTE ? "https://i.ytimg.com/vi/" + id + "/maxresdefault.jpg" : img(id)}" onerror="this.onerror=null;this.src='${img(id)}'" alt=""${k ? ' loading="lazy"' : ""}>${k ? "" : `<span class="tag">${L("● Estreno del día","● Latest episode")}</span>`}</a>
+    <a class="pic" href="${YTU(id)}" target="_blank" rel="noopener"><img src="${TH_EN.has(id) ? img(id) : window.THUMB_REMOTE ? "https://i.ytimg.com/vi/" + id + "/maxresdefault.jpg" : img(id)}" onerror="this.onerror=null;this.src='${img(id)}'" alt=""${k ? ' loading="lazy"' : ""}>${k ? "" : `<span class="tag">${L(TAGE(id),"● Latest episode")}</span>`}</a>
     <div class="body">${v.p?`<div class="who">${esc(v.p)}</div>`:""}<h3>${esc(v.t)}</h3><div class="meta">${v.d||""}</div>
     ${EN?`<p class="meta" style="margin-top:10px">🎧 English audio: ⚙ Settings → Audio track → English</p>`:""}
     <div class="cbtns"><a class="cbtn" href="${YTU(id)}" target="_blank" rel="noopener">▶ ${L("Reproducir","Play")}</a>${se?`<button class="cbtn alt" data-open="${se.id}">${L("Ver la serie","See the series")}</button>`:""}</div></div></div>`; };

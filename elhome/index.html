@@ -544,7 +544,7 @@ function inicioTV(){
   }).join("");
   const funny = D.comics.slice(0, window.matchMedia("(min-width: 900px)").matches ? 12 : 10);
   return `<div class="home-top"><div>
-  ${latest ? (() => { const sh = SH[showOf[latest]] || SH.lrecs; const f = V[latest].f || ""; const tag = "● Estreno del día";
+  ${latest ? (() => { const sh = SH[showOf[latest]] || SH.lrecs; const f = V[latest].f || ""; const tag = f && f === window.MBM_TODAY ? "● Estreno del día" : "● Último estreno";
     return `<section><div class="hero" data-auto="${latest}"><a class="pic" href="${YTU(latest)}" target="_blank" rel="noopener"><img src="${V[latest].img ? V[latest].img : window.THUMB_REMOTE ? "https://i.ytimg.com/vi/" + latest + "/maxresdefault.jpg" : img(latest)}" onerror="this.onerror=null;this.src='${img(latest)}'" alt="${esc(V[latest].t)}"><span class="tag">${tag}</span></a>
     <div class="body"><span class="show" style="--sc:${sh.col}">${esc(sname(sh))}${V[latest].n ? " " + esc(V[latest].n) : ""}</span><h3>${esc(tt(latest))}</h3>${who(latest)}</div></div></section>`; })() : ""}
   ${upnext ? `<section class="deskonly">${H("Próximos estrenos en la red")}<div class="uplist">${upnext}</div></section>` : ""}
