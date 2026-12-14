@@ -271,9 +271,12 @@
   }
   // Los monólogos de La Risa por tema (sus «Pódcasts» de YouTube, creados el 13-dic-2026) con su portada cuadrada, igual que los de Recta (Eliam, 13-dic-2026).
   // Las portadas se copiaron a /img/risa-temas/; un tema nuevo se añade aquí con su portada.
-  var TEMAS_RISA = ["PLODo9jE9GfBY", "PLBECy30J9Vxg", "PLKCU5H7r2ZQY", "PLeXPTfILgPQw", "PLb09VmfYlXqQ", "PLSLns3xq9yUc", "PLIEg-xXzwvv4", "PLfhH3s1KR1NM", "PLTsG7k2-rQh4", "PLFWDQHP3pkSQ"];
+  var TEMAS_RISA = ["PLODo9jE9GfBY", "PLBECy30J9Vxg", "PLKCU5H7r2ZQY", "PLeXPTfILgPQw", "PLb09VmfYlXqQ", "PLSLns3xq9yUc", "PLIEg-xXzwvv4", "PLfhH3s1KR1NM", "PLTsG7k2-rQh4", "PLFWDQHP3pkSQ", "PLBrlj1d4EIhg"];
+  // Si el podcast no llega en la sincronización, se usa la lista del show con los mismos videos (Guaguas → «MOVERSE EN CUBA»).
+  var TEMAS_ALT = { "PLTsG7k2-rQh4": "PLBrlj1d4EIhg" };
   function filaTemasRisa() {
-    var ls = TEMAS_RISA.map(function (id) { return porLista[id]; }).filter(function (l) { return l && l.xs.length; });
+    var alt = {}; Object.keys(TEMAS_ALT).forEach(function (k) { alt[TEMAS_ALT[k]] = 1; });
+    var ls = TEMAS_RISA.filter(function (id) { return !alt[id]; }).map(function (id) { var l = porLista[id]; return l && l.xs.length ? l : porLista[TEMAS_ALT[id]]; }).filter(function (l) { return l && l.xs.length; });
     if (!ls.length) return null;
     return fila('Colección Cubita la Bella', ls.map(function (l) { return programa(l, 'risa-temas'); }));
   }
