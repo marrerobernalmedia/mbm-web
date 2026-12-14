@@ -205,7 +205,7 @@
       c.cols = c.lists.map(function (l) {
         var xs = l.v.filter(function (id) { return c.videos[id]; }).map(function (id) { return { c: c, id: id, v: c.videos[id] }; })
           .sort(function (a, b) { return (b.v.n || 0) - (a.v.n || 0); });
-        return { c: c, id: l.id, t: l.t, i: l.i || '', comico: c.k === 'larisa' && !NO_COMICO.test(l.t), xs: xs, n: xs.length ? xs.reduce(function (a, x) { return a + (x.v.n || 0); }, 0) / xs.length : 0 };
+        return { c: c, id: l.id, t: l.t, i: l.i || '', comico: c.k === 'larisa' && !NO_COMICO.test(l.t) && TEMAS_RISA.indexOf(l.id) < 0, xs: xs, n: xs.length ? xs.reduce(function (a, x) { return a + (x.v.n || 0); }, 0) / xs.length : 0 };
       }).filter(function (l) { var k = l.t + '|' + l.xs.length; if (!l.xs.length || visto[k]) return false; visto[k] = 1; return true; })
         .sort(function (a, b) { return b.n - a.n; });
       // En Recta solo van sus programas (las playlists de YouTube); las listas viejas «RECTA AL PECHO — …» salían todas como «Recta Al Pecho» y confundían (Eliam, 9-dic-2026).
@@ -266,9 +266,17 @@
     if (!ls.length) return null;
     return fila('Colección Recta Al Pecho', ls.map(programa));
   }
-  function programa(l) { // tarjeta cuadrada con la portada del programa (la misma del inicio)
+  // Los monólogos de La Risa por tema (sus «Pódcasts» de YouTube, creados el 13-dic-2026) con su portada cuadrada, igual que los de Recta (Eliam, 13-dic-2026).
+  // Las portadas se copiaron a /img/risa-temas/; un tema nuevo se añade aquí con su portada.
+  var TEMAS_RISA = ["PLODo9jE9GfBY", "PLBECy30J9Vxg", "PLKCU5H7r2ZQY", "PLeXPTfILgPQw", "PLb09VmfYlXqQ", "PLSLns3xq9yUc", "PLIEg-xXzwvv4", "PLfhH3s1KR1NM", "PLTsG7k2-rQh4", "PLFWDQHP3pkSQ"];
+  function filaTemasRisa() {
+    var ls = TEMAS_RISA.map(function (id) { return porLista[id]; }).filter(function (l) { return l && l.xs.length; });
+    if (!ls.length) return null;
+    return fila('Colección La Risa Es Cosa Seria', ls.map(function (l) { return programa(l, 'risa-temas'); }));
+  }
+  function programa(l, carpeta) { // tarjeta cuadrada con la portada del programa (la misma del inicio)
     var a = el('a', 'v prog'); a.href = dir('l=' + l.id); a.title = corto(l.t);
-    var m = el('div', 'mini'), im = el('img'); im.loading = 'lazy'; im.decoding = 'async'; im.alt = ''; im.src = '/img/recta-programas/' + l.id + '.jpg'; m.appendChild(im); a.appendChild(m);
+    var m = el('div', 'mini'), im = el('img'); im.loading = 'lazy'; im.decoding = 'async'; im.alt = ''; im.src = '/img/' + (carpeta || 'recta-programas') + '/' + l.id + '.jpg'; m.appendChild(im); a.appendChild(m);
     a.appendChild(el('div', 'tit', corto(l.t))); a.appendChild(el('div', 'meta', l.xs.length + ' videos'));
     return a;
   }
@@ -487,6 +495,7 @@
     app.appendChild(fila('Los 10 Más Vistos del Humor Cubano', mas(top, 10).map(function (x, n) { return tarjeta(x, { canal: 1, num: n + 1 }); })));
     var cols = [].concat.apply([], red.filter(function (c) { return c.cat === 'humor'; }).map(function (c) { return c.cols; })).filter(function (l) { return l.comico; }).sort(function (a, b) { return b.n - a.n; });
     var ult = filaUltimo(); if (ult) app.appendChild(ult);
+    var tr = filaTemasRisa(); if (tr) app.appendChild(tr);
     if (comicos.length) app.appendChild(fila('Los Cómicos', comicos.map(comicoTarjeta)));
     if (temporadas.length) app.appendChild(filaTemporadas());
     var comp = filaCompilatorios(); if (comp) app.appendChild(comp);
@@ -502,6 +511,7 @@
     if (cs.length > 1 && k !== 'humor') { var m = el('div', 'marcas g'); // en Humor no van los botones grandes de cada canal: se navega por cómicos, shows y listas (Eliam, 8-dic-2026)
       cs.forEach(function (c) { m.appendChild(marca(c)); }); app.appendChild(m); }
     var ult = k === 'humor' && filaUltimo(); if (ult) app.appendChild(ult);
+    var tr = k === 'humor' && filaTemasRisa(); if (tr) app.appendChild(tr);
     var dm = k === 'musica' && documentales(); if (dm) app.appendChild(dm);
     var ka = k === 'chamaquitos' && karaokes(); if (ka) app.appendChild(ka);
     if (k === 'humor' && comicos.length) app.appendChild(fila('Los Cómicos', comicos.map(comicoTarjeta)));
@@ -539,7 +549,7 @@
         cl = cl.slice().sort(function (a, b) { var i = PROG_RECTA.indexOf(a.id), j = PROG_RECTA.indexOf(b.id); return (i < 0 ? 99 : i) - (j < 0 ? 99 : j); });
         r.className = 'rejilla progs';
       }
-      cl.forEach(function (l) { r.appendChild(c.k === 'recta' && PROG_RECTA.indexOf(l.id) >= 0 ? programa(l) : coleccion(l)); }); f.appendChild(r); app.appendChild(f);
+      cl.forEach(function (l) { r.appendChild(c.k === 'recta' && PROG_RECTA.indexOf(l.id) >= 0 ? programa(l) : TEMAS_RISA.indexOf(l.id) >= 0 ? programa(l, 'risa-temas') : coleccion(l)); }); f.appendChild(r); app.appendChild(f);
     }
   }
   function lista(l) {
