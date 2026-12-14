@@ -267,7 +267,7 @@
   function filaProgramasRecta() {
     var ls = PROG_RECTA.map(function (id) { return porLista[id]; }).filter(function (l) { return l && l.xs.length; });
     if (!ls.length) return null;
-    return fila('Colección Recta Al Pecho', ls.map(programa));
+    return fila('Colección Recta Al Pecho', ls.map(function (l) { return programa(l); }));
   }
   // Los monólogos de La Risa por tema (sus «Pódcasts» de YouTube, creados el 13-dic-2026) con su portada cuadrada, igual que los de Recta (Eliam, 13-dic-2026).
   // Las portadas se copiaron a /img/risa-temas/; un tema nuevo se añade aquí con su portada.
