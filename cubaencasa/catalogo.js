@@ -206,7 +206,10 @@
         var xs = l.v.filter(function (id) { return c.videos[id]; }).map(function (id) { return { c: c, id: id, v: c.videos[id] }; })
           .sort(function (a, b) { return (b.v.n || 0) - (a.v.n || 0); });
         return { c: c, id: l.id, t: l.t, i: l.i || '', comico: c.k === 'larisa' && !NO_COMICO.test(l.t) && TEMAS_RISA.indexOf(l.id) < 0, xs: xs, n: xs.length ? xs.reduce(function (a, x) { return a + (x.v.n || 0); }, 0) / xs.length : 0 };
-      }).filter(function (l) { var k = l.t + '|' + l.xs.length; if (!l.xs.length || visto[k]) return false; visto[k] = 1; return true; })
+      });
+      // Al convertir un podcast en show, YouTube deja otra lista con el mismo título y videos: de esa pareja se queda siempre el podcast por tema (Eliam, 13-dic-2026).
+      c.cols.forEach(function (l) { if (TEMAS_RISA.indexOf(l.id) >= 0) visto[l.t + '|' + l.xs.length] = 1; });
+      c.cols = c.cols.filter(function (l) { var k = l.t + '|' + l.xs.length; if (!l.xs.length) return false; if (TEMAS_RISA.indexOf(l.id) >= 0) return true; if (visto[k]) return false; visto[k] = 1; return true; })
         .sort(function (a, b) { return b.n - a.n; });
       // En Recta solo van sus programas (las playlists de YouTube); las listas viejas «RECTA AL PECHO — …» salían todas como «Recta Al Pecho» y confundían (Eliam, 9-dic-2026).
       if (c.k === 'recta') c.cols = c.cols.filter(esShow);
