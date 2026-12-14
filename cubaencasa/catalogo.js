@@ -275,7 +275,7 @@
   function filaTemasRisa() {
     var ls = TEMAS_RISA.map(function (id) { return porLista[id]; }).filter(function (l) { return l && l.xs.length; });
     if (!ls.length) return null;
-    return fila('Colección La Risa Es Cosa Seria', ls.map(function (l) { return programa(l, 'risa-temas'); }));
+    return fila('Colección Cubita la Bella', ls.map(function (l) { return programa(l, 'risa-temas'); }));
   }
   function programa(l, carpeta) { // tarjeta cuadrada con la portada del programa (la misma del inicio)
     var a = el('a', 'v prog'); a.href = dir('l=' + l.id); a.title = corto(l.t);
