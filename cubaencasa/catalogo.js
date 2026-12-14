@@ -173,7 +173,8 @@
     if (t !== t.toUpperCase()) return t;
     return t.toLowerCase().replace(/(^|\s)([a-záéíóúñü])/g, function (m, a, b) { return a + b.toUpperCase(); }).replace(/\s(De|Del|La|Las|El|Los|Y|En|Que)(?=\s)/g, function (m) { return m.toLowerCase(); });
   }
-  function mini(id, alta) { return 'https://i.ytimg.com/vi/' + id + '/' + (alta ? 'maxresdefault' : 'mqdefault') + '.jpg'; }
+  var MINI_V = '?v=20261214b'; // subir este número cuando cambien miniaturas en YouTube: obliga a navegador y app a bajarlas de nuevo
+  function mini(id, alta) { return 'https://i.ytimg.com/vi/' + id + '/' + (alta ? 'maxresdefault' : 'mqdefault') + '.jpg' + MINI_V; }
   function sub(c) { return 'https://www.youtube.com/channel/' + c.id + '?sub_confirmation=1'; }
   // Tráilers de otros canales que sí se muestran (Eliam, 9-dic-2026): el de Si de Cuero va en su canal y en la sección Tráilers.
   var TRAILER_EXTRA = { 'qjE3k0aGVBE': 'Humor' };
@@ -386,7 +387,7 @@
   var NO_COMICO = /^\s*(temporada|lo mejor|lo último|leyendas|caras nuevas|la risa es cosa seria\s*$)/i;
   function coleccion(l, conCanal) {
     var a = el('a', 'v col'); a.href = dir('l=' + l.id);
-    var m = el('div', 'mini'), i = el('img'); i.loading = 'lazy'; i.decoding = 'async'; i.alt = ''; i.src = l.i || mini(l.xs[0].id);
+    var m = el('div', 'mini'), i = el('img'); i.loading = 'lazy'; i.decoding = 'async'; i.alt = ''; i.src = l.i ? (/ytimg\.com/.test(l.i) && l.i.indexOf('?') < 0 ? l.i + MINI_V : l.i) : mini(l.xs[0].id);
     if (l.comico) { a.className = 'v col limpia'; i.alt = corto(l.t); a.title = corto(l.t); m.appendChild(i); a.appendChild(m); return a; } // la portada del show ya lo dice todo
     var s = el('div', 'sobre'); s.appendChild(el('b', null, corto(l.t)));
     s.appendChild(el('small', null, (conCanal ? l.c.title + ' · ' : '') + l.xs.length + ' videos'));
@@ -441,7 +442,7 @@
     var h = el('header', 'heroe'), pts = el('div', 'pts'), i = 0, els = [];
     laminas.forEach(function (L, n) {
       var d = el('div', 'lam g' + (n ? '' : ' on')), im = el('img'); im.alt = ''; im.src = mini(L.x.id, true);
-      im.onload = function () { if (im.naturalWidth < 400 && !im.dataset.b) { im.dataset.b = 1; im.src = 'https://i.ytimg.com/vi/' + L.x.id + '/hqdefault.jpg'; } };
+      im.onload = function () { if (im.naturalWidth < 400 && !im.dataset.b) { im.dataset.b = 1; im.src = 'https://i.ytimg.com/vi/' + L.x.id + '/hqdefault.jpg' + MINI_V; } };
       if (n) im.loading = 'lazy';
       var t = el('div', 'txt'); t.appendChild(el('span', 'eti', L.eti)); t.appendChild(el('h1', null, L.t || L.x.v.t));
       t.style.cursor = 'pointer'; t.addEventListener('click', function () { if (!arrastro) abrir(L.x); });
