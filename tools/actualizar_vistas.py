@@ -22,7 +22,8 @@ for x in vids:
     vid, n = x.get('id'), x.get('viewCount')
     if not vid or not isinstance(n, int):
         continue
-    pat = re.compile(r'("' + re.escape(vid) + r'": \{[^{}]*?"v": )(\d+)')
+    # Acepta data.js con o sin espacios tras los dos puntos (el archivo puede venir compacto).
+    pat = re.compile(r'("' + re.escape(vid) + r'"\s*:\s*\{[^{}]*?"v"\s*:\s*)(\d+)')
     m = pat.search(src)
     if not m:
         continue
