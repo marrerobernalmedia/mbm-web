@@ -707,25 +707,6 @@
         }, 2500);
       });
     }
-    if (enApp && ios) {
-      // 14-dic-2026: en la app de iPhone el autoplay de la URL ya no arranca: cuando el reproductor contesta se le ordena
-      // arrancar (en silencio) y se insiste cada segundo, hasta 10 veces, mientras no esté reproduciendo.
-      f.src += '&origin=' + encodeURIComponent(location.origin);
-      var corre = false, intentos = 0, mando = function (fn) { try { f.contentWindow.postMessage(JSON.stringify({ event: 'command', func: fn, args: [] }), '*'); } catch (z) {} };
-      var oyeIos = function (e) {
-        if (e.source !== f.contentWindow) return;
-        var d; try { d = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch (z) { return; }
-        if (d && d.info && d.info.playerState === 1) { corre = true; removeEventListener('message', oyeIos); }
-      };
-      addEventListener('message', oyeIos);
-      f.addEventListener('load', function () {
-        var t = setInterval(function () {
-          if (corre || !f.isConnected || ++intentos > 10) { clearInterval(t); return; }
-          try { f.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 1, channel: 'widget' }), '*'); } catch (z) {}
-          mando('mute'); mando('playVideo');
-        }, 1000);
-      });
-    }
     f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.title = x.v.t;
     marco.appendChild(f); w.appendChild(marco);
     if (window.CECTV) window.CECTV.ver(marco, f); // en el televisor: a toda la pantalla y con el control remoto
