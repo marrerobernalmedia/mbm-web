@@ -695,13 +695,16 @@
         setTimeout(function () {
           removeEventListener('message', oye);
           if (suena || !f.isConnected) return;
-          var bt = el('button', 'son', '▶ Toca para ver con sonido'); bt.type = 'button';
+          // El iPhone no lo dejó arrancar con sonido: arranca en silencio para que el video corra, y se ofrece activar el sonido (14-dic-2026).
+          ['mute', 'playVideo'].forEach(function (fn) { try { f.contentWindow.postMessage(JSON.stringify({ event: 'command', func: fn, args: [] }), '*'); } catch (z) {} });
+          var bt = el('button', 'son', '🔊 Toca para activar el sonido'); bt.type = 'button';
           bt.addEventListener('click', function () {
             ['unMute', 'playVideo'].forEach(function (fn) { f.contentWindow.postMessage(JSON.stringify({ event: 'command', func: fn, args: [] }), '*'); });
+            f.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'setVolume', args: [100] }), '*');
             bt.remove();
           });
           marco.appendChild(bt);
-        }, 4000);
+        }, 2500);
       });
     }
     f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.title = x.v.t;
