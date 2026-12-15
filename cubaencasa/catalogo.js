@@ -672,7 +672,7 @@
     // Safari (y todo iPhone/iPad) no deja arrancar con sonido: ahí empieza en silencio y se ofrece un botón para activarlo.
     // La app de iPhone/iPad (marca CubaEnCasaApp) sí puede arrancar con sonido: ahí no se silencia.
     var ua = navigator.userAgent, enApp = /CubaEnCasaApp/.test(ua), ios = /iPhone|iPad|iPod/.test(ua);
-    var mudo = ios || (!enApp && /Safari/.test(ua) && !/Chrome|Chromium|Edg|OPR|Android/.test(ua)); // 14-dic-2026: la app de iPhone tampoco deja arrancar con sonido: arranca en silencio desde el principio
+    var mudo = !enApp && (ios || (/Safari/.test(ua) && !/Chrome|Chromium|Edg|OPR|Android/.test(ua)));
     f.src = 'https://www.youtube-nocookie.com/embed/' + x.id + '?autoplay=1&rel=0&playsinline=1&modestbranding=1&enablejsapi=1' + (mudo ? '&mute=1' : '');
     if (mudo) {
       var son = el('button', 'son', '🔊 Toca para activar el sonido'); son.type = 'button';
