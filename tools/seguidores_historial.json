@@ -6015,6 +6015,13 @@
 {
 "fecha": "2026-12-15",
 "red": "Facebook",
+"cuenta": "eliam",
+"seguidores": 12095,
+"fuente": "Eliam (lectura en Facebook)"
+},
+{
+"fecha": "2026-12-15",
+"red": "Facebook",
 "cuenta": "lacosa",
 "seguidores": 181649,
 "fuente": "Pepe (API de Meta)"
