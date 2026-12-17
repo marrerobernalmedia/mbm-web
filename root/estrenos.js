@@ -8,9 +8,9 @@
   var BASE = '';
   function lvNow() {
     var p = {};
-    new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hour12: false })
+    new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false })
       .formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
-    return { d: p.year + '-' + p.month + '-' + p.day, h: parseInt(p.hour, 10) % 24 };
+    return { d: p.year + '-' + p.month + '-' + p.day, h: parseInt(p.hour, 10) % 24, m: (parseInt(p.hour, 10) % 24) * 60 + parseInt(p.minute, 10) };
   }
   function load(path) {
     return fetch(BASE + path, { cache: 'no-cache' }).then(function (r) { return r.text(); }).then(function (t) {
@@ -26,12 +26,12 @@
   }
   Promise.all([load('/elhome/data.js'), load('/recta/data.js'), load('/chamaquitos-estrenos.js'), loadJSON('https://www.cubaencasa.com/api/recientes.php')]).then(function (r) {
     var H = r[0], R = r[1], C = r[2], K = r[3], now = lvNow(), items = [];
-    var salio = function (f) { return f && (f < now.d || (f === now.d && now.h >= 8)); };
+    var salio = function (f, h) { var hm = h ? (+h.split(':')[0]) * 60 + (+h.split(':')[1] || 0) : 480; return f && (f < now.d || (f === now.d && now.m >= hm)); }; // hora propia «h» (Si de Cuero a las 9:00, 18-dic-2026)
     var showDe = {};
     (H.shows || []).forEach(function (s) { (s.v || []).forEach(function (id) { if (!showDe[id]) showDe[id] = s.name; }); });
     Object.keys(H.vid || {}).forEach(function (id) {
       var v = H.vid[id];
-      if (salio(v.f)) items.push({ id: id, f: v.f, t: v.t, k: showDe[id] || 'El Home de la Risa' });
+      if (salio(v.f, v.h)) items.push({ id: id, f: v.f, t: v.t, k: showDe[id] || 'El Home de la Risa' });
     });
     Object.keys(R.vid || {}).forEach(function (id) {
       var v = R.vid[id];

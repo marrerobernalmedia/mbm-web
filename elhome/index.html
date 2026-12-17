@@ -457,11 +457,11 @@ const FB_HTML = `
 </div>
 `;
 const D = window.APPDATA;
-// Estado por fecha: un capítulo "proximo" pasa a estrenado solo cuando llega su día (8:00 AM Las Vegas), sin esperar al data.js nuevo
+// Estado por fecha: un capítulo "proximo" pasa a estrenado solo cuando llega su día (8:00 AM Las Vegas, o su hora "h" si sale a otra hora, p. ej. 9:00 el 18-dic-2026), sin esperar al data.js nuevo
 (() => { try {
-  const p = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", hour12: false }).formatToParts(new Date());
+  const p = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(new Date());
   const g = t => p.find(x => x.type === t).value; const today = g("year") + "-" + g("month") + "-" + g("day"), hour = +g("hour"); window.MBM_TODAY = today;
-  Object.values(D.vid).forEach(v => { if ((v.k === "proximo" || v.k === "futuro") && v.f && (v.f < today || (v.f === today && hour >= 8))) { v.k = "episodio"; if (v.d === "Próximamente") v.d = ""; v.nuevo = true; } });
+  Object.values(D.vid).forEach(v => { if ((v.k === "proximo" || v.k === "futuro") && v.f && (v.f < today || (v.f === today && hour * 60 + +g("minute") >= (v.h ? (+v.h.split(":")[0]) * 60 + (+v.h.split(":")[1] || 0) : 480)))) { v.k = "episodio"; if (v.d === "Próximamente") v.d = ""; v.nuevo = true; } });
 } catch (e) {} })();
 // Estreno anunciado sin enlace todavía (Eliam, 7-nov-2026): el video trae su propia miniatura ("img") y enlace provisional ("url")
 const YTU = id => (D.vid[id] && D.vid[id].url) || "https://youtu.be/" + id;
