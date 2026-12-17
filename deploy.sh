@@ -76,10 +76,15 @@ done
 # (sync.php solo lo rehace si su copia tiene más de 10 minutos). Va por línea de comandos: no pasa por la protección anti-bots.
 for D in "$HOME/public_html/cubaencasa.com" "$HOME/cubaencasa.com"; do
   [ -f "$D/api/sync.php" ] || continue
-  HM=$(TZ=America/Los_Angeles date '+%H%M')
-  if [ -n "$PHP" ] && [ "$HM" -ge 800 ] && [ "$HM" -lt 820 ]; then
+  HM=$(TZ=America/Los_Angeles date '+%H%M'); HOY=$(TZ=America/Los_Angeles date '+%Y-%m-%d')
+  # Barrido especial de las 9:00 (Eliam, 16-dic-2026): el vie 18-dic el especial #100 de La Risa dura 1 h y el estreno
+  # mundial de Si de Cuero (canal cuero) sale a las 9:00 AM LV. Ese día se repite el barrido de 9:00 a 9:19.
+  BARRE=0
+  [ "$HM" -ge 800 ] && [ "$HM" -lt 820 ] && BARRE=1
+  [ "$HOY" = "2026-12-18" ] && [ "$HM" -ge 900 ] && [ "$HM" -lt 920 ] && BARRE=1
+  if [ -n "$PHP" ] && [ "$BARRE" = 1 ]; then
     OUT=""
-    for K in larisa elhome lacosa welcome recta chamaquitos cubaencasa mbm; do
+    for K in larisa cuero lacosa recta chamaquitos cubaencasa mbm; do
       R=$(cd "$D/api" && "$PHP" -r '$_GET["k"]=$argv[1]; require "sync.php";' "$K" 2>&1 | tail -n 1) || true
       OUT="$OUT$K: $(echo "$R" | head -c 80)
 "
