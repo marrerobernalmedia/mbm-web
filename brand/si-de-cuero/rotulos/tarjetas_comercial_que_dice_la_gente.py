@@ -139,9 +139,15 @@ def c5(cv,t):
     pulse=1+0.035*max(0,math.sin((t-2.2)*4))*fade(t,2.3,2.7)
     put(cv,URL,W/2,Y(1950,3300),pulse,fade(t,1.7,2.0))
 
+# 6) puente al remate de Rigo: «no los queremos, no los necesitamos»
+L6=logo(Y(700,900)); P6=[textimg('Y SI NO TE GUSTÓ…',240,stroke=12)] if not V else [textimg('Y SI NO',260,stroke=13),textimg('TE GUSTÓ…',260,stroke=13)]
+def c6(cv,t):
+    put(cv,G1,W/2,Y(640,1450),1,(0.6+0.12*math.sin(t*6))*fade(t,0.3,0.7))
+    put(cv,L6,W/2,Y(700,1450)+math.sin(t*3)*8,back(fade(t,0.35,0.85)),fade(t,0.35,0.55))
+    for i,pp in enumerate(P6): put(cv,pp,W/2,Y(1520,2350)+i*330,back(fade(t,0.7+i*0.15,1.15+i*0.15),1.3),fade(t,0.7+i*0.15,0.85+i*0.15))
 CARDS=[('1_QueDiceLaGente',2.8,c1,True),('2_YEstoEsLoQueVieron',2.4,c2,True),
        ('3_LoRepetimos',2.2,c3,True),('4_PlacaFinal_YaDisponible',5.0,c4,False),
-       ('5_BajaLaAppCubaEnCasa',5.0,c5,False)]
+       ('5_BajaLaAppCubaEnCasa',5.0,c5,False),('6_YSiNoTeGusto',2.4,c6,True)]
 TAG='vertical' if V else '4K'
 for name,dur,fn,wo in CARDS:
     if ONLY and not name.startswith(ONLY): continue
