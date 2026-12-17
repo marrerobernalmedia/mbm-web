@@ -6,10 +6,10 @@
    (canal eliminado por YouTube el 8-dic); no volver a añadir yt.elhome. Facebook e Instagram de El Home siguen.
    El canal de YouTube que era Welcome (UCtf5fq1TdwirbFswJfZSWCA) ahora es Si de Cuero: va en yt.cuero. */
 window.SEGUIDORES = {
-  "actualizado": "2026-12-16",
-  "fb": {"larisa":598766,"lacosa":181913,"recta":74857,"elhome":24022,"mba":5206,"cuero":9861,"welcome":5996,"mbm":2504,"eliam":12095,"nadie":23757,"chamaquitos":174,"cubaencasa":134},
-  "ig": {"larisa":51018,"lacosa":31274,"mbm":10496,"recta":9652,"welcome":3778,"elhome":4556,"nadie":672,"cuero":35,"mba":224,"eliam":7135,"chamaquitos":15,"cubaencasa":16},
-  "yt": {"larisa":93056,"recta":19356,"lacosa":14820,"cuero":3294,"mbm":135,"chamaquitos":60,"cubaencasa":120}
+  "actualizado": "2026-12-17",
+  "fb": {"larisa":599155,"lacosa":182346,"recta":74954,"elhome":24086,"mba":5206,"cuero":10030,"welcome":6586,"mbm":2655,"eliam":12095,"nadie":24419,"chamaquitos":174,"cubaencasa":134},
+  "ig": {"larisa":51028,"lacosa":31282,"mbm":10494,"recta":9686,"welcome":3808,"elhome":4580,"nadie":792,"cuero":39,"mba":225,"eliam":7133,"chamaquitos":15,"cubaencasa":16},
+  "yt": {"larisa":93080,"recta":19364,"lacosa":14830,"cuero":3312,"mbm":142,"chamaquitos":60,"cubaencasa":126}
 };
 (function(){
   var S=window.SEGUIDORES, RED=["larisa","lacosa","recta","elhome","welcome","mbm","cuero","nadie","chamaquitos","cubaencasa","eliam","mba"]; /* cubaencasa desde el 29-nov-2026 */ /* chamaquitos desde el 22-nov-2026 */ /* eliam y mba suman a la red desde el 16-nov-2026 (pedido de Eliam) */
