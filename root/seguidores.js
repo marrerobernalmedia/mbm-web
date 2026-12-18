@@ -8,7 +8,7 @@
 window.SEGUIDORES = {
   "actualizado": "2026-12-17",
   "fb": {"larisa":599155,"lacosa":182346,"recta":74954,"elhome":24086,"mba":5206,"cuero":10030,"welcome":6586,"mbm":2655,"eliam":12095,"nadie":24419,"chamaquitos":174,"cubaencasa":252},
-  "ig": {"larisa":51028,"lacosa":31282,"mbm":10494,"recta":9686,"welcome":3808,"elhome":4580,"nadie":792,"cuero":39,"mba":225,"eliam":7133,"chamaquitos":15,"cubaencasa":16},
+  "ig": {"larisa":51028,"lacosa":31282,"mbm":10494,"recta":9686,"welcome":3808,"elhome":4580,"nadie":792,"cuero":39,"mba":225,"eliam":7133,"chamaquitos":15,"cubaencasa":20},
   "yt": {"larisa":93080,"recta":19364,"lacosa":14830,"cuero":3312,"mbm":142,"chamaquitos":60,"cubaencasa":126}
 };
 (function(){
