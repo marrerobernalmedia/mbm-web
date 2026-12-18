@@ -180,7 +180,8 @@
   // Los Shorts NUNCA van en «Lo Más Visto» ni en ninguna fila de largos de ningún canal (Eliam, 18-dic-2026): fuera todo lo que diga #Shorts,
   // y en Si de Cuero solo pasan de 3 minutos los capítulos; de lo corto, solo el tráiler del canal y el videoclip.
   var CORTO_SI = { 'lwhgKeKBjvo': 1 }; // videoclip de Si de Cuero (2:27)
-  function largo(x) { if (/#shorts?\b/i.test(x.v.t || '')) return false; return !!TRAILER_EXTRA[x.id] || !!CORTO_SI[x.id] || !x.v.s || x.v.s > (x.c.cat === 'chamaquitos' || x.c.cat === 'musica' ? 60 : 180); } // una canción de 2-3 minutos no es un corto
+  // vt = video vertical 9x16 (lo marca api/sync.php en todos los canales): nunca es un largo.
+  function largo(x) { if (x.v.vt || /#shorts?\b/i.test(x.v.t || '')) return false; return !!TRAILER_EXTRA[x.id] || !!CORTO_SI[x.id] || !x.v.s || x.v.s > (x.c.cat === 'chamaquitos' || x.c.cat === 'musica' ? 60 : 180); } // una canción de 2-3 minutos no es un corto
 
   function prepara() {
     canales.forEach(function (c) {
@@ -206,7 +207,7 @@
       c.largos.sort(function (a, b) { return (TRAILER_EXTRA[b.id] ? 1 : 0) - (TRAILER_EXTRA[a.id] ? 1 : 0); }); // el tráiler de Si de Cuero va primero que la canción (Eliam, 9-dic-2026)
       var visto = {};
       c.cols = c.lists.map(function (l) {
-        var xs = l.v.filter(function (id) { return c.videos[id]; }).map(function (id) { return { c: c, id: id, v: c.videos[id] }; })
+        var xs = l.v.filter(function (id) { return c.videos[id] && !c.videos[id].vt; }) // ningún video vertical en las colecciones (Eliam, 18-dic-2026).map(function (id) { return { c: c, id: id, v: c.videos[id] }; })
           .sort(function (a, b) { return (b.v.n || 0) - (a.v.n || 0); });
         return { c: c, id: l.id, t: l.t, i: l.i || '', comico: c.k === 'larisa' && !NO_COMICO.test(l.t) && TEMAS_RISA.indexOf(l.id) < 0, xs: xs, n: xs.length ? xs.reduce(function (a, x) { return a + (x.v.n || 0); }, 0) / xs.length : 0 };
       });

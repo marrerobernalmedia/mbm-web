@@ -28,7 +28,7 @@ const enVivo = x => x.c.cat === "deportes" && !!x.v.e && (/juego completo|en viv
 const TRAILER_EXTRA = new Set(["qjE3k0aGVBE"]); // tráiler de Si de Cuero: sí va en su canal (Eliam, 9-dic-2026)
 const CORTO_SI = new Set(["lwhgKeKBjvo"]); // videoclip de Si de Cuero
 // Los Shorts nunca cuentan como largos en ningún canal (Eliam, 18-dic-2026)
-const largo = x => !/#shorts?\b/i.test(x.v.t || "") && (TRAILER_EXTRA.has(x.id) || CORTO_SI.has(x.id) || !x.v.s || x.v.s > (x.c.cat === "chamaquitos" || x.c.cat === "musica" ? 60 : 180));
+const largo = x => !x.v.vt && !/#shorts?\b/i.test(x.v.t || "") && (TRAILER_EXTRA.has(x.id) || CORTO_SI.has(x.id) || !x.v.s || x.v.s > (x.c.cat === "chamaquitos" || x.c.cat === "musica" ? 60 : 180));
 const thumb = id => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 
 // Catálogo, igual que prepara() en catalogo.js
