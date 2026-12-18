@@ -207,7 +207,8 @@
       c.largos.sort(function (a, b) { return (TRAILER_EXTRA[b.id] ? 1 : 0) - (TRAILER_EXTRA[a.id] ? 1 : 0); }); // el tráiler de Si de Cuero va primero que la canción (Eliam, 9-dic-2026)
       var visto = {};
       c.cols = c.lists.map(function (l) {
-        var xs = l.v.filter(function (id) { return c.videos[id] && !c.videos[id].vt; }) // ningún video vertical en las colecciones (Eliam, 18-dic-2026).map(function (id) { return { c: c, id: id, v: c.videos[id] }; })
+        // ningún video vertical en las colecciones (Eliam, 18-dic-2026)
+        var xs = l.v.filter(function (id) { return c.videos[id] && !c.videos[id].vt; }).map(function (id) { return { c: c, id: id, v: c.videos[id] }; })
           .sort(function (a, b) { return (b.v.n || 0) - (a.v.n || 0); });
         return { c: c, id: l.id, t: l.t, i: l.i || '', comico: c.k === 'larisa' && !NO_COMICO.test(l.t) && TEMAS_RISA.indexOf(l.id) < 0, xs: xs, n: xs.length ? xs.reduce(function (a, x) { return a + (x.v.n || 0); }, 0) / xs.length : 0 };
       });
