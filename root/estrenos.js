@@ -31,7 +31,7 @@
     (H.shows || []).forEach(function (s) { (s.v || []).forEach(function (id) { if (!showDe[id]) showDe[id] = s.name; }); });
     Object.keys(H.vid || {}).forEach(function (id) {
       var v = H.vid[id];
-      if (salio(v.f, v.h)) items.push({ id: id, f: v.f, t: v.t, k: showDe[id] || 'El Home de la Risa' });
+      if (salio(v.f, v.h)) items.push({ id: id, f: v.f, h: v.h, t: v.t, k: showDe[id] || 'El Home de la Risa' });
     });
     Object.keys(R.vid || {}).forEach(function (id) {
       var v = R.vid[id];
@@ -45,7 +45,8 @@
       var v = K.vid[id];
       if (salio(v.f)) items.push({ id: id, f: v.f, t: v.t, k: 'Cuba en Casa' });
     });
-    items.sort(function (a, b) { return b.f.localeCompare(a.f); });
+    var hh = function (x) { return (x.h || '8:00').padStart(5, '0'); };
+    items.sort(function (a, b) { return b.f.localeCompare(a.f) || hh(b).localeCompare(hh(a)); }); // mismo día: el último estreno primero (Eliam, 18-dic-2026)
     items = items.slice(0, 6);
     if (!items.length) { box.closest('section').hidden = true; return; }
     box.innerHTML = '';
