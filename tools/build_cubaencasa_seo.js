@@ -135,7 +135,7 @@ for (const c of red) {
   let xs = c.largos.length ? c.largos : c.todos;
   if (c.k === "cuero") { // Si de Cuero: solo la lista con el capítulo 0 y el capítulo 1 (Eliam, 18-dic-2026)
     const l = (c.lists || []).find(l => l.id === "PLFwhAkUxv8HQ") || (c.lists || []).find(l => l.v.length > 1);
-    if (l) xs = l.v.map(id => porVideo[id]).filter(Boolean).sort((a, b) => a.v.d < b.v.d ? -1 : 1);
+    if (l) xs = l.v.map(id => porVideo[id]).filter(Boolean).sort(porFecha); // el último estreno primero
   }
   if (pagina(`canal/${slug(c.title)}`, { title: `${c.title} — lo más visto y lo último | Cuba en Casa`, h1: c.title, xs, migas: [], image: xs[0] && thumb(xs[0].id),
     desc: `${c.title} en Cuba en Casa: lo más visto, lo último y todas sus colecciones, ${Object.keys(c.videos).length} videos para ver completos en el portal del entretenimiento cubano.`,

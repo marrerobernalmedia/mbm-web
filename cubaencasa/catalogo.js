@@ -218,11 +218,11 @@
         .sort(function (a, b) { return b.n - a.n; });
       // En Recta solo van sus programas (las playlists de YouTube); las listas viejas «RECTA AL PECHO — …» salían todas como «Recta Al Pecho» y confundían (Eliam, 9-dic-2026).
       if (c.k === 'recta') c.cols = c.cols.filter(esShow);
-      // Si de Cuero (Eliam, 18-dic-2026): una sola lista, la de la temporada con el capítulo 0 y el capítulo 1, en orden de capítulo.
+      // Si de Cuero (Eliam, 18-dic-2026): una sola lista, la de la temporada con el capítulo 0 y el capítulo 1, del último estreno al primero.
       if (c.k === 'cuero') {
         var lc = c.cols.filter(function (l) { return l.id === CUERO_LISTA; })[0] || c.cols.filter(function (l) { return l.xs.length > 1; })[0];
         c.cols = lc ? [lc] : [];
-        if (lc) lc.xs.sort(function (a, b) { return a.v.d < b.v.d ? -1 : a.v.d > b.v.d ? 1 : 0; });
+        if (lc) lc.xs.sort(porFecha); // el último estreno primero (Eliam, 18-dic-2026)
       }
       c.cols.forEach(function (l) { porLista[l.id] = l; });
       // Los karaokes de Chamaquitos van solo en su fila «Karaoke», no entre los videoclips (Eliam, 2-dic-2026).
@@ -564,7 +564,7 @@
   function canal(c) {
     if (c.k === 'cuero') { // Si de Cuero: solo su lista, capítulo 0 y capítulo 1 (Eliam, 18-dic-2026)
       var lc = c.cols[0];
-      if (lc) app.appendChild(heroe(lc.xs.slice().reverse().map(function (x) { return { x: x, eti: c.title }; })));
+      if (lc) app.appendChild(heroe(lc.xs.map(function (x) { return { x: x, eti: c.title }; })));
       var cb = el('div', 'cab g'), dv = el('div'); dv.appendChild(el('small', null, c.sub)); dv.appendChild(el('h1', null, c.title)); cb.appendChild(dv); app.appendChild(cb);
       var fc = filaCuero(); if (fc) app.appendChild(fc);
       return;
