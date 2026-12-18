@@ -497,7 +497,7 @@
       .sort(function (a, b) { return a.x.v.d < b.x.v.d ? 1 : a.x.v.d > b.x.v.d ? -1 : 0; }); // en orden de estreno, el más nuevo primero, no por canal (Eliam, 6-dic-2026)
     // EN MEMORIA (Eliam, 12-dic-2026): falleció Tony González, El Maestro. Su última entrevista (Recta) va primera en la portada hasta el 26-dic.
     var MEMO = porVideo['6vUrT7CeSAs'];
-    if (MEMO && Date.now() < Date.parse('2026-12-27T08:00:00Z')) {
+    if (false && MEMO) { // Eliam, 18-dic-2026: ya pasó; la portada vuelve a la rotación normal (el estreno más nuevo primero)
       lam = lam.filter(function (L) { return L.x.id !== MEMO.id; });
       lam.unshift({ x: MEMO, eti: 'En memoria · Tony González (1938–2026)', t: 'Su última entrevista: «Yo soy el rey del mundo»' });
     }
