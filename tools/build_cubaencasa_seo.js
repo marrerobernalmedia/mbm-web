@@ -26,7 +26,9 @@ const titulo = t => t !== t.toUpperCase() ? t : t.toLowerCase().replace(/(^|\s)(
 const n = x => x.v.n || 0, porVistas = (a, b) => n(b) - n(a), porFecha = (a, b) => a.v.d < b.v.d ? 1 : a.v.d > b.v.d ? -1 : 0;
 const enVivo = x => x.c.cat === "deportes" && !!x.v.e && (/juego completo|en vivo|🔴|\bpartido/i.test(x.v.t) || x.v.s > 12000);
 const TRAILER_EXTRA = new Set(["qjE3k0aGVBE"]); // tráiler de Si de Cuero: sí va en su canal (Eliam, 9-dic-2026)
-const largo = x => TRAILER_EXTRA.has(x.id) || !x.v.s || x.v.s > (x.c.cat === "chamaquitos" || x.c.cat === "musica" ? 60 : x.c.k === "cuero" ? 120 : 180);
+const CORTO_SI = new Set(["lwhgKeKBjvo"]); // videoclip de Si de Cuero
+// Los Shorts nunca cuentan como largos en ningún canal (Eliam, 18-dic-2026)
+const largo = x => !/#shorts?\b/i.test(x.v.t || "") && (TRAILER_EXTRA.has(x.id) || CORTO_SI.has(x.id) || !x.v.s || x.v.s > (x.c.cat === "chamaquitos" || x.c.cat === "musica" ? 60 : 180));
 const thumb = id => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 
 // Catálogo, igual que prepara() en catalogo.js
@@ -130,7 +132,11 @@ for (const c of canales.filter(c => c.cat === "deportes")) {
 // Canales
 const red = canales.filter(c => c.cat !== "trailers"), enlCanales = [];
 for (const c of red) {
-  const xs = c.largos.length ? c.largos : c.todos;
+  let xs = c.largos.length ? c.largos : c.todos;
+  if (c.k === "cuero") { // Si de Cuero: solo la lista con el capítulo 0 y el capítulo 1 (Eliam, 18-dic-2026)
+    const l = (c.lists || []).find(l => l.id === "PLFwhAkUxv8HQ") || (c.lists || []).find(l => l.v.length > 1);
+    if (l) xs = l.v.map(id => porVideo[id]).filter(Boolean).sort((a, b) => a.v.d < b.v.d ? -1 : 1);
+  }
   if (pagina(`canal/${slug(c.title)}`, { title: `${c.title} — lo más visto y lo último | Cuba en Casa`, h1: c.title, xs, migas: [], image: xs[0] && thumb(xs[0].id),
     desc: `${c.title} en Cuba en Casa: lo más visto, lo último y todas sus colecciones, ${Object.keys(c.videos).length} videos para ver completos en el portal del entretenimiento cubano.`,
     enlaces: [] })) enlCanales.push([c.title, `/canal/${slug(c.title)}/`]);

@@ -177,7 +177,10 @@
   function sub(c) { return 'https://www.youtube.com/channel/' + c.id + '?sub_confirmation=1'; }
   // Tráilers de otros canales que sí se muestran (Eliam, 9-dic-2026): el de Si de Cuero va en su canal y en la sección Tráilers.
   var TRAILER_EXTRA = { 'qjE3k0aGVBE': 'Humor' };
-  function largo(x) { return !!TRAILER_EXTRA[x.id] || !x.v.s || x.v.s > (x.c.cat === 'chamaquitos' || x.c.cat === 'musica' ? 60 : x.c.k === 'cuero' ? 120 : 180); } // una canción de 2-3 minutos no es un corto
+  // Los Shorts NUNCA van en «Lo Más Visto» ni en ninguna fila de largos de ningún canal (Eliam, 18-dic-2026): fuera todo lo que diga #Shorts,
+  // y en Si de Cuero solo pasan de 3 minutos los capítulos; de lo corto, solo el tráiler del canal y el videoclip.
+  var CORTO_SI = { 'lwhgKeKBjvo': 1 }; // videoclip de Si de Cuero (2:27)
+  function largo(x) { if (/#shorts?\b/i.test(x.v.t || '')) return false; return !!TRAILER_EXTRA[x.id] || !!CORTO_SI[x.id] || !x.v.s || x.v.s > (x.c.cat === 'chamaquitos' || x.c.cat === 'musica' ? 60 : 180); } // una canción de 2-3 minutos no es un corto
 
   function prepara() {
     canales.forEach(function (c) {
@@ -213,6 +216,12 @@
         .sort(function (a, b) { return b.n - a.n; });
       // En Recta solo van sus programas (las playlists de YouTube); las listas viejas «RECTA AL PECHO — …» salían todas como «Recta Al Pecho» y confundían (Eliam, 9-dic-2026).
       if (c.k === 'recta') c.cols = c.cols.filter(esShow);
+      // Si de Cuero (Eliam, 18-dic-2026): una sola lista, la de la temporada con el capítulo 0 y el capítulo 1, en orden de capítulo.
+      if (c.k === 'cuero') {
+        var lc = c.cols.filter(function (l) { return l.id === CUERO_LISTA; })[0] || c.cols.filter(function (l) { return l.xs.length > 1; })[0];
+        c.cols = lc ? [lc] : [];
+        if (lc) lc.xs.sort(function (a, b) { return a.v.d < b.v.d ? -1 : a.v.d > b.v.d ? 1 : 0; });
+      }
       c.cols.forEach(function (l) { porLista[l.id] = l; });
       // Los karaokes de Chamaquitos van solo en su fila «Karaoke», no entre los videoclips (Eliam, 2-dic-2026).
       if (c.cat === 'chamaquitos') {
@@ -474,6 +483,12 @@
   function mas(xs, n) { return xs.slice(0, n || 20); }
   function ultimo(c) { return c.todos.filter(largo).filter(function (x) { return !enVivo(x); }).sort(function (a, b) { return a.v.d < b.v.d ? 1 : -1; }); }
 
+  // La lista de Si de Cuero (capítulo 0 y capítulo 1): única colección de su canal y primera fila del inicio (Eliam, 18-dic-2026).
+  var CUERO_LISTA = 'PLFwhAkUxv8HQ', CUERO_TIT = 'Si de Cuero se Trata 🔥 El Primer Roast Hecho en Cuba';
+  function filaCuero() {
+    var c = porK.cuero, l = c && c.cols[0]; if (!l || !l.xs.length) return null;
+    return fila(CUERO_TIT, l.xs.map(function (x) { return tarjeta(x); }), dir('l=' + l.id));
+  }
   function inicio() {
     var red = canales.filter(function (c) { return c.cat !== 'trailers'; });
     var lam = ['cubaencasa', 'larisa', 'recta', 'lacosa', 'cuero', 'elhome', 'welcome', 'chamaquitos'].map(function (k) { var c = porK[k], u = c && ultimo(c)[0]; return u && { x: u, eti: 'Estreno · ' + c.title }; }).filter(Boolean)
@@ -488,6 +503,7 @@
     var m = el('div', 'marcas g'); red.forEach(function (c) { m.appendChild(marca(c)); }); if (red.length !== canales.length) m.appendChild(marcaTrailers()); app.appendChild(m);
     // Sin fila de «Próximos Estrenos» (Eliam, 30-nov-2026): solo se suben 3 días antes; la gente se entera por el aviso y por la portada.
     // La Colección Cubita la Bella va primera, encima de la de los infantiles (Eliam, 13-dic-2026).
+    var fc = filaCuero(); if (fc) app.appendChild(fc); // Si de Cuero va primera en el inicio (Eliam, 18-dic-2026)
     var tr = filaTemasRisa(); if (tr) app.appendChild(tr);
     // Orden del inicio: música, infantiles y pelota primero; el humor, que es lo que todo el mundo viene a buscar, al final.
     [['chamaquitos', 'Para los Más Pequeños'], ['deportes', 'La Pelota, La Pasión de los Cubanos'], ['musica', 'Música Cubana en 4K']].forEach(function (p) {
@@ -544,6 +560,13 @@
     });
   }
   function canal(c) {
+    if (c.k === 'cuero') { // Si de Cuero: solo su lista, capítulo 0 y capítulo 1 (Eliam, 18-dic-2026)
+      var lc = c.cols[0];
+      if (lc) app.appendChild(heroe(lc.xs.slice().reverse().map(function (x) { return { x: x, eti: c.title }; })));
+      var cb = el('div', 'cab g'), dv = el('div'); dv.appendChild(el('small', null, c.sub)); dv.appendChild(el('h1', null, c.title)); cb.appendChild(dv); app.appendChild(cb);
+      var fc = filaCuero(); if (fc) app.appendChild(fc);
+      return;
+    }
     if (c.largos.length) app.appendChild(heroe(mas(c.largos, 3).map(function (x) { return { x: x, eti: 'Lo Más Visto · ' + c.title }; })));
     var cab = el('div', 'cab g'), d = el('div'); d.appendChild(el('small', null, c.sub)); d.appendChild(el('h1', null, c.title)); cab.appendChild(d);
     app.appendChild(cab);
