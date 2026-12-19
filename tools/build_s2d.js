@@ -12,7 +12,7 @@ const DT = (() => { try { return require("./s2d_dates.json"); } catch (e) { retu
 
 // uploadDate/datePublished con hora y zona (Search Console: "uploadDate is missing a timezone"), 8 AM Las Vegas
 const lvOff = f => { const n = new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", timeZoneName: "shortOffset" }).formatToParts(new Date(f + "T16:00:00Z")).find(x => x.type === "timeZoneName").value.replace("GMT", ""); const m = n.match(/^([+-])(\d+)(?::(\d+))?$/); return m ? `${m[1]}${m[2].padStart(2, "0")}:${(m[3] || "00").padStart(2, "0")}` : "-08:00"; };
-const isoTZ = f => { f = String(f || "").trim(); if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?(Z|[+-]\d{2}:\d{2})$/.test(f)) return f; const d = f.slice(0, 10); return /^\d{4}-\d{2}-\d{2}$/.test(d) && !isNaN(Date.parse(d)) ? `${d}T08:00:00${lvOff(d)}` : null; };
+const isoTZ = f => { f = String(f || "").trim(); if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?(Z|[+-]\d{2}:\d{2})$/.test(f)) return f; const d = f.slice(0, 10); return /^\d{4}-\d{2}-\d{2}$/.test(d) && !isNaN(Date.parse(d)) ? `${d}T${d >= "2026-12-19" ? "13" : "08"}:00:00${lvOff(d)}` : null; };
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const V = S.v.map(([id, c, slug, who, t, sum]) => {
   const r = RV[id] || {};
@@ -133,8 +133,8 @@ const HOWTO = `<div class="howto"><strong>Hear it in English</strong><ol><li>Pre
   const lastEp = V.filter(v => v.f && !v.soon).sort((x, y) => y.f.localeCompare(x.f))[0];
   const nextEp = V.filter(v => v.f && v.soon).sort((x, y) => x.f.localeCompare(y.f))[0];
   const afterEp = V.filter(v => v.f && v.soon).sort((x, y) => x.f.localeCompare(y.f))[1];
-  const hrs = "8:00 AM Las Vegas · 11:00 AM Miami · 5:00 PM Madrid";
-  // Último y próximo estreno arriba de todo. El script de abajo pasa solo el próximo a "último" a las 8 AM Las Vegas de su fecha, sin reconstruir el sitio.
+  const hrs = "1:00 PM Las Vegas · 4:00 PM Miami · 10:00 PM Madrid";
+  // Último y próximo estreno arriba de todo. El script de abajo pasa solo el próximo a "último" a la 1 PM Las Vegas de su fecha, sin reconstruir el sitio.
   const epCard = (v, prox) => `<article class="ep${prox ? " prox" : ""}"${prox ? ` data-sale="${isoTZ(v.f)}"` : ""}>
   <a class="th" href="${v.slug}/"><img src="${big(v.id)}" alt="${esc(v.who)}"${prox ? ' loading="lazy"' : ' fetchpriority="high"'}><span class="tag">${prox ? "Next premiere" : "Latest episode"}</span>${prox ? "" : '<span class="pl" aria-hidden="true">▶</span>'}</a>
   <div class="tx"><b>${esc(v.who)}</b><span>${esc(v.t)}</span><small>${prox ? `Premieres ${fdate(v.f)} · ${hrs}` : `Premiered ${fdate(v.f)} · English audio`}</small>

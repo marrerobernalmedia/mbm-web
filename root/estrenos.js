@@ -1,6 +1,6 @@
 /* Últimos estrenos de la red en marrerobernalmedia.com (ES y /en/).
    Lee los mismos data.js de las apps (elhome/ y recta/), chamaquitos-estrenos.js (canal infantil) y los últimos videos de Cuba en Casa (cubaencasa.com/api/recientes.php), que Claude actualiza el día de cada estreno,
-   así la fila se pone al día sola. Un estreno cuenta como salido desde las 8:00 AM de Las Vegas de su fecha. */
+   así la fila se pone al día sola. Un estreno cuenta como salido desde la 1:00 PM de Las Vegas de su fecha (hasta el 18-dic-2026 era 8:00 AM). */
 (function () {
   var box = document.getElementById('estrenos-lista');
   if (!box) return;
@@ -26,7 +26,7 @@
   }
   Promise.all([load('/elhome/data.js'), load('/recta/data.js'), load('/chamaquitos-estrenos.js'), loadJSON('https://www.cubaencasa.com/api/recientes.php')]).then(function (r) {
     var H = r[0], R = r[1], C = r[2], K = r[3], now = lvNow(), items = [];
-    var salio = function (f, h) { var hm = h ? (+h.split(':')[0]) * 60 + (+h.split(':')[1] || 0) : 480; return f && (f < now.d || (f === now.d && now.m >= hm)); }; // hora propia «h» (Si de Cuero a las 9:00, 18-dic-2026)
+    var salio = function (f, h) { var hm = h ? (+h.split(':')[0]) * 60 + (+h.split(':')[1] || 0) : 780; return f && (f < now.d || (f === now.d && now.m >= hm)); }; // hora propia «h» (Si de Cuero a las 9:00, 18-dic-2026)
     var showDe = {};
     (H.shows || []).forEach(function (s) { (s.v || []).forEach(function (id) { if (!showDe[id]) showDe[id] = s.name; }); });
     Object.keys(H.vid || {}).forEach(function (id) {
@@ -45,7 +45,7 @@
       var v = K.vid[id];
       if (salio(v.f)) items.push({ id: id, f: v.f, t: v.t, k: 'Cuba en Casa' });
     });
-    var hh = function (x) { return (x.h || '8:00').padStart(5, '0'); };
+    var hh = function (x) { return (x.h || '13:00').padStart(5, '0'); };
     items.sort(function (a, b) { return b.f.localeCompare(a.f) || hh(b).localeCompare(hh(a)); }); // mismo día: el último estreno primero (Eliam, 18-dic-2026)
     items = items.slice(0, 6);
     if (!items.length) { box.closest('section').hidden = true; return; }

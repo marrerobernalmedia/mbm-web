@@ -58,12 +58,12 @@ function recta_live() {
   return $d;
 }
 
-/** Último estreno y próximo estreno para la portada. Si ya llegó la hora del próximo (8:00 AM Las Vegas de next.f), pasa solo a último. */
+/** Último estreno y próximo estreno para la portada. Si ya llegó la hora del próximo (1:00 PM Las Vegas de next.f), pasa solo a último. */
 function recta_estrenos() {
   $d = recta_live(); $last = $d['last'] ?? null; $next = $d['next'] ?? null; $after = $d['next2'] ?? null;
   if ($next && !empty($next['id']) && !empty($next['f'])) {
     $tz = new DateTimeZone('America/Los_Angeles');
-    $sale = new DateTime($next['f'] . ' 08:00:00', $tz);
+    $sale = new DateTime($next['f'] . ' 13:00:00', $tz);
     if (new DateTime('now', $tz) >= $sale) { $last = $next; $next = $d['next2'] ?? null; $after = null; }
   }
   if ($last && empty($last['id'])) $last = null;

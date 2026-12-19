@@ -399,11 +399,11 @@ const FB_HTML = `
 </div>
 `;
 const D = window.APPDATA;
-// Estado por fecha: un capítulo "proximo" pasa a estrenado solo cuando llega su día (8:00 AM Las Vegas), sin esperar al data.js nuevo
+// Estado por fecha: un capítulo "proximo" pasa a estrenado solo cuando llega su día (1:00 PM Las Vegas 1:00 PM desde el 19-dic-2026; antes 8:00 AM), sin esperar al data.js nuevo
 (() => { try {
   const p = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", hour12: false }).formatToParts(new Date());
   const g = t => p.find(x => x.type === t).value; const today = g("year") + "-" + g("month") + "-" + g("day"), hour = +g("hour"); window.MBM_TODAY = today;
-  Object.values(D.vid).forEach(v => { if ((v.k === "proximo" || v.k === "futuro") && v.f && (v.f < today || (v.f === today && hour >= 8))) { v.k = "episodio"; if (v.d === "Próximamente") v.d = ""; v.nuevo = true; } });
+  Object.values(D.vid).forEach(v => { if ((v.k === "proximo" || v.k === "futuro") && v.f && (v.f < today || (v.f === today && hour >= 13))) { v.k = "episodio"; if (v.d === "Próximamente") v.d = ""; v.nuevo = true; } });
   // el estreno que acaba de salir pasa a ser el "Último estreno" del inicio
   const n = Object.keys(D.vid).filter(i => D.vid[i].nuevo).sort((a, b) => D.vid[b].f.localeCompare(D.vid[a].f))[0];
   if (n && (!D.vid[D.last] || D.vid[n].f >= (D.vid[D.last].f || ""))) D.last = n;
@@ -411,14 +411,14 @@ const D = window.APPDATA;
 // «Estreno del día» solo el mismo día del estreno; los demás días, «Último estreno» (14-dic-2026)
 const TAGE = id => (D.vid[id] && D.vid[id].f && D.vid[id].f === window.MBM_TODAY) ? "● Estreno del día" : "● Último estreno";
 let PROX_F = "";
-// Cola de próximas entrevistas (D.cola = [{p, f:"AAAA-MM-DD"}]): el jueves a las 8 AM de Las Vegas la tarjeta pasa sola al siguiente
+// Cola de próximas entrevistas (D.cola = [{p, f:"AAAA-MM-DD"}]): el jueves a la 1 PM de Las Vegas la tarjeta pasa sola al siguiente
 let DESPUES = [];
 // Sinopsis del capítulo que viene (campo "s" en español y "se" en inglés de data.js): va en «Próximo jueves» en vez de mandar a YouTube (Eliam, 17-nov-2026)
 const SIN = id => { const v = id && D.vid[id]; return v ? ((EN ? v.se : v.s) || "") : ""; };
 (() => { try {
   const q = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", hour12: false }).formatToParts(new Date());
   const g = t => q.find(x => x.type === t).value; const today = g("year") + "-" + g("month") + "-" + g("day"), hour = +g("hour");
-  const up = (D.cola || []).filter(c => c.f > today || (c.f === today && hour < 8)).sort((a, b) => a.f.localeCompare(b.f));
+  const up = (D.cola || []).filter(c => c.f > today || (c.f === today && hour < 13)).sort((a, b) => a.f.localeCompare(b.f));
   const DIA = ["domingo","lunes","martes","miércoles","jueves","viernes","sábado"], MES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
   const larga = f => { const [y, m, d] = f.split("-").map(Number); const w = new Date(Date.UTC(y, m - 1, d, 12)).getUTCDay(); return DIA[w] + " " + d + " de " + MES[m - 1]; };
   if (up.length) { if (up[0].p !== (D.prox || [])[0]) D.prox = [up[0].p, larga(up[0].f)]; PROX_F = up[0].f; DESPUES = up.slice(1, 3).filter(c => Object.keys(D.vid).some(i => (D.vid[i].k === "proximo" || D.vid[i].k === "futuro") && D.vid[i].f === c.f)).map(c => ({ p: c.p, f: c.f })); } // «Después»: solo los que ya tienen su video subido

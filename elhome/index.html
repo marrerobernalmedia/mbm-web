@@ -457,11 +457,11 @@ const FB_HTML = `
 </div>
 `;
 const D = window.APPDATA;
-// Estado por fecha: un capítulo "proximo" pasa a estrenado solo cuando llega su día (8:00 AM Las Vegas, o su hora "h" si sale a otra hora, p. ej. 9:00 el 18-dic-2026), sin esperar al data.js nuevo
+// Estado por fecha: un capítulo "proximo" pasa a estrenado solo cuando llega su día (1:00 PM Las Vegas desde el 19-dic-2026, o su hora "h" si sale a otra hora, p. ej. 9:00 el 18-dic-2026), sin esperar al data.js nuevo
 (() => { try {
   const p = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(new Date());
   const g = t => p.find(x => x.type === t).value; const today = g("year") + "-" + g("month") + "-" + g("day"), hour = +g("hour"); window.MBM_TODAY = today;
-  Object.values(D.vid).forEach(v => { if ((v.k === "proximo" || v.k === "futuro") && v.f && (v.f < today || (v.f === today && hour * 60 + +g("minute") >= (v.h ? (+v.h.split(":")[0]) * 60 + (+v.h.split(":")[1] || 0) : 480)))) { v.k = "episodio"; if (v.d === "Próximamente") v.d = ""; v.nuevo = true; } });
+  Object.values(D.vid).forEach(v => { if ((v.k === "proximo" || v.k === "futuro") && v.f && (v.f < today || (v.f === today && hour * 60 + +g("minute") >= (v.h ? (+v.h.split(":")[0]) * 60 + (+v.h.split(":")[1] || 0) : 780)))) { v.k = "episodio"; if (v.d === "Próximamente") v.d = ""; v.nuevo = true; } });
 } catch (e) {} })();
 // Estreno anunciado sin enlace todavía (Eliam, 7-nov-2026): el video trae su propia miniatura ("img") y enlace provisional ("url")
 const YTU = id => (D.vid[id] && D.vid[id].url) || "https://youtu.be/" + id;
@@ -490,7 +490,7 @@ const soonV = id => V[id] && (V[id].k === "proximo" || V[id].k === "futuro");
 const byFecha = (a,b) => (V[a].f||"9").localeCompare(V[b].f||"9");
 const fEst = (f, corto) => { if (!f) return "Muy pronto"; const d = new Date(f + "T12:00:00"); return corto ? d.getDate() + " " + ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"][d.getMonth()] : d.toLocaleDateString("es", { weekday: "long", day: "numeric", month: "long" }); };
 const byViews = (a,b) => (V[b].v||0) - (V[a].v||0);
-const hh = id => { const h = V[id].h || "8:00"; return h.padStart(5, "0"); };
+const hh = id => { const h = V[id].h || "13:00"; return h.padStart(5, "0"); };
 const byDate = (a,b) => (V[b].f||"").localeCompare(V[a].f||"") || hh(b).localeCompare(hh(a)) || byViews(a,b); // mismo día: el último estreno primero (Eliam, 18-dic-2026: el piloto de Si de Cuero de las 9:00 antes que La Risa de las 8:00)
 const view = document.getElementById("view");
 let tab = "inicio", openShow = null, openComic = null, sub = 0, sort = "show";

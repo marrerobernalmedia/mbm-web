@@ -17,9 +17,9 @@ const CEC_MAX_AGE = 10800; // 3 h
 const CEC_MIN_FORZADO = 600; // 10 min
 const CEC_DESDE = 1796066879; // copias anteriores a esta fecha se rehacen (ahora guardan la hora programada de los estrenos que aún no salen)
 
-// Los estrenos de la red salen a las 8:00 AM de Las Vegas: de 8 a 10 la copia vale solo 20 minutos, para que el estreno entre enseguida.
+// Los estrenos de la red salen a la 1:00 PM de Las Vegas (desde el 19-dic-2026): de 1 a 3 PM la copia vale solo 20 minutos, para que el estreno entre enseguida.
 $hora = (int)(new DateTime('now', new DateTimeZone('America/Los_Angeles')))->format('Gi');
-$vigencia = ($hora >= 800 && $hora < 1000) ? 1200 : CEC_MAX_AGE;
+$vigencia = ($hora >= 1300 && $hora < 1500) ? 1200 : CEC_MAX_AGE;
 
 $pick = null; $oldest = PHP_INT_MAX;
 foreach (cec_channels() as $c) {

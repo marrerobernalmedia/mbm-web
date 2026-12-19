@@ -2,7 +2,7 @@
 // ============================================================
 // Avisos de estreno — Marrero Bernal Media
 // Lee la lista de avisos que trae data.js (la prepara Claude cada semana)
-// y manda por OneSignal el aviso del día cuando ya son las 8:00 AM en Las Vegas.
+// y manda por OneSignal el aviso del día cuando ya es la 1:00 PM en Las Vegas (hora de estreno desde el 19-dic-2026).
 // Se ejecuta solo con el Cron Job del hosting (cada 15 minutos).
 // No hace falta tocar este archivo: las claves van en avisos-config.php.
 // ============================================================
@@ -68,7 +68,7 @@ if ($prueba) {
   exit("Prueba enviada: $code $res\n");
 }
 
-if (date('H:i') < '08:00') exit("Todavía no son las 8:00 AM en Las Vegas\n");
+if (date('H:i') < '13:00') exit("Todavía no es la 1:00 PM en Las Vegas\n");
 
 $hechos = 0;
 foreach ($avisos as $a) {
