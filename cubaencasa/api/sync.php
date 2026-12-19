@@ -84,6 +84,7 @@ function cec_avisar($dir, $pick, $titulo, $videos) {
     $reg = is_file($f) ? (json_decode((string)@file_get_contents($f), true) ?: []) : [];
     $primera = !isset($reg[$pick['k']]);
     $vistos = $reg[$pick['k']] ?? [];
+    $vert = is_file("$dir/verticales.json") ? (json_decode((string)@file_get_contents("$dir/verticales.json"), true) ?: []) : [];
     $min = ($pick['cat'] === 'chamaquitos' || $pick['cat'] === 'musica') ? 60 : 180; // los cortos no se avisan
     $n = 0;
     foreach ($videos as $id => $v) {
@@ -93,6 +94,10 @@ function cec_avisar($dir, $pick, $titulo, $videos) {
         // Un estreno en curso se avisa ya; un video normal sin duración todavía se mira en la próxima pasada.
         $enCurso = $v['s'] === 0 && !empty($v['e']);
         if ($v['s'] === 0 && !$enCurso) continue;
+        // Los cortos NUNCA se anuncian en ninguna app (Eliam, 18-dic-2026: un Short de Cuba en Casa salió como notificación).
+        // Fuera todo lo vertical (9x16) o con #Shorts; si un video de 3 min o menos todavía no tiene su formato comprobado, se espera a la próxima pasada.
+        if (!$enCurso && $v['s'] <= 180 && !isset($vert[$id])) continue;
+        if (!empty($v['vt']) || !empty($vert[$id]) || preg_match('/#shorts?\b/i', (string)($v['t'] ?? ''))) { $vistos[$id] = 1; continue; }
         $vistos[$id] = 1;
         if ($primera || (!$enCurso && $v['s'] <= $min)) continue;
         if (strtotime($v['d'] ?? '') < time() - 2 * 86400) continue; // solo lo recién salido
