@@ -7,7 +7,7 @@
    El canal de YouTube que era Welcome (UCtf5fq1TdwirbFswJfZSWCA) ahora es Si de Cuero: va en yt.cuero. */
 window.SEGUIDORES = {
   "actualizado": "2026-12-18",
-  "fb": {"larisa":600036,"lacosa":183226,"recta":75181,"elhome":24180,"mba":5205,"cuero":10150,"welcome":7132,"mbm":2883,"eliam":12116,"nadie":26379,"chamaquitos":181,"cubaencasa":252},
+  "fb": {"larisa":600036,"lacosa":183226,"recta":75181,"elhome":24268,"mba":5205,"cuero":10150,"welcome":7132,"mbm":2883,"eliam":12116,"nadie":26379,"chamaquitos":181,"cubaencasa":252},
   "ig": {"larisa":51036,"lacosa":31279,"mbm":10525,"recta":9691,"welcome":3819,"elhome":4597,"nadie":866,"cuero":49,"mba":225,"eliam":7133,"chamaquitos":16,"cubaencasa":20},
   "yt": {"larisa":93099,"recta":19370,"lacosa":14842,"cuero":3322,"mbm":149,"chamaquitos":60,"cubaencasa":136}
 };
