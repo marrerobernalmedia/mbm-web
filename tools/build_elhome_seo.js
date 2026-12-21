@@ -68,7 +68,7 @@ const write = (rel, html) => { const p = path.join(out, rel, "index.html"); fs.m
 
 const FEM = new Set(["Yamira Díaz"]);
 // Otros nombres artísticos (sus páginas viejas son noindex y mandan aquí): van en el título, la descripción y el dato estructurado de la ficha principal
-const AKA = { "Manrufo": ["Mariconchi", "Genaro Pomposo"], "Dani Quintero": ["Kamilo Kabello"], "Newito": ["Wattage"] };
+const AKA = { "Manrufo": ["Mariconchi", "Genaro Pomposo"], "Dani Quintero": ["Kamilo Kabello"], "Newito": ["Wattage"], "Rigo Ferrera": ["Rigoberto Ferrera"] };
 const akaTxt = n => AKA[n] ? ` (${AKA[n].join(", ")})` : "";
 const urls = [{ loc: `${SITE}/`, pr: "1.0", cf: "daily" }];
 // limpia generaciones anteriores
@@ -93,7 +93,7 @@ ${upSec(c.up)}${c.ids.length ? `<h2>Todas sus presentaciones</h2><div class="gri
   urls.push({ loc: url, pr: "0.8", cf: "weekly" });
 }
 // Nombres artísticos unidos a otra ficha: su página vieja manda a la ficha principal
-for (const [from, to] of [["Nieto de Juana", "El Nieto de Juana"], ["Kamilo Kabello", "Dani Quintero"], ["Wattage", "Newito"], ["Mariconchi", "Manrufo"], ["Genaro Pomposo", "Manrufo"]]) {
+for (const [from, to] of [["Nieto de Juana", "El Nieto de Juana"], ["Kamilo Kabello", "Dani Quintero"], ["Wattage", "Newito"], ["Rigoberto Ferrera", "Rigo Ferrera"], ["Mariconchi", "Manrufo"], ["Genaro Pomposo", "Manrufo"]]) {
   const u = `${SITE}/humorista/${slug(to)}/`;
   write(`humorista/${slug(from)}`, `<!doctype html><html lang="es"><head><meta charset="utf-8"><title>${esc(from)} — ${esc(to)}</title><link rel="canonical" href="${u}"><meta name="robots" content="noindex,follow"><meta http-equiv="refresh" content="0;url=${u}"></head><body><a href="${u}">${esc(to)}</a></body></html>`);
 }

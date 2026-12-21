@@ -442,6 +442,13 @@ if (EN) { const E = window.RECTA_EN;
   D.prox = [D.prox[0], String(D.prox[1] || "").split(" ").map(w => W[w.toLowerCase()] || w).join(" ")];
   document.documentElement.lang = "en"; document.title = "Straight 2D Chest";
 }
+// El nombre del pelotero ya sale encima del título: se quita del principio o del final cuando la frase queda completa sin él (21-dic-2026).
+// "GABRIEL PIERRE Le di un golpe…" → "Le di un golpe…"; "LIVÁN HERNÁNDEZ lo confiesa TODO" se queda igual.
+if (!EN) Object.values(D.vid).forEach(v => { if (!v.p || !v.t) return;
+  const q = x => x.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(), t = v.t.normalize("NFC"), p = q(v.p), k = v.p.normalize("NFC").length;
+  if (q(t.slice(0, k)) === p) { const r = t.slice(k), m = r.match(/^(?::\s*|\s+)(?=["“«¿¡]?\p{Lu})/u); if (m) v.t = r.slice(m[0].length); }
+  else if (q(t.slice(-k)) === p) { const r = t.slice(0, -k); if (/[\p{L}\d"”»?!.]\s+$/u.test(r) && !/\s(de|del|a|al|con|y|e|por|para|sin|en|la|el)\s+$/i.test(r)) v.t = r.trim(); }
+});
 const TH_EN = EN ? new Set(window.RECTA_EN.th) : new Set();
 const TH_SM = EN ? new Set(window.RECTA_EN.th_sm || []) : new Set();
 const img = id => TH_EN.has(id) ? "https://www.straight2dchest.com/img/th/" + id + ".jpg" : TH_SM.has(id) ? "https://www.straight2dchest.com/img/th_sm/" + id + ".jpg" : window.THUMB_REMOTE ? "https://i.ytimg.com/vi/" + id + "/mqdefault.jpg" : "thumbs/" + id + ".jpg";
