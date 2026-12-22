@@ -1,4 +1,4 @@
-<?php $mbm_cap0 = time() >= (new DateTime('2026-12-11 08:18', new DateTimeZone('America/Los_Angeles')))->getTimestamp(); $mbm_cuero_url = $mbm_cap0 ? 'https://youtu.be/oNCkWVfbmEA' : 'https://www.youtube.com/@SiDeCueroSeTrata?sub_confirmation=1'; /* capítulo 0 desde el vie 11-dic 8:18 AM LV (Eliam, 10-dic-2026) */ ?>
+<?php $mbm_cap0 = time() >= (new DateTime('2026-12-11 08:18', new DateTimeZone('America/Los_Angeles')))->getTimestamp(); $mbm_cuero_url = $mbm_cap0 ? 'https://youtu.be/22Sued6gwPU' : 'https://www.youtube.com/@SiDeCueroSeTrata?sub_confirmation=1'; /* capítulo 0 desde el vie 11-dic 8:18 AM LV (Eliam, 10-dic-2026) */ ?>
 <?php get_header('en'); ?>
 <section class="hero">
   <div class="bg"></div>
