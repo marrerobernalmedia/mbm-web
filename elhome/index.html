@@ -636,7 +636,7 @@ function showPage(s){
   const cur = lists[Math.min(sub, lists.length-1)];
   const l = sorted(cur.v);
   return `<button class="back" data-back>← Todos los shows</button>
-  <section style="margin-top:8px"><div class="shead" style="--sc:${s.col}"><div class="pic"><img src="${cover(s)}" alt="${esc(s.name)}"></div><div class="b"><h1>${esc(s.name)}</h1><p>${esc(s.tag)}</p><div class="meta" style="margin-top:6px">${s.soon?esc(s.soon):""}</div>
+  <section style="margin-top:8px"><div class="shead" style="--sc:${s.col}"><div class="pic"><img src="${cover(s)}" alt="${esc(s.name)}"></div><div class="b"><h1>${esc(s.name)}</h1><p>${esc(s.tag)}</p>${s.list||s.pod?`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">${s.list?`<a class="more" href="${esc(s.list)}" target="_blank" rel="noopener">▶ Ver la serie completa</a>`:""}${s.pod?`<a class="more" href="${esc(s.pod)}" target="_blank" rel="noopener">🎧 Escúchalo como podcast</a>`:""}</div>`:""}<div class="meta" style="margin-top:6px">${s.soon?esc(s.soon):""}</div>
   <div class="socl">Síguenos y no te pierdas nada</div>${socRow(s)}</div></div>
   ${lists.length > 1 ? `<div class="subs">${lists.map((x,k) => (soloT && k === 0) ? "" : `<button class="chip" data-sub="${k}" aria-pressed="${k===sub}">${esc(x.name)}</button>`).join("")}</div>` : ""}</section>
   ${sub===0?proxSec(s.v):""}

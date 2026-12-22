@@ -355,7 +355,7 @@
   // Apagonia Hoy junta los capítulos de Welcome y de La Cosa, entrelazados por fecha de estreno.
   var shows = [];
   var SHOWS = [['home', 'El Home de la Risa', 'vistas'], ['interrogatorio', 'El Interrogatorio'], ['hoy', 'Apagonia Hoy', 'fecha'], ['conozca', 'Conozca Apagonia Primero… y Kilovatia Después'],
-    ['bacallao', 'Bacallao Sin Pan'], ['despingo', 'El Despingmoment'], ['lady', 'La Risa con Lady'], ['ayer', 'Manual del Cubano'], ['inventor', 'El Inventor de la Semana']];
+    ['bacallao', 'Bacallao Sin Pan'], ['despingo', 'El Despingmoment'], ['lady', 'La Risa con Lady'], ['ayer', 'Manual del Cubano'], ['inventor', 'El Inventor de la Semana'], ['cuero', 'Si de Cuero se Trata', 'serie']];
   function cargaShows(d) {
     var por = {}; ((d && d.shows) || []).forEach(function (x) { por[x.id] = x; });
     shows = SHOWS.map(function (p) {
