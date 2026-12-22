@@ -50,7 +50,7 @@
       wa: '<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2zm5.300 14.100c-.2.6-1.300 1.200-1.800 1.200-.5.1-1 .2-3.300-.7-2.800-1.100-4.500-3.900-4.700-4.100-.1-.2-1.100-1.500-1.100-2.900s.7-2.100 1-2.400c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.100c.1.2.1.4 0 .6l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.300 1.700 2.100 1.100 1 2.100 1.300 2.400 1.500.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.200z"/></svg>',
       app: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>'
     };
-    var YT = 'https://www.youtube.com/@CubaenCasa?sub_confirmation=1', FB = 'https://www.facebook.com/cubaencasaoficial', IG = 'https://www.instagram.com/cubaencasaoficial';
+    var YT = 'https://www.youtube.com/@CubaenCasaOficial?sub_confirmation=1', FB = 'https://www.facebook.com/cubaencasaoficial', IG = 'https://www.instagram.com/cubaencasaoficial';
     function enl(cls, href, html, nom) { var a = el('a', cls); a.href = href; a.target = '_blank'; a.rel = 'noopener'; a.innerHTML = html; if (nom) { a.setAttribute('aria-label', nom); a.title = nom; } return a; }
     function opt(href, fondo, ico, t, sub) {
       var o = href ? enl('opt', href, '') : el('button', 'opt'); if (!href) o.type = 'button';

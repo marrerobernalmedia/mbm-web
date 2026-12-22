@@ -22,7 +22,7 @@ function cec_cache_dir() {
 // Canales de la red: clave interna, id o handle, categoría y subcategoría del sitio.
 function cec_channels() {
     return [
-        ['k' => 'cubaencasa', 'id' => 'UCtf5fq1TdwirbFswJfZSWCA', 'cat' => 'musica', 'sub' => 'Cuba en Casa'], // canal NUEVO de Cuba en Casa (antes Si de Cuero / Welcome), @CubaEnCasaTV desde 21-dic-2026; el canal viejo de Cuba en Casa sale del catálogo y sus videos entran a medida que Eliam los resube
+        ['k' => 'cubaencasa', 'id' => 'UCtf5fq1TdwirbFswJfZSWCA', 'cat' => 'musica', 'sub' => 'Cuba en Casa'], // canal NUEVO de Cuba en Casa (antes Si de Cuero / Welcome), @CubaenCasaOficial (antes @CubaEnCasaTV) desde 21-dic-2026; el canal viejo de Cuba en Casa sale del catálogo y sus videos entran a medida que Eliam los resube
         ['k' => 'larisa', 'id' => 'UC5kBXpuyCjoLKV8MhJlG2Gw', 'cat' => 'humor', 'sub' => 'La Risa es Cosa Seria'],
         ['k' => 'lacosa', 'id' => 'UCsLPvvD_UDgwo91eeUOZUSQ', 'cat' => 'humor', 'sub' => 'La Cosa Es De Risa'],
         ['k' => 'recta', 'id' => 'UC0qVV5AwJR2L8vPlQjhatJw', 'cat' => 'deportes', 'sub' => 'Béisbol · Recta Al Pecho'],
