@@ -137,7 +137,9 @@ try {
     $ch = yt('channels', $q)['items'][0] ?? null;
     if (!$ch) throw new Exception('canal');
     $cid = $ch['id'];
-    $videos = yt_items($ch['contentDetails']['relatedPlaylists']['uploads']);
+    // Un canal recién vaciado (Cuba en Casa nuevo, 21-dic-2026) no tiene lista de subidas: queda con 0 videos en vez de dejar la copia vieja.
+    try { $videos = yt_items($ch['contentDetails']['relatedPlaylists']['uploads']); }
+    catch (Exception $e) { if (strpos($e->getMessage(), 'playlistNotFound') === false) throw $e; $videos = []; }
 
     $lists = []; $tok = null;
     do {
