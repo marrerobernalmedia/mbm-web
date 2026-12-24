@@ -25,6 +25,8 @@ def ultimo(red, cuenta):
     return max(xs, key=lambda r: r['fecha']) if xs else None
 nuevas = 0
 for k, v in S['yt'].items():
+    if k == 'cuero':  # desde el 23-dic-2026 su canal es Cuba en Casa (yt.cubaencasa); no se escribe
+        continue
     H = [r for r in H if not (r['red'] == 'YouTube' and r['cuenta'] == k and r['fecha'] == fecha)]
     H.append({'fecha': fecha, 'red': 'YouTube', 'cuenta': k, 'seguidores': int(v), 'fuente': ytf}); nuevas += 1
 for red, blk in (('Facebook', 'fb'), ('Instagram', 'ig')):
