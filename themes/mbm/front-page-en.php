@@ -28,7 +28,7 @@
   <div class="wrap">
     <div class="kicker">The network</div>
     <h2>An audience of our own, built week after week.</h2>
-    <p class="lead">New premieres every week and a community of more than <span data-seg="tot.fbRed" data-fmt="mil">950,000</span> Facebook followers. All produced in-house.</p>
+    <p class="lead">New premieres every week and a community of more than a million followers. All produced in-house.</p>
     <div class="red-grid">
       <a class="ch" href="https://www.youtube.com/@LaRisaEsCosaSeria?sub_confirmation=1" target="_blank" rel="noopener">
         <div class="cover" style="background-image:url(<?php echo esc_url(get_theme_file_uri('img/risa.jpg')); ?>)"></div>

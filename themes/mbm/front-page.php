@@ -28,7 +28,7 @@
   <div class="wrap">
     <div class="kicker">La red</div>
     <h2>Una audiencia propia, construida semana a semana.</h2>
-    <p class="lead">Estrenos todas las semanas y una comunidad de más de <span data-seg="tot.fbRed" data-fmt="mil">950,000</span> seguidores en Facebook. Todo producido por nosotros.</p>
+    <p class="lead">Estrenos todas las semanas y una comunidad de más de un millón de seguidores. Todo producido por nosotros.</p>
     <div class="red-grid">
       <a class="ch" href="https://www.youtube.com/@LaRisaEsCosaSeria?sub_confirmation=1" target="_blank" rel="noopener">
         <div class="cover" style="background-image:url(<?php echo esc_url(get_theme_file_uri('img/risa.jpg')); ?>)"></div>
