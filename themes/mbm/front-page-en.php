@@ -28,35 +28,43 @@
   <div class="wrap">
     <div class="kicker">The network</div>
     <h2>An audience of our own, built week after week.</h2>
-    <p class="lead">Seven YouTube channels with new premieres every week, plus Facebook and Instagram pages with more than <span data-seg="tot.metaRed" data-fmt="mil">1,000,000</span> followers. All produced in-house.</p>
+    <p class="lead">New premieres every week and a community of more than <span data-seg="tot.fbRed" data-fmt="mil">950,000</span> Facebook followers. All produced in-house.</p>
     <div class="red-grid">
       <a class="ch" href="https://www.youtube.com/@LaRisaEsCosaSeria?sub_confirmation=1" target="_blank" rel="noopener">
         <div class="cover" style="background-image:url(<?php echo esc_url(get_theme_file_uri('img/risa.jpg')); ?>)"></div>
-        <div class="body"><img class="av" src="<?php echo esc_url(get_theme_file_uri('img/av_risa.jpg')); ?>" alt="La Risa es Cosa Seria"><div><h3>La Risa es Cosa Seria</h3><p>Cuban stand-up and comedy. New episodes Tuesdays and Fridays.</p><span class="n"><span data-seg="yt.larisa">92K</span> on YouTube · <span data-seg="fb.larisa">586K</span> on Facebook · <span data-seg="ig.larisa">50K</span> on Instagram</span></div></div>
-      </a>
-      <a class="ch" href="https://www.straight2dchest.com/" target="_blank" rel="noopener">
-        <div class="cover" style="background-image:url(<?php echo esc_url(get_theme_file_uri('img/s2d.jpg')); ?>)"></div>
-        <div class="body"><img class="av" src="<?php echo esc_url(get_theme_file_uri('img/av_s2d.jpg')); ?>" alt="Straight 2D Chest"><div><h3>Straight 2D Chest</h3><p>Sports · Baseball is the passion: interviews with English audio.</p><span class="n"><span data-seg="yt.recta">19K</span> on YouTube · <span data-seg="fb.recta">73K</span> on Facebook · <span data-seg="ig.recta">9.5K</span> on Instagram</span></div></div>
+        <div class="body"><img class="av" src="<?php echo esc_url(get_theme_file_uri('img/av_risa.jpg')); ?>" alt="La Risa es Cosa Seria"><div><h3>La Risa es Cosa Seria</h3><p>Cuban stand-up and comedy. New episodes Tuesdays and Fridays.</p><span class="n"><span data-seg="fb.larisa">0</span> on Facebook</span></div></div>
       </a>
       <a class="ch" href="https://www.lcedr.com" target="_blank" rel="noopener">
         <div class="cover" style="background-image:url(<?php echo esc_url(get_theme_file_uri('img/cosa.jpg')); ?>)"></div>
-        <div class="body"><img class="av" src="<?php echo esc_url(get_theme_file_uri('img/av_cosa.jpg')); ?>" alt="La Cosa Es De Risa"><div><h3>La Cosa Es De Risa</h3><p>Apagonia's official newscast. Sundays.</p><span class="n"><span data-seg="yt.lacosa">14K</span> on YouTube · <span data-seg="fb.lacosa">175K</span> on Facebook · <span data-seg="ig.lacosa">31K</span> on Instagram</span></div></div>
+        <div class="body"><img class="av" src="<?php echo esc_url(get_theme_file_uri('img/av_cosa.jpg')); ?>" alt="La Cosa Es De Risa"><div><h3>La Cosa Es De Risa</h3><p>Apagonia's official newscast. Sundays.</p><span class="n"><span data-seg="fb.lacosa">0</span> on Facebook</span></div></div>
       </a>
-      <a class="ch" href="<?php echo esc_url($mbm_cuero_url); ?>" target="_blank" rel="noopener">
-        <div class="cover" style="background-image:url(<?php echo esc_url(get_theme_file_uri('img/cuero.jpg')); ?>)"></div>
-        <div class="body"><img class="av" src="<?php echo esc_url(get_theme_file_uri('img/av_cuero.jpg')); ?>" alt="Si de Cuero se Trata"><div><h3>Si de Cuero se Trata</h3><p><?php echo $mbm_cap0 ? 'The Cuban roast. Episode 0 is out; the pilot premieres Friday, December 18.' : 'The Cuban roast. Pilot premieres Friday, December 18.'; ?></p><span class="n"><span data-seg="fb.cuero">4.3K</span> on Facebook</span></div></div>
+      <a class="ch" href="https://www.straight2dchest.com/" target="_blank" rel="noopener">
+        <div class="cover" style="background-image:url(<?php echo esc_url(get_theme_file_uri('img/s2d.jpg')); ?>)"></div>
+        <div class="body"><img class="av" src="<?php echo esc_url(get_theme_file_uri('img/av_s2d.jpg')); ?>" alt="Straight 2D Chest"><div><h3>Straight 2D Chest</h3><p>Sports · Baseball is the passion: interviews with English audio.</p><span class="n"><span data-seg="fb.recta">0</span> on Facebook</span></div></div>
+      </a>
+      <a class="ch" href="https://www.facebook.com/aquinoserienadie/" target="_blank" rel="noopener">
+        <div class="cover" style="background-image:url(<?php echo esc_url(get_theme_file_uri('img/ansn.jpg')); ?>)"></div>
+        <div class="body"><img class="av" src="<?php echo esc_url(get_theme_file_uri('img/marcas/ansn.png')); ?>" alt="Aquí No Se Ríe Nadie"><div><h3>Aquí No Se Ríe Nadie</h3><p>The Cuban laugh-off: whoever laughs, drinks. Original format.</p><span class="n"><span data-seg="fb.nadie">0</span> on Facebook</span></div></div>
       </a>
       <a class="ch" href="https://www.elhomedelarisa.com" target="_blank" rel="noopener">
         <div class="cover" style="background-image:url(<?php echo esc_url(get_theme_file_uri('img/home.jpg')); ?>)"></div>
-        <div class="body"><img class="av" src="<?php echo esc_url(get_theme_file_uri('img/av_home.jpg')); ?>" alt="El Home de la Risa"><div><h3>El Home de la Risa</h3><p>The flagship brand that brings together all our comedy productions. Mondays.</p><span class="n"><span data-seg="fb.elhome">20K</span> on Facebook · <span data-seg="ig.elhome">3.6K</span> on Instagram</span></div></div>
+        <div class="body"><img class="av" src="<?php echo esc_url(get_theme_file_uri('img/av_home.jpg')); ?>" alt="El Home de la Risa"><div><h3>El Home de la Risa</h3><p>The flagship brand that brings together all our comedy productions. Mondays.</p><span class="n"><span data-seg="fb.elhome">0</span> on Facebook</span></div></div>
+      </a>
+      <a class="ch" href="<?php echo esc_url($mbm_cuero_url); ?>" target="_blank" rel="noopener">
+        <div class="cover" style="background-image:url(<?php echo esc_url(get_theme_file_uri('img/cuero.jpg')); ?>)"></div>
+        <div class="body"><img class="av" src="<?php echo esc_url(get_theme_file_uri('img/av_cuero.jpg')); ?>" alt="Si de Cuero se Trata"><div><h3>Si de Cuero se Trata</h3><p><?php echo $mbm_cap0 ? 'The Cuban roast. Episode 0 is out; the pilot premieres Friday, December 18.' : 'The Cuban roast. Pilot premieres Friday, December 18.'; ?></p><span class="n"><span data-seg="fb.cuero">0</span> on Facebook</span></div></div>
+      </a>
+      <div class="ch">
+        <div class="cover" style="background-image:url(<?php echo esc_url(get_theme_file_uri('img/welcome.jpg')); ?>)"></div>
+        <div class="body"><img class="av" src="<?php echo esc_url(get_theme_file_uri('img/av_welcome.jpg')); ?>" alt="Welcome to Apagonia"><div><h3>Welcome to Apagonia</h3><p>The Apagonia comedy series.</p><span class="n"><span data-seg="fb.welcome">0</span> on Facebook</span></div></div>
+      </div>
+      <a class="ch" href="https://www.cubaencasa.com/" target="_blank" rel="noopener">
+        <div class="cover" style="background-image:url(<?php echo esc_url(get_theme_file_uri('img/cubaencasa.jpg')); ?>)"></div>
+        <div class="body"><img class="av" src="<?php echo esc_url(get_theme_file_uri('img/av_cubaencasa.jpg')); ?>" alt="Cuba en Casa"><div><h3>Cuba en Casa</h3><p>The Cuban entertainment portal: comedy, baseball, music and kids' songs in one place. New.</p><span class="n"><span data-seg="fb.cubaencasa">0</span> on Facebook</span></div></div>
       </a>
       <a class="ch" href="https://www.chamaquitos.com/" target="_blank" rel="noopener">
         <div class="cover" style="background-image:url(<?php echo esc_url(get_theme_file_uri('img/chamaquitos.jpg')); ?>)"></div>
-        <div class="body"><img class="av" src="<?php echo esc_url(get_theme_file_uri('img/av_chamaquitos.jpg')); ?>" alt="Chamaquitos"><div><h3>Chamaquitos</h3><p>Animated children's songs in Spanish. Our newest channel.</p><span class="n"><span data-seg="yt.chamaquitos">7</span> on YouTube · <span data-seg="fb.chamaquitos">12</span> on Facebook · <span data-seg="ig.chamaquitos">10</span> on Instagram</span></div></div>
-      </a>
-      <a class="ch" href="https://www.cubaencasa.com/" target="_blank" rel="noopener">
-        <div class="cover" style="background-image:url(<?php echo esc_url(get_theme_file_uri('img/cubaencasa.jpg')); ?>)"></div>
-        <div class="body"><img class="av" src="<?php echo esc_url(get_theme_file_uri('img/av_cubaencasa.jpg')); ?>" alt="Cuba en Casa"><div><h3>Cuba en Casa</h3><p>The Cuban entertainment portal: comedy, baseball, music and kids' songs in one place. New.</p><span class="n"><span data-seg="yt.cubaencasa">6</span> on YouTube · <span data-seg="fb.cubaencasa">32</span> on Facebook · <span data-seg="ig.cubaencasa">11</span> on Instagram</span></div></div>
+        <div class="body"><img class="av" src="<?php echo esc_url(get_theme_file_uri('img/av_chamaquitos.jpg')); ?>" alt="Chamaquitos"><div><h3>Chamaquitos</h3><p>Animated children's songs in Spanish. Our newest channel.</p><span class="n"><span data-seg="fb.chamaquitos">0</span> on Facebook</span></div></div>
       </a>
     </div>
   </div>
