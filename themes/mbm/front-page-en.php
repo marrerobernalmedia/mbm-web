@@ -44,7 +44,7 @@
       </a>
       <a class="ch" href="<?php echo esc_url($mbm_cuero_url); ?>" target="_blank" rel="noopener">
         <div class="cover" style="background-image:url(<?php echo esc_url(get_theme_file_uri('img/cuero.jpg')); ?>)"></div>
-        <div class="body"><img class="av" src="<?php echo esc_url(get_theme_file_uri('img/av_cuero.jpg')); ?>" alt="Si de Cuero se Trata"><div><h3>Si de Cuero se Trata</h3><p><?php echo $mbm_cap0 ? 'The Cuban roast. Episode 0 is out; the pilot premieres Friday, December 18.' : 'The Cuban roast. Pilot premieres Friday, December 18.'; ?></p><span class="n"><span data-seg="yt.cuero">3.2K</span> on YouTube · <span data-seg="fb.cuero">4.3K</span> on Facebook</span></div></div>
+        <div class="body"><img class="av" src="<?php echo esc_url(get_theme_file_uri('img/av_cuero.jpg')); ?>" alt="Si de Cuero se Trata"><div><h3>Si de Cuero se Trata</h3><p><?php echo $mbm_cap0 ? 'The Cuban roast. Episode 0 is out; the pilot premieres Friday, December 18.' : 'The Cuban roast. Pilot premieres Friday, December 18.'; ?></p><span class="n"><span data-seg="fb.cuero">4.3K</span> on Facebook</span></div></div>
       </a>
       <a class="ch" href="https://www.elhomedelarisa.com" target="_blank" rel="noopener">
         <div class="cover" style="background-image:url(<?php echo esc_url(get_theme_file_uri('img/home.jpg')); ?>)"></div>
