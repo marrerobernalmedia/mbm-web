@@ -7800,6 +7800,13 @@
 {
 "fecha": "2026-12-26",
 "red": "Facebook",
+"cuenta": "eliam",
+"seguidores": 12267,
+"fuente": "Eliam (lectura en Facebook)"
+},
+{
+"fecha": "2026-12-26",
+"red": "Facebook",
 "cuenta": "lacosa",
 "seguidores": 186544,
 "fuente": "Pepe (API de Meta)"
