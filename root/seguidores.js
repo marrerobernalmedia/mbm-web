@@ -8,7 +8,7 @@
    y desde el 21-dic-2026 es CUBA EN CASA (@cubaencasaoficial): va en yt.cubaencasa. */
 window.SEGUIDORES = {
   "actualizado": "2026-12-29",
-  "fb": {"larisa":606613,"lacosa":188072,"recta":76189,"elhome":25568,"mba":5197,"cuero":11104,"welcome":10336,"mbm":2971,"eliam":12267,"nadie":36055,"chamaquitos":184,"cubaencasa":261},
+  "fb": {"larisa":606613,"lacosa":188072,"recta":76189,"elhome":25568,"mba":5197,"cuero":11104,"welcome":10336,"mbm":2971,"eliam":12267,"nadie":36055,"chamaquitos":184,"cubaencasa":361},
   "ig": {"larisa":51094,"lacosa":31256,"mbm":10538,"recta":9762,"welcome":3856,"elhome":4689,"nadie":1009,"cuero":87,"mba":224,"eliam":7132,"chamaquitos":16,"cubaencasa":20},
   "yt": {"larisa":93355,"recta":19472,"lacosa":14967,"cuero":3361,"mbm":222,"chamaquitos":66,"cubaencasa":3419}
 };

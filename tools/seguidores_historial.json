@@ -8143,6 +8143,13 @@
 {
 "fecha": "2026-12-29",
 "red": "Facebook",
+"cuenta": "cubaencasa",
+"seguidores": 361,
+"fuente": "Eliam (lectura en Facebook)"
+},
+{
+"fecha": "2026-12-29",
+"red": "Facebook",
 "cuenta": "cuero",
 "seguidores": 11104,
 "fuente": "Pepe (API de Meta)"
